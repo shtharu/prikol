@@ -63,7 +63,9 @@ fun HomeScreen(viewModel: QuestViewModel) {
     var showCreateDialog by rememberSaveable { mutableStateOf(false) }
     var showCreateHabitDialog by rememberSaveable { mutableStateOf(false) }
     var selectedFilter by rememberSaveable { mutableStateOf("Активные") }
-    var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }\n    var questToEdit by remember { mutableStateOf<QuestEntity?>(null) }\n    var habitToEdit by remember { mutableStateOf<HabitEntity?>(null) }
+    var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
+    var questToEdit by remember { mutableStateOf<QuestEntity?>(null) }
+    var habitToEdit by remember { mutableStateOf<HabitEntity?>(null) }
     var habitToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
     var showArchivedHabits by rememberSaveable { mutableStateOf(false) }
     var pendingBackupImport by rememberSaveable { mutableStateOf<String?>(null) }
@@ -175,7 +177,8 @@ fun HomeScreen(viewModel: QuestViewModel) {
                 QuestCard(
                     quest = quest,
                     onComplete = { viewModel.completeQuest(quest.id) },
-                    onDelete = { questToDelete = quest.id }
+                    onDelete = { questToDelete = quest.id },
+                    onEdit = { questToEdit = quest }
                 )
             }
             item { ActivitySummary(state) }
@@ -201,7 +204,21 @@ fun HomeScreen(viewModel: QuestViewModel) {
         )
     }
 
-    if (habitToEdit != null) {\n        EditHabitDialog(habit = habitToEdit!!, onDismiss = { habitToEdit = null }, onSave = { title, category ->\n            viewModel.updateHabit(habitToEdit!!.id, title, category)\n            habitToEdit = null\n        })\n    }\n\n    if (questToEdit != null) {\n        EditQuestDialog(quest = questToEdit!!, onDismiss = { questToEdit = null }, onSave = { title, category ->\n            viewModel.updateQuest(questToEdit!!.id, title, category)\n            questToEdit = null\n        })\n    }\n\n    if (showCreateHabitDialog) {
+    if (habitToEdit != null) {
+        EditHabitDialog(habit = habitToEdit!!, onDismiss = { habitToEdit = null }, onSave = { title, category ->
+            viewModel.updateHabit(habitToEdit!!.id, title, category)
+            habitToEdit = null
+        })
+    }
+
+    if (questToEdit != null) {
+        EditQuestDialog(quest = questToEdit!!, onDismiss = { questToEdit = null }, onSave = { title, category ->
+            viewModel.updateQuest(questToEdit!!.id, title, category)
+            questToEdit = null
+        })
+    }
+
+    if (showCreateHabitDialog) {
         CreateHabitDialog(
             onDismiss = { showCreateHabitDialog = false },
             onCreate = { title, category ->
@@ -312,7 +329,8 @@ private fun HabitsSection(
     onComplete: (Long) -> Unit,
     onArchive: (Long) -> Unit,
     onUnarchive: (Long) -> Unit,
-    onDelete: (Long) -> Unit
+    onDelete: (Long) -> Unit,
+    onEdit: (Long) -> Unit
 ) {
     val today = java.time.LocalDate.now().toString()
     Card(
@@ -352,7 +370,8 @@ private fun HabitsSection(
                         isDoneToday = habit.lastCompletedDate == today,
                         onComplete = { onComplete(habit.id) },
                         onArchive = { onArchive(habit.id) },
-                        onDelete = { onDelete(habit.id) }
+                        onDelete = { onDelete(habit.id) },
+                        onEdit = { onEdit(habit.id) }
                     )
                 }
             }
@@ -442,7 +461,8 @@ private fun HabitRow(
     isDoneToday: Boolean,
     onComplete: () -> Unit,
     onArchive: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    onEdit: () -> Unit
 ) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 3.dp),
@@ -477,6 +497,7 @@ private fun HabitRow(
                 }
             }
             Row {
+                TextButton(onClick = onEdit, contentPadding = PaddingValues(horizontal = 3.dp)) { Text("Изм.", fontSize = 10.sp) }
                 TextButton(onClick = onArchive, contentPadding = PaddingValues(horizontal = 3.dp)) {
                     Text("Архив", fontSize = 10.sp)
                 }
@@ -596,8 +617,11 @@ private fun QuestCard(quest: QuestEntity, onComplete: () -> Unit, onDelete: () -
                     Text("Готово", fontSize = 12.sp)
                 }
             }
-            TextButton(onClick = onDelete, contentPadding = PaddingValues(horizontal = 4.dp)) {
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton(onClick = onEdit, contentPadding = PaddingValues(horizontal = 3.dp)) { Text("Изм.", fontSize = 10.sp) }
+                TextButton(onClick = onDelete, contentPadding = PaddingValues(horizontal = 4.dp)) {
                 Text("⋮", fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }
@@ -640,4 +664,33 @@ private fun CreateQuestDialog(onDismiss: () -> Unit, onCreate: (String, String) 
         shape = RoundedCornerShape(24.dp)
     )
 }
-\n@Composable\nprivate fun EditQuestDialog(quest: QuestEntity, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {\n    var title by rememberSaveable(quest.id) { mutableStateOf(quest.title) }\n    var category by rememberSaveable(quest.id) { mutableStateOf(quest.category) }\n    AlertDialog(onDismissRequest = onDismiss, title = { Text("Изменить задание") },\n        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            OutlinedTextField(value = title, onValueChange = { title = it.take(70) }, label = { Text("Название") }, singleLine = true)\n            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {\n                items(Categories) { item -> FilterChip(selected = category == item, onClick = { category = item }, label = { Text(item, fontSize = 11.sp) }) }\n            }\n        } },\n        confirmButton = { Button(onClick = { onSave(title, category) }, enabled = title.isNotBlank()) { Text("Сохранить") } },\n        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })\n}\n\n@Composable\nprivate fun EditHabitDialog(habit: HabitEntity, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {\n    var title by rememberSaveable(habit.id) { mutableStateOf(habit.title) }\n    var category by rememberSaveable(habit.id) { mutableStateOf(habit.category) }\n    AlertDialog(onDismissRequest = onDismiss, title = { Text("Изменить привычку") },\n        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            OutlinedTextField(value = title, onValueChange = { title = it.take(60) }, label = { Text("Название") }, singleLine = true)\n            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {\n                items(Categories) { item -> FilterChip(selected = category == item, onClick = { category = item }, label = { Text(item, fontSize = 11.sp) }) }\n            }\n        } },\n        confirmButton = { Button(onClick = { onSave(title, category) }, enabled = title.isNotBlank()) { Text("Сохранить") } },\n        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })\n}\n
+
+@Composable
+private fun EditQuestDialog(quest: QuestEntity, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {
+    var title by rememberSaveable(quest.id) { mutableStateOf(quest.title) }
+    var category by rememberSaveable(quest.id) { mutableStateOf(quest.category) }
+    AlertDialog(onDismissRequest = onDismiss, title = { Text("Изменить задание") },
+        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedTextField(value = title, onValueChange = { title = it.take(70) }, label = { Text("Название") }, singleLine = true)
+            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(Categories) { item -> FilterChip(selected = category == item, onClick = { category = item }, label = { Text(item, fontSize = 11.sp) }) }
+            }
+        } },
+        confirmButton = { Button(onClick = { onSave(title, category) }, enabled = title.isNotBlank()) { Text("Сохранить") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })
+}
+
+@Composable
+private fun EditHabitDialog(habit: HabitEntity, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {
+    var title by rememberSaveable(habit.id) { mutableStateOf(habit.title) }
+    var category by rememberSaveable(habit.id) { mutableStateOf(habit.category) }
+    AlertDialog(onDismissRequest = onDismiss, title = { Text("Изменить привычку") },
+        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedTextField(value = title, onValueChange = { title = it.take(60) }, label = { Text("Название") }, singleLine = true)
+            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                items(Categories) { item -> FilterChip(selected = category == item, onClick = { category = item }, label = { Text(item, fontSize = 11.sp) }) }
+            }
+        } },
+        confirmButton = { Button(onClick = { onSave(title, category) }, enabled = title.isNotBlank()) { Text("Сохранить") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })
+}
