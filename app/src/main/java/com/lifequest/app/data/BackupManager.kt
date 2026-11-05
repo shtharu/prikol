@@ -106,7 +106,14 @@ class BackupManager(private val database: LifeQuestDatabase) {
         return Snapshot(player, quests, habits, checkIns)
     }
 
-    private fun isValidDate(value: String): Boolean = try {\n        LocalDate.parse(value)\n        true\n    } catch (_: DateTimeParseException) {\n        false\n    }\n\n    private fun JSONObject.optLongOrNull(key: String): Long? =
+    private fun isValidDate(value: String): Boolean = try {
+        LocalDate.parse(value)
+        true
+    } catch (_: DateTimeParseException) {
+        false
+    }
+
+    private fun JSONObject.optLongOrNull(key: String): Long? =
         if (!has(key) || isNull(key)) null else getLong(key)
     private fun JSONObject.optStringOrNull(key: String): String? =
         if (!has(key) || isNull(key)) null else getString(key)
