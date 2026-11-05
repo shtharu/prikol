@@ -117,7 +117,12 @@ fun HomeScreen(viewModel: QuestViewModel) {
                 }
             }
             item { PlayerCard(state) }
-            item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton(onClick = { exportLauncher.launch("lifequest-backup.json") }) { Text("Экспорт прогресса") }; TextButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/*")) }) { Text("Восстановить") } } }
+            item {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { exportLauncher.launch("lifequest-backup.json") }) { Text("Экспорт прогресса") }
+                    TextButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/*")) }) { Text("Восстановить") }
+                }
+            }
             item { HabitsSection(state, showArchived = showArchivedHabits, onToggleArchived = { showArchivedHabits = !showArchivedHabits }, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit, onArchive = viewModel::archiveHabit, onUnarchive = viewModel::unarchiveHabit, onDelete = { habitToDelete = it }) }
             item { AchievementsSection(state.achievements, state.unlockedAchievements) }
             item {
@@ -189,6 +194,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
                     viewModel.importBackup(json) { result ->
                         result.onSuccess { Toast.makeText(context, "Прогресс восстановлен", Toast.LENGTH_SHORT).show() }
                             .onFailure { Toast.makeText(context, "Не удалось восстановить копию", Toast.LENGTH_LONG).show() }
+                    }
                 }) { Text("Заменить данные") }
             },
             dismissButton = { TextButton(onClick = { pendingBackupImport = null }) { Text("Отмена") } }
