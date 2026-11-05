@@ -8,7 +8,7 @@ Kotlin, Android Gradle Plugin, Jetpack Compose, Material 3, ViewModel, StateFlow
 - ViewModel: coordinates UI events and exposes StateFlow.
 - Repository: owns quest completion and progression transactions.
 - Data: Room entities, DAO, database, and explicit schema migrations.
-- Habits: recurring habit definitions and dated check-ins, protected by a unique `(habitId, date)` index.
+- Habits: recurring habit definitions and dated check-ins, protected by a unique `(habitId, date)` index; archive hides a habit without deleting its history, while permanent deletion removes its check-ins transactionally.
 - Domain: pure progression calculations and deterministic achievement evaluation.
 
 ## Data flow
