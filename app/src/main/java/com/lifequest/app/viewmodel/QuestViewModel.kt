@@ -8,6 +8,8 @@ import com.lifequest.app.data.PlayerProfileEntity
 import com.lifequest.app.data.QuestEntity
 import com.lifequest.app.data.QuestRepository
 import com.lifequest.app.domain.PlayerProgression
+import com.lifequest.app.domain.Achievement
+import com.lifequest.app.domain.AchievementEngine
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
@@ -24,6 +26,9 @@ data class HomeUiState(
     val level get() = PlayerProgression.level(player.totalXp)
     val xpInLevel get() = PlayerProgression.xpIntoLevel(player.totalXp)
     val habitsDoneToday get() = habits.count { it.lastCompletedDate == java.time.LocalDate.now().toString() }
+    val achievements: List<Achievement>
+        get() = AchievementEngine.evaluate(player, quests, habits, habitsDoneToday)
+    val unlockedAchievements get() = achievements.count { it.unlocked }
 }
 
 class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
