@@ -618,16 +618,24 @@ private fun buildActivityEntries(state: HomeUiState): List<ActivityEntry> {
 @Composable
 private fun ActivityHistorySection(state: HomeUiState) {
     val entries = buildActivityEntries(state)
-    val weekStart = LocalDate.now().minusDays(6)
-    val weekQuestXp = state.quests.sumOf { quest ->
-        val completedAt = quest.completedAt ?: return@sumOf 0
-        val date = Instant.ofEpochMilli(completedAt).atZone(ZoneId.systemDefault()).toLocalDate()
-        if (date >= weekStart) quest.xp else 0
+    val today = LocalDate.now()
+    val zone = ZoneId.systemDefault()
+    val weekStart = today.minusDays(6)
+    val dailyXp = (0L..6L).map { offset ->
+        val date = weekStart.plusDays(offset)
+        val questXp = state.quests.sumOf { quest ->
+            val completedAt = quest.completedAt ?: return@sumOf 0
+            val completedDate = Instant.ofEpochMilli(completedAt).atZone(zone).toLocalDate()
+            if (completedDate == date) quest.xp else 0
+        }
+        val habitXp = state.habitCheckIns.sumOf { checkIn ->
+            if (checkIn.date == date.toString()) checkIn.xpAwarded else 0
+        }
+        date to (questXp + habitXp)
     }
-    val weekHabitXp = state.habitCheckIns.sumOf { checkIn ->
-        val date = runCatching { LocalDate.parse(checkIn.date) }.getOrNull()
-        if (date != null && date >= weekStart) checkIn.xpAwarded else 0
-    }
+    val weekTotal = dailyXp.sumOf { it.second }
+    val maxDailyXp = dailyXp.maxOfOrNull { it.second }?.coerceAtLeast(1) ?: 1
+    val dayFormatter = DateTimeFormatter.ofPattern("EE", Locale("ru"))
     Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -641,9 +649,45 @@ private fun ActivityHistorySection(state: HomeUiState) {
                     Text("История активности", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     Text("Последние выполненные действия", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                 }
-                Text("+${weekQuestXp + weekHabitXp} XP", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Text("+$weekTotal XP", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
             Text("Опыт за последние 7 дней", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+            Row(
+                Modifier.fillMaxWidth().height(112.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.Bottom
+            ) {
+                dailyXp.forEach { (date, xp) ->
+                    Column(
+                        Modifier.weight(1f).fillMaxSize(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Bottom
+                    ) {
+                        Text(if (xp == 0) "·" else xp.toString(), fontSize = 9.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                        Box(
+                            Modifier.weight(1f).fillMaxWidth(),
+                            contentAlignment = Alignment.BottomCenter
+                        ) {
+                            Box(
+                                Modifier.width(13.dp)
+                                    .height((xp.toFloat() / maxDailyXp * 66f).coerceAtLeast(if (xp == 0) 3f else 7f).dp)
+                                    .clip(RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp))
+                                    .background(if (date == today) Color(0xFF77E1C8) else MaterialTheme.colorScheme.primary)
+                            )
+                        }
+                        Text(
+                            if (date == today) "сег." else date.format(dayFormatter).lowercase(Locale("ru")),
+                            fontSize = 9.sp,
+                            color = if (date == today) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Выполнено за неделю", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                Text("$weekTotal XP", fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+            }
             if (entries.isEmpty()) {
                 Text("Здесь появятся выполненные задания и отметки привычек.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             } else {
