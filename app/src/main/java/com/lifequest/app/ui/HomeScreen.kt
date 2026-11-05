@@ -66,6 +66,26 @@ fun HomeScreen(viewModel: QuestViewModel) {
     var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
     var habitToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
     var showArchivedHabits by rememberSaveable { mutableStateOf(false) }
+    var pendingBackupImport by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) viewModel.exportBackup { result ->
+            result.onSuccess { json ->
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray(Charsets.UTF_8)) }
+                        ?: error("write failed")
+                }.onSuccess { Toast.makeText(context, "Резервная копия сохранена", Toast.LENGTH_SHORT).show() }
+                 .onFailure { Toast.makeText(context, "Ошибка сохранения файла", Toast.LENGTH_LONG).show() }
+            }.onFailure { Toast.makeText(context, "Не удалось подготовить копию", Toast.LENGTH_LONG).show() }
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) runCatching {
+            context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                ?: error("read failed")
+        }.onSuccess { pendingBackupImport = it }
+         .onFailure { Toast.makeText(context, "Не удалось прочитать файл", Toast.LENGTH_LONG).show() }
+    }
 
     val visibleQuests = when (selectedFilter) {
         "Активные" -> state.quests.filter { it.completedAt == null }
