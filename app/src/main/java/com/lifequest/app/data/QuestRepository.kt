@@ -15,6 +15,7 @@ class QuestRepository(private val database: LifeQuestDatabase) {
     fun observePlayer() = dao.observePlayer()
     fun observeHabits() = dao.observeHabits()
     fun observeArchivedHabits() = dao.observeArchivedHabits()
+    fun observeHabitCheckIns() = dao.observeHabitCheckIns()
 
     suspend fun addQuest(title: String, category: String) {
         val cleanTitle = title.trim().take(70)
