@@ -33,4 +33,39 @@ class PlayerProgressionTest {
         assertEquals(20, PlayerProgression.xpFor("Здоровье"))
         assertEquals(30, PlayerProgression.xpFor("Мастерство"))
     }
+
+    @Test fun achievementsUnlockAtTheirActualThresholds() {
+        val quests = (1..10).map {
+            QuestEntity(title = "Quest $it", category = "Личное", xp = 20, completedAt = 1L)
+        }
+        val habits = (1..3).map {
+            HabitEntity(title = "Habit $it", category = "Здоровье", xp = 10)
+        }
+        val achievements = AchievementEngine.evaluate(
+            PlayerProfileEntity(totalXp = 400, streak = 7),
+            quests,
+            habits,
+            habitsDoneToday = 3
+        ).associateBy { it.id }
+
+        assertEquals(true, achievements.getValue("first-step").unlocked)
+        assertEquals(true, achievements.getValue("ten-quests").unlocked)
+        assertEquals(false, achievements.getValue("quarter-century").unlocked)
+        assertEquals(true, achievements.getValue("level-five").unlocked)
+        assertEquals(true, achievements.getValue("week-streak").unlocked)
+        assertEquals(true, achievements.getValue("habit-builder").unlocked)
+        assertEquals(true, achievements.getValue("daily-rhythm").unlocked)
+    }
+
+    @Test fun achievementProgressIsBoundedForDisplay() {
+        val achievements = AchievementEngine.evaluate(
+            PlayerProfileEntity(),
+            emptyList(),
+            emptyList(),
+            habitsDoneToday = -2
+        ).associateBy { it.id }
+
+        assertEquals("0 / 1", achievements.getValue("first-step").progressLabel)
+        assertEquals("0 / 3", achievements.getValue("daily-rhythm").progressLabel)
+    }
 }
