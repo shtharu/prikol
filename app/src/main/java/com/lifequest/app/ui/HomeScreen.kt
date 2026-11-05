@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lifequest.app.data.HabitEntity
 import com.lifequest.app.data.QuestEntity
 import com.lifequest.app.viewmodel.HomeUiState
 import com.lifequest.app.viewmodel.QuestViewModel
@@ -55,6 +56,7 @@ private val QuestFilters = listOf("Все", "Активные", "Выполне�
 fun HomeScreen(viewModel: QuestViewModel) {
     val state by viewModel.uiState.collectAsState()
     var showCreateDialog by rememberSaveable { mutableStateOf(false) }
+    var showCreateHabitDialog by rememberSaveable { mutableStateOf(false) }
     var selectedFilter by rememberSaveable { mutableStateOf("Активные") }
     var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
 
@@ -88,6 +90,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
                 }
             }
             item { PlayerCard(state) }
+            item { HabitsSection(state, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit) }
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
@@ -143,6 +146,16 @@ fun HomeScreen(viewModel: QuestViewModel) {
             }
             item { ActivitySummary(state) }
         }
+    }
+
+    if (showCreateHabitDialog) {
+        CreateHabitDialog(
+            onDismiss = { showCreateHabitDialog = false },
+            onCreate = { title, category ->
+                viewModel.addHabit(title, category)
+                showCreateHabitDialog = false
+            }
+        )
     }
 
     if (showCreateDialog) {
@@ -218,6 +231,129 @@ private fun PlayerCard(state: HomeUiState) {
             }
         }
     }
+}
+
+
+@Composable
+private fun HabitsSection(
+    state: HomeUiState,
+    onAdd: () -> Unit,
+    onComplete: (Long) -> Unit
+) {
+    val today = java.time.LocalDate.now().toString()
+    Card(
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Привычки", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        "${state.habitsDoneToday} из ${state.habits.size} выполнено сегодня",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp
+                    )
+                }
+                TextButton(onClick = onAdd) { Text("+ Добавить") }
+            }
+            if (state.habits.isEmpty()) {
+                Text(
+                    "Создай повторяющиеся действия — отмечай их каждый день и получай опыт за регулярность.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp
+                )
+            } else {
+                state.habits.forEach { habit ->
+                    HabitRow(habit = habit, isDoneToday = habit.lastCompletedDate == today) {
+                        onComplete(habit.id)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HabitRow(habit: HabitEntity, isDoneToday: Boolean, onComplete: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Box(
+            Modifier.size(38.dp).clip(RoundedCornerShape(12.dp))
+                .background(if (isDoneToday) Color(0xFF21443F) else MaterialTheme.colorScheme.surfaceVariant),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                if (isDoneToday) "✓" else categoryMark(habit.category),
+                color = if (isDoneToday) Color(0xFF77E1C8) else MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(habit.title, fontWeight = FontWeight.SemiBold)
+            Text(
+                "${habit.category} · серия ${habit.streak} дн. · +${habit.xp} XP",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 11.sp
+            )
+        }
+        if (isDoneToday) {
+            Text("ГОТОВО", color = Color(0xFF77E1C8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+        } else {
+            TextButton(onClick = onComplete, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                Text("Отметить", fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CreateHabitDialog(onDismiss: () -> Unit, onCreate: (String, String) -> Unit) {
+    var title by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf(Categories.first()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Новая привычка", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(
+                    value = title,
+                    onValueChange = { title = it.take(60) },
+                    label = { Text("Что повторять каждый день?") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+                )
+                Text("Направление", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(Categories) { item ->
+                        FilterChip(
+                            selected = category == item,
+                            onClick = { category = item },
+                            label = { Text(item, fontSize = 11.sp) }
+                        )
+                    }
+                }
+                Text(
+                    "За ежедневную отметку начисляется меньше опыта, чем за отдельное задание. Повторно отметить привычку сегодня нельзя.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp
+                )
+            }
+        },
+        confirmButton = {
+            Button(onClick = { onCreate(title, category) }, enabled = title.isNotBlank()) {
+                Text("Создать")
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } },
+        shape = RoundedCornerShape(24.dp)
+    )
 }
 
 @Composable
