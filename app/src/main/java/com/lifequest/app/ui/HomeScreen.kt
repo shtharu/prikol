@@ -634,6 +634,13 @@ private fun ActivityHistorySection(state: HomeUiState) {
         date to (questXp + habitXp)
     }
     val weekTotal = dailyXp.sumOf { it.second }
+    val weekQuestCount = state.quests.count { quest ->
+        val completedAt = quest.completedAt ?: return@count false
+        Instant.ofEpochMilli(completedAt).atZone(zone).toLocalDate() >= weekStart
+    }
+    val weekHabitCount = state.habitCheckIns.count { checkIn ->
+        runCatching { LocalDate.parse(checkIn.date) }.getOrNull()?.let { it >= weekStart } == true
+    }
     val maxDailyXp = dailyXp.maxOfOrNull { it.second }?.coerceAtLeast(1) ?: 1
     val dayFormatter = DateTimeFormatter.ofPattern("EE", Locale("ru"))
     Card(
@@ -687,6 +694,10 @@ private fun ActivityHistorySection(state: HomeUiState) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("Выполнено за неделю", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                 Text("$weekTotal XP", fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("Задания: $weekQuestCount", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                Text("Привычки: $weekHabitCount", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
             }
             if (entries.isEmpty()) {
                 Text("Здесь появятся выполненные задания и отметки привычек.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
