@@ -1,0 +1,254 @@
+package com.lifequest.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.lifequest.app.data.QuestEntity
+import com.lifequest.app.viewmodel.HomeUiState
+import com.lifequest.app.viewmodel.QuestViewModel
+
+private val Categories = listOf("Здоровье", "Интеллект", "Мастерство", "Отношения", "Порядок", "Личное")
+
+@Composable
+fun HomeScreen(viewModel: QuestViewModel) {
+    val state by viewModel.uiState.collectAsState()
+    var showCreateDialog by rememberSaveable { mutableStateOf(false) }
+
+    Scaffold(containerColor = MaterialTheme.colorScheme.background) { scaffoldPadding ->
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(scaffoldPadding),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("LIFEQUEST", fontSize = 13.sp, letterSpacing = 3.sp,
+                            color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
+                        Text("Твоя жизнь — твоя игра.", fontSize = 25.sp,
+                            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+                    }
+                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.size(46.dp)) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text("L", color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        }
+                    }
+                }
+            }
+            item { PlayerCard(state) }
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Твои задания", fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                        Text("${state.activeCount} активных · ${state.completedCount} выполнено",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                    }
+                    Button(onClick = { showCreateDialog = true }, shape = RoundedCornerShape(14.dp),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 11.dp)) {
+                        Text("+ Задание", fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+            if (state.quests.isEmpty() && !state.isLoading) {
+                item {
+                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        shape = RoundedCornerShape(20.dp)) {
+                        Column(Modifier.padding(20.dp)) {
+                            Text("Начни с малого", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                            Text("Добавь первое задание. Даже небольшой шаг — это прогресс.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+            items(state.quests, key = { it.id }) { quest ->
+                QuestCard(quest = quest, onComplete = { viewModel.completeQuest(quest.id) })
+            }
+            item {
+                Card(shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Серия активности", fontWeight = FontWeight.SemiBold)
+                            Text("Делай хотя бы один шаг каждый день",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        }
+                        Text("${state.player.streak} дн.", color = MaterialTheme.colorScheme.secondary,
+                            fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                    }
+                }
+            }
+        }
+    }
+
+    if (showCreateDialog) {
+        CreateQuestDialog(
+            onDismiss = { showCreateDialog = false },
+            onCreate = { title, category ->
+                viewModel.addQuest(title, category)
+                showCreateDialog = false
+            }
+        )
+    }
+}
+
+@Composable
+private fun PlayerCard(state: HomeUiState) {
+    Card(shape = RoundedCornerShape(26.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        modifier = Modifier.fillMaxWidth()) {
+        Box(Modifier.background(Brush.linearGradient(
+            listOf(Color(0xFF34265D), Color(0xFF172E3B), Color(0xFF171426))
+        )).padding(20.dp)) {
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("ТВОЙ УРОВЕНЬ", color = Color(0xFFD5C9FF), fontSize = 11.sp, letterSpacing = 2.sp)
+                        Text("${state.level}", color = Color.White, fontSize = 42.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text("ОПЫТ", color = Color(0xFFB9B3D0), fontSize = 11.sp, letterSpacing = 1.5.sp)
+                        Text("${state.player.totalXp} XP", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Spacer(Modifier.height(18.dp))
+                LinearProgressIndicator(
+                    progress = { state.xpInLevel / 100f },
+                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
+                    color = Color(0xFF9E83FF), trackColor = Color(0x55FFFFFF)
+                )
+                Spacer(Modifier.height(8.dp))
+                Text("${state.xpInLevel} / 100 XP до следующего уровня",
+                    color = Color(0xFFD0C9E7), fontSize = 12.sp)
+                Spacer(Modifier.height(16.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StatPill("ЗАДАНИЯ", "${state.completedCount}")
+                    StatPill("СЕРИЯ", "${state.player.streak} дн.")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatPill(label: String, value: String) {
+    Surface(color = Color(0x33211B38), shape = RoundedCornerShape(12.dp)) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text(label, color = Color(0xFFBDB4D8), fontSize = 9.sp, letterSpacing = 1.sp)
+            Text(value, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+        }
+    }
+}
+
+@Composable
+private fun QuestCard(quest: QuestEntity, onComplete: () -> Unit) {
+    val done = quest.completedAt != null
+    Card(shape = RoundedCornerShape(19.dp),
+        colors = CardDefaults.cardColors(containerColor =
+            if (done) MaterialTheme.colorScheme.surface.copy(alpha = 0.55f)
+            else MaterialTheme.colorScheme.surface)) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.size(42.dp).clip(RoundedCornerShape(13.dp))
+                .background(if (done) Color(0xFF21443F) else MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center) {
+                Text(if (done) "✓" else categoryMark(quest.category),
+                    color = if (done) Color(0xFF77E1C8) else MaterialTheme.colorScheme.primary,
+                    fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(quest.title, fontWeight = FontWeight.SemiBold,
+                    color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+                Text("${quest.category} · +${quest.xp} XP",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+            }
+            if (done) {
+                Text("ГОТОВО", color = Color(0xFF77E1C8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            } else {
+                TextButton(onClick = onComplete) { Text("Завершить", fontSize = 12.sp) }
+            }
+        }
+    }
+}
+
+private fun categoryMark(category: String) = when (category) {
+    "Здоровье" -> "+"
+    "Интеллект" -> "✦"
+    "Мастерство" -> "◆"
+    "Отношения" -> "♡"
+    "Порядок" -> "⌂"
+    else -> "•"
+}
+
+@Composable
+private fun CreateQuestDialog(onDismiss: () -> Unit, onCreate: (String, String) -> Unit) {
+    var title by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf(Categories.first()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Новое задание", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(value = title, onValueChange = { title = it.take(70) },
+                    label = { Text("Что хочешь сделать?") }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
+                Text("Направление", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(Categories) { item ->
+                        FilterChip(selected = category == item, onClick = { category = item },
+                            label = { Text(item, fontSize = 11.sp) })
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = { onCreate(title, category) }, enabled = title.isNotBlank()) { Text("Добавить") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } },
+        shape = RoundedCornerShape(24.dp)
+    )
+}

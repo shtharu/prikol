@@ -1,30 +1,33 @@
-# LIFEQUEST
+# LIFEQUEST — Android
 
-LIFEQUEST — single-page RPG for real life. Turn everyday actions into quests, experience, levels and skill progression.
+LIFEQUEST is being developed as a native Android application, not as a mobile website.
 
-## Run locally
-No build step or dependencies required. Open `index.html` in a modern browser, or serve the repository root:
+## Android foundation
+- Kotlin, Jetpack Compose, and Material 3
+- Room database; offline-first
+- Player XP and levels
+- Custom quests in six life categories
+- Transactional one-time quest completion rewards
+- Daily activity streak
+- Starter quests on first launch
+- Unit tests for progression rules
+- GitHub Actions workflow to test and assemble a debug APK
 
-```bash
-python -m http.server 8000
-```
+## Build
+Open the repository in Android Studio with JDK 17, Android SDK 36, and Gradle 8.13.
 
-Then open http://localhost:8000.
+If Gradle 8.13 is installed, run:
+    gradle :app:testDebugUnitTest
+    gradle :app:assembleDebug
 
-## Features
-- Responsive dark sci-fi interface for desktop and mobile
-- XP, player levels and rank progression
-- Create custom quests with category and difficulty
-- Complete quests to earn XP and develop skills
-- Daily rituals with progress tracking
-- Achievement collection
-- Personal journal
-- Local browser save via localStorage
-- JSON export and import for backups / moving data between browsers
+The debug APK is produced at app/build/outputs/apk/debug/app-debug.apk.
 
-## Data & privacy
-This first version stores progress locally in the browser using localStorage. It has no account system, remote database, sync between devices, or server-side backup. Export your save regularly if the data matters to you.
+## Data and privacy
+The app is offline-first. Progress is stored in the app's private Room database. The first milestone has no account, analytics, advertising, or cloud sync.
 
-## Project
-- `index.html` — complete self-contained application
-- Version: 1.1.0
+## Legacy prototype
+The root index.html is the earlier browser prototype retained for reference. It is not the Android application.
+
+## Project notes
+- Product scope: docs/PRODUCT.md
+- Architecture: docs/ARCHITECTURE.md
