@@ -58,11 +58,19 @@ class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
         viewModelScope.launch { repository.addQuest(title, category) }
     }
 
-    fun updateQuest(id: Long, title: String, category: String) {\n        viewModelScope.launch { repository.updateQuest(id, title, category) }\n    }\n\n    fun addHabit(title: String, category: String) {
+    fun updateQuest(id: Long, title: String, category: String) {
+        viewModelScope.launch { repository.updateQuest(id, title, category) }
+    }
+
+    fun addHabit(title: String, category: String) {
         viewModelScope.launch { repository.addHabit(title, category) }
     }
 
-    fun updateHabit(id: Long, title: String, category: String) {\n        viewModelScope.launch { repository.updateHabit(id, title, category) }\n    }\n\n    fun archiveHabit(id: Long) {
+    fun updateHabit(id: Long, title: String, category: String) {
+        viewModelScope.launch { repository.updateHabit(id, title, category) }
+    }
+
+    fun archiveHabit(id: Long) {
         viewModelScope.launch { repository.archiveHabit(id) }
     }
 
