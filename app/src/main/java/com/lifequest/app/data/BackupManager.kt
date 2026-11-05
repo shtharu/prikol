@@ -4,6 +4,8 @@ import androidx.room.withTransaction
 import org.json.JSONException
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.LocalDate
+import java.time.format.DateTimeParseException
 
 /** User-triggered JSON backup with validated, atomic restore. */
 class BackupManager(private val database: LifeQuestDatabase) {
@@ -67,7 +69,8 @@ class BackupManager(private val database: LifeQuestDatabase) {
             id = p.getInt("id"), totalXp = p.getInt("totalXp"),
             streak = p.getInt("streak"), lastActiveDate = p.getString("lastActiveDate")
         )
-        require(player.id == 1 && player.totalXp >= 0 && player.streak >= 0) {
+        require(player.id == 1 && player.totalXp >= 0 && player.streak >= 0 &&
+            (player.lastActiveDate.isEmpty() || isValidDate(player.lastActiveDate))) {
             "Некорректные данные профиля."
         }
 
@@ -75,14 +78,16 @@ class BackupManager(private val database: LifeQuestDatabase) {
             val q = a.getJSONObject(i)
             QuestEntity(q.getLong("id"), q.getString("title"), q.getString("category"),
                 q.getInt("xp"), q.getLong("createdAt"), q.optLongOrNull("completedAt"))
-                .also { require(it.id > 0 && it.title.isNotBlank() && it.xp >= 0) }
+                .also { require(it.id > 0 && it.title.isNotBlank() && it.xp >= 0 && it.createdAt >= 0 &&
+                    (it.completedAt == null || it.completedAt >= it.createdAt)) }
         } }
         val habits = root.getJSONArray("habits").let { a -> (0 until a.length()).map { i ->
             val h = a.getJSONObject(i)
             HabitEntity(h.getLong("id"), h.getString("title"), h.getString("category"),
                 h.getInt("xp"), h.getLong("createdAt"), h.getInt("streak"),
                 h.optStringOrNull("lastCompletedDate"), h.getBoolean("isArchived"))
-                .also { require(it.id > 0 && it.title.isNotBlank() && it.xp >= 0 && it.streak >= 0) }
+                .also { require(it.id > 0 && it.title.isNotBlank() && it.xp >= 0 && it.streak >= 0 &&
+                    it.createdAt >= 0 && (it.lastCompletedDate == null || isValidDate(it.lastCompletedDate))) }
         } }
         val habitIds = habits.map { it.id }.toSet()
         val checkIns = root.getJSONArray("checkIns").let { a -> (0 until a.length()).map { i ->
@@ -90,7 +95,7 @@ class BackupManager(private val database: LifeQuestDatabase) {
             HabitCheckInEntity(x.getLong("id"), x.getLong("habitId"),
                 x.getString("date"), x.getInt("xpAwarded"))
                 .also { require(it.id > 0 && it.habitId in habitIds &&
-                    it.date.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) && it.xpAwarded >= 0) }
+                    isValidDate(it.date) && it.xpAwarded >= 0) }
         } }
         require(quests.map { it.id }.distinct().size == quests.size) { "Повторяются ID заданий." }
         require(habits.map { it.id }.distinct().size == habits.size) { "Повторяются ID привычек." }
@@ -101,7 +106,7 @@ class BackupManager(private val database: LifeQuestDatabase) {
         return Snapshot(player, quests, habits, checkIns)
     }
 
-    private fun JSONObject.optLongOrNull(key: String): Long? =
+    private fun isValidDate(value: String): Boolean = try {\n        LocalDate.parse(value)\n        true\n    } catch (_: DateTimeParseException) {\n        false\n    }\n\n    private fun JSONObject.optLongOrNull(key: String): Long? =
         if (!has(key) || isNull(key)) null else getLong(key)
     private fun JSONObject.optStringOrNull(key: String): String? =
         if (!has(key) || isNull(key)) null else getString(key)
