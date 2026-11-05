@@ -3,6 +3,7 @@ package com.lifequest.app.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.lifequest.app.data.HabitEntity
 import com.lifequest.app.data.PlayerProfileEntity
 import com.lifequest.app.data.QuestEntity
 import com.lifequest.app.data.QuestRepository
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 
 data class HomeUiState(
     val quests: List<QuestEntity> = emptyList(),
+    val habits: List<HabitEntity> = emptyList(),
     val player: PlayerProfileEntity = PlayerProfileEntity(),
     val isLoading: Boolean = true
 ) {
@@ -21,11 +23,16 @@ data class HomeUiState(
     val activeCount get() = quests.size - completedCount
     val level get() = PlayerProgression.level(player.totalXp)
     val xpInLevel get() = PlayerProgression.xpIntoLevel(player.totalXp)
+    val habitsDoneToday get() = habits.count { it.lastCompletedDate == java.time.LocalDate.now().toString() }
 }
 
 class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
-    val uiState = combine(repository.observeQuests(), repository.observePlayer()) { quests, player ->
-        HomeUiState(quests, player ?: PlayerProfileEntity(), false)
+    val uiState = combine(
+        repository.observeQuests(),
+        repository.observePlayer(),
+        repository.observeHabits()
+    ) { quests, player, habits ->
+        HomeUiState(quests, habits, player ?: PlayerProfileEntity(), false)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     init {
@@ -34,6 +41,14 @@ class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
 
     fun addQuest(title: String, category: String) {
         viewModelScope.launch { repository.addQuest(title, category) }
+    }
+
+    fun addHabit(title: String, category: String) {
+        viewModelScope.launch { repository.addHabit(title, category) }
+    }
+
+    fun completeHabit(id: Long) {
+        viewModelScope.launch { repository.completeHabit(id) }
     }
 
     fun completeQuest(id: Long) {
