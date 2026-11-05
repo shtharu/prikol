@@ -67,11 +67,17 @@ interface QuestDao {
     @Query("SELECT * FROM habits WHERE isArchived = 0 ORDER BY createdAt DESC")
     fun observeHabits(): Flow<List<HabitEntity>>
 
+    @Query("SELECT * FROM habits WHERE isArchived = 1 ORDER BY createdAt DESC")
+    fun observeArchivedHabits(): Flow<List<HabitEntity>>
+
     @Query("SELECT * FROM quests WHERE id = :id LIMIT 1")
     suspend fun getQuest(id: Long): QuestEntity?
 
     @Query("SELECT * FROM habits WHERE id = :id LIMIT 1")
     suspend fun getHabit(id: Long): HabitEntity?
+
+    @Query("UPDATE habits SET isArchived = 0 WHERE id = :id AND isArchived = 1")
+    suspend fun unarchiveHabit(id: Long): Int
 
     @Query("SELECT * FROM player_profile WHERE id = 1 LIMIT 1")
     suspend fun getPlayer(): PlayerProfileEntity?
