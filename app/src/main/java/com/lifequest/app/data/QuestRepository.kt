@@ -1,7 +1,6 @@
 package com.lifequest.app.data
 import androidx.room.withTransaction
 import com.lifequest.app.domain.PlayerProgression
-import java.time.LocalDate
 class QuestRepository(private val database: LifeQuestDatabase) {
     private val dao = database.questDao()
     fun observeQuests() = dao.observeQuests()
@@ -15,15 +14,11 @@ class QuestRepository(private val database: LifeQuestDatabase) {
     suspend fun completeQuest(id: Long): Boolean = database.withTransaction {
         val quest = dao.getQuest(id) ?: return@withTransaction false
         if (quest.completedAt != null) return@withTransaction false
-        val today = LocalDate.now().toString()
-        val yesterday = LocalDate.now().minusDays(1).toString()
+        val today = java.time.LocalDate.now().toString()
         val player = dao.getPlayer() ?: PlayerProfileEntity()
-        val streak = when (player.lastActiveDate) {
-            today -> player.streak
-            yesterday -> player.streak + 1
-            else -> 1
-        }
-        dao.markQuestComplete(id, System.currentTimeMillis())
+        val changed = dao.markQuestComplete(id, System.currentTimeMillis())
+        if (changed != 1) return@withTransaction false
+        val streak = PlayerProgression.nextStreak(player.streak, player.lastActiveDate, today)
         dao.savePlayer(player.copy(totalXp = player.totalXp + quest.xp,
             streak = streak, lastActiveDate = today))
         true

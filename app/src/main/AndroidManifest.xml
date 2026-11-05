@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:name=".LifeQuestApplication" android:allowBackup="true"
-        android:label="LIFEQUEST" android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <application android:name=".LifeQuestApplication" android:allowBackup="false"
+        android:label="LIFEQUEST" android:icon="@mipmap/ic_launcher" android:supportsRtl="true"
+        android:theme="@style/Theme.LifeQuest">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -13,6 +13,12 @@ class PlayerProgressionTest {
         assertEquals(0, PlayerProgression.xpIntoLevel(100))
         assertEquals(42, PlayerProgression.xpIntoLevel(242))
     }
+    @Test fun streakContinuesOnlyOnConsecutiveLocalDays() {
+        assertEquals(4, PlayerProgression.nextStreak(3, "2026-11-04", "2026-11-05"))
+        assertEquals(3, PlayerProgression.nextStreak(3, "2026-11-05", "2026-11-05"))
+        assertEquals(1, PlayerProgression.nextStreak(3, "2026-11-02", "2026-11-05"))
+    }
+
     @Test fun categoryRewardsAreDefined() {
         assertEquals(20, PlayerProgression.xpFor("Здоровье"))
         assertEquals(30, PlayerProgression.xpFor("Мастерство"))
