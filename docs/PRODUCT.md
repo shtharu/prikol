@@ -9,6 +9,8 @@ A native Android RPG that turns real-life actions into meaningful game progressi
 - Player level and XP progression.
 - Custom quests grouped by life category.
 - One-time quest completion rewards.
+- Daily habits with individual streaks, one check-in per local day, and repeatable XP rewards.
+- Daily habit completion summary on the home screen.
 - Consecutive-day activity streak.
 - Starter quests for a new installation.
 
