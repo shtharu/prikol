@@ -1,5 +1,9 @@
 package com.lifequest.app
 import com.lifequest.app.domain.PlayerProgression
+import com.lifequest.app.domain.AchievementEngine
+import com.lifequest.app.data.HabitEntity
+import com.lifequest.app.data.PlayerProfileEntity
+import com.lifequest.app.data.QuestEntity
 import org.junit.Assert.assertEquals
 import org.junit.Test
 class PlayerProgressionTest {
