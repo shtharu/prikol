@@ -35,6 +35,16 @@ class QuestRepository(private val database: LifeQuestDatabase) {
         )
     }
 
+    suspend fun archiveHabit(id: Long): Boolean = database.withTransaction {
+        val habit = dao.getHabit(id) ?: return@withTransaction false
+        if (habit.isArchived) return@withTransaction false
+        dao.updateHabit(habit.copy(isArchived = true)) == 1
+    }
+
+    suspend fun deleteHabit(id: Long): Boolean = database.withTransaction {
+        dao.deleteHabit(id) == 1
+    }
+
     suspend fun completeHabit(id: Long): Boolean = database.withTransaction {
         val habit = dao.getHabit(id) ?: return@withTransaction false
         if (habit.isArchived) return@withTransaction false
