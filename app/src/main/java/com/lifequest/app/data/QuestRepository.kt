@@ -28,7 +28,14 @@ class QuestRepository(private val database: LifeQuestDatabase) {
         )
     }
 
-    suspend fun updateQuest(id: Long, title: String, category: String): Boolean = database.withTransaction {\n        val quest = dao.getQuest(id) ?: return@withTransaction false\n        val cleanTitle = title.trim().take(70)\n        if (cleanTitle.isBlank()) return@withTransaction false\n        dao.updateQuest(quest.copy(title = cleanTitle, category = category)) == 1\n    }\n\n    suspend fun addHabit(title: String, category: String) {
+    suspend fun updateQuest(id: Long, title: String, category: String): Boolean = database.withTransaction {
+        val quest = dao.getQuest(id) ?: return@withTransaction false
+        val cleanTitle = title.trim().take(70)
+        if (cleanTitle.isBlank()) return@withTransaction false
+        dao.updateQuest(quest.copy(title = cleanTitle, category = category)) == 1
+    }
+
+    suspend fun addHabit(title: String, category: String) {
         val cleanTitle = title.trim().take(60)
         if (cleanTitle.isBlank()) return
         dao.insertHabit(
@@ -40,7 +47,14 @@ class QuestRepository(private val database: LifeQuestDatabase) {
         )
     }
 
-    suspend fun updateHabit(id: Long, title: String, category: String): Boolean = database.withTransaction {\n        val habit = dao.getHabit(id) ?: return@withTransaction false\n        val cleanTitle = title.trim().take(60)\n        if (cleanTitle.isBlank()) return@withTransaction false\n        dao.updateHabit(habit.copy(title = cleanTitle, category = category, xp = PlayerProgression.habitXpFor(category))) == 1\n    }\n\n    suspend fun archiveHabit(id: Long): Boolean = database.withTransaction {
+    suspend fun updateHabit(id: Long, title: String, category: String): Boolean = database.withTransaction {
+        val habit = dao.getHabit(id) ?: return@withTransaction false
+        val cleanTitle = title.trim().take(60)
+        if (cleanTitle.isBlank()) return@withTransaction false
+        dao.updateHabit(habit.copy(title = cleanTitle, category = category, xp = PlayerProgression.habitXpFor(category))) == 1
+    }
+
+    suspend fun archiveHabit(id: Long): Boolean = database.withTransaction {
         val habit = dao.getHabit(id) ?: return@withTransaction false
         if (habit.isArchived) return@withTransaction false
         dao.updateHabit(habit.copy(isArchived = true)) == 1
