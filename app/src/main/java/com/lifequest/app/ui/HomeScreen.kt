@@ -60,6 +60,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
     var showCreateHabitDialog by rememberSaveable { mutableStateOf(false) }
     var selectedFilter by rememberSaveable { mutableStateOf("Активные") }
     var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
+    var habitToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
 
     val visibleQuests = when (selectedFilter) {
         "Активные" -> state.quests.filter { it.completedAt == null }
@@ -91,7 +92,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
                 }
             }
             item { PlayerCard(state) }
-            item { HabitsSection(state, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit) }
+            item { HabitsSection(state, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit, onArchive = viewModel::archiveHabit, onDelete = { habitToDelete = it }) }
             item { AchievementsSection(state.achievements, state.unlockedAchievements) }
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -167,6 +168,22 @@ fun HomeScreen(viewModel: QuestViewModel) {
                 viewModel.addQuest(title, category)
                 showCreateDialog = false
             }
+        )
+    }
+
+    val deletingHabit = state.habits.firstOrNull { it.id == habitToDelete }
+    if (deletingHabit != null) {
+        AlertDialog(
+            onDismissRequest = { habitToDelete = null },
+            title = { Text("Удалить привычку?") },
+            text = { Text("«${deletingHabit.title}» и её историю отметок будут удалены. Уже полученный опыт останется.") },
+            confirmButton = {
+                Button(onClick = {
+                    viewModel.deleteHabit(deletingHabit.id)
+                    habitToDelete = null
+                }) { Text("Удалить") }
+            },
+            dismissButton = { TextButton(onClick = { habitToDelete = null }) { Text("Отмена") } }
         )
     }
 
@@ -339,7 +356,7 @@ private fun AchievementsSection(achievements: List<Achievement>, unlockedCount: 
 }
 
 @Composable
-private fun HabitRow(habit: HabitEntity, isDoneToday: Boolean, onComplete: () -> Unit) {
+private fun HabitRow(\n    habit: HabitEntity,\n    isDoneToday: Boolean,\n    onComplete: () -> Unit,\n    onArchive: () -> Unit,\n    onDelete: () -> Unit\n) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
