@@ -49,17 +49,26 @@ import com.lifequest.app.viewmodel.HomeUiState
 import com.lifequest.app.viewmodel.QuestViewModel
 
 private val Categories = listOf("Здоровье", "Интеллект", "Мастерство", "Отношения", "Порядок", "Личное")
+private val QuestFilters = listOf("Все", "Активные", "Выполненные")
 
 @Composable
 fun HomeScreen(viewModel: QuestViewModel) {
     val state by viewModel.uiState.collectAsState()
     var showCreateDialog by rememberSaveable { mutableStateOf(false) }
+    var selectedFilter by rememberSaveable { mutableStateOf("Активные") }
+    var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
+
+    val visibleQuests = when (selectedFilter) {
+        "Активные" -> state.quests.filter { it.completedAt == null }
+        "Выполненные" -> state.quests.filter { it.completedAt != null }
+        else -> state.quests
+    }
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { scaffoldPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(scaffoldPadding),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -92,35 +101,47 @@ fun HomeScreen(viewModel: QuestViewModel) {
                     }
                 }
             }
-            if (state.quests.isEmpty() && !state.isLoading) {
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    QuestFilters.forEach { filter ->
+                        FilterChip(selected = selectedFilter == filter,
+                            onClick = { selectedFilter = filter }, label = { Text(filter) })
+                    }
+                }
+            }
+            if (visibleQuests.isEmpty() && !state.isLoading) {
                 item {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                         shape = RoundedCornerShape(20.dp)) {
-                        Column(Modifier.padding(20.dp)) {
-                            Text("Начни с малого", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                            Text("Добавь первое задание. Даже небольшой шаг — это прогресс.",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                when (selectedFilter) {
+                                    "Активные" -> "Все задачи выполнены"
+                                    "Выполненные" -> "История пока пуста"
+                                    else -> "Начни с малого"
+                                },
+                                fontWeight = FontWeight.Bold, fontSize = 18.sp
+                            )
+                            Text(
+                                when (selectedFilter) {
+                                    "Активные" -> "Отличная работа. Добавь новое задание, когда будешь готов."
+                                    "Выполненные" -> "Здесь появятся задания, которые ты завершишь."
+                                    else -> "Добавь первое задание. Даже небольшой шаг — это прогресс."
+                                },
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
             }
-            items(state.quests, key = { it.id }) { quest ->
-                QuestCard(quest = quest, onComplete = { viewModel.completeQuest(quest.id) })
+            items(visibleQuests, key = { it.id }) { quest ->
+                QuestCard(
+                    quest = quest,
+                    onComplete = { viewModel.completeQuest(quest.id) },
+                    onDelete = { questToDelete = quest.id }
+                )
             }
-            item {
-                Card(shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                    Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text("Серия активности", fontWeight = FontWeight.SemiBold)
-                            Text("Делай хотя бы один шаг каждый день",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
-                        }
-                        Text("${state.player.streak} дн.", color = MaterialTheme.colorScheme.secondary,
-                            fontWeight = FontWeight.Bold, fontSize = 22.sp)
-                    }
-                }
-            }
+            item { ActivitySummary(state) }
         }
     }
 
@@ -130,6 +151,32 @@ fun HomeScreen(viewModel: QuestViewModel) {
             onCreate = { title, category ->
                 viewModel.addQuest(title, category)
                 showCreateDialog = false
+            }
+        )
+    }
+
+    val deletingQuest = state.quests.firstOrNull { it.id == questToDelete }
+    if (deletingQuest != null) {
+        AlertDialog(
+            onDismissRequest = { questToDelete = null },
+            title = { Text("Удалить задание?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("«${deletingQuest.title}» будет удалено из списка.")
+                    if (deletingQuest.completedAt != null) {
+                        Text("Уже полученный опыт останется у персонажа.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    viewModel.deleteQuest(deletingQuest.id)
+                    questToDelete = null
+                }) { Text("Удалить") }
+            },
+            dismissButton = {
+                TextButton(onClick = { questToDelete = null }) { Text("Отмена") }
             }
         )
     }
@@ -174,6 +221,31 @@ private fun PlayerCard(state: HomeUiState) {
 }
 
 @Composable
+private fun ActivitySummary(state: HomeUiState) {
+    Card(shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Твой прогресс", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                SummaryValue("Выполнено", state.completedCount.toString(), Modifier.weight(1f))
+                SummaryValue("В ожидании", state.activeCount.toString(), Modifier.weight(1f))
+                SummaryValue("Серия", "${state.player.streak} дн.", Modifier.weight(1f))
+            }
+            Text("Каждое выполненное задание приближает тебя к следующему уровню.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun SummaryValue(label: String, value: String, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Text(value, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        Text(label, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
 private fun StatPill(label: String, value: String) {
     Surface(color = Color(0x33211B38), shape = RoundedCornerShape(12.dp)) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -185,14 +257,14 @@ private fun StatPill(label: String, value: String) {
 }
 
 @Composable
-private fun QuestCard(quest: QuestEntity, onComplete: () -> Unit) {
+private fun QuestCard(quest: QuestEntity, onComplete: () -> Unit, onDelete: () -> Unit) {
     val done = quest.completedAt != null
     Card(shape = RoundedCornerShape(19.dp),
         colors = CardDefaults.cardColors(containerColor =
             if (done) MaterialTheme.colorScheme.surface.copy(alpha = 0.55f)
             else MaterialTheme.colorScheme.surface)) {
-        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(Modifier.size(42.dp).clip(RoundedCornerShape(13.dp))
                 .background(if (done) Color(0xFF21443F) else MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center) {
@@ -209,7 +281,12 @@ private fun QuestCard(quest: QuestEntity, onComplete: () -> Unit) {
             if (done) {
                 Text("ГОТОВО", color = Color(0xFF77E1C8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
             } else {
-                TextButton(onClick = onComplete) { Text("Завершить", fontSize = 12.sp) }
+                TextButton(onClick = onComplete, contentPadding = PaddingValues(horizontal = 5.dp)) {
+                    Text("Готово", fontSize = 12.sp)
+                }
+            }
+            TextButton(onClick = onDelete, contentPadding = PaddingValues(horizontal = 4.dp)) {
+                Text("⋮", fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
