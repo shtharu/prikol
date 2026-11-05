@@ -94,6 +94,9 @@ interface QuestDao {
     @Query("SELECT * FROM habit_checkins")
     suspend fun getAllHabitCheckIns(): List<HabitCheckInEntity>
 
+    @Query("SELECT * FROM habit_checkins ORDER BY date DESC, id DESC")
+    fun observeHabitCheckIns(): Flow<List<HabitCheckInEntity>>
+
     @Query("DELETE FROM quests")
     suspend fun clearQuests()
 
