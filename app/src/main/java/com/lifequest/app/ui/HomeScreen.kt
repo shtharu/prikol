@@ -37,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -204,16 +205,18 @@ fun HomeScreen(viewModel: QuestViewModel) {
         )
     }
 
-    if (habitToEdit != null) {
-        EditHabitDialog(habit = habitToEdit!!, onDismiss = { habitToEdit = null }, onSave = { title, category ->
-            viewModel.updateHabit(habitToEdit!!.id, title, category)
+    val editingHabit = habitToEdit
+    if (editingHabit != null) {
+        EditHabitDialog(habit = editingHabit, onDismiss = { habitToEdit = null }, onSave = { title, category ->
+            viewModel.updateHabit(editingHabit.id, title, category)
             habitToEdit = null
         })
     }
 
-    if (questToEdit != null) {
-        EditQuestDialog(quest = questToEdit!!, onDismiss = { questToEdit = null }, onSave = { title, category ->
-            viewModel.updateQuest(questToEdit!!.id, title, category)
+    val editingQuest = questToEdit
+    if (editingQuest != null) {
+        EditQuestDialog(quest = editingQuest, onDismiss = { questToEdit = null }, onSave = { title, category ->
+            viewModel.updateQuest(editingQuest.id, title, category)
             questToEdit = null
         })
     }
