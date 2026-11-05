@@ -19,6 +19,12 @@ class PlayerProgressionTest {
         assertEquals(1, PlayerProgression.nextStreak(3, "2026-11-02", "2026-11-05"))
     }
 
+    @Test fun habitRewardsAreSmallerThanOneTimeQuestRewards() {
+        assertEquals(10, PlayerProgression.habitXpFor("Здоровье"))
+        assertEquals(12, PlayerProgression.habitXpFor("Интеллект"))
+        assertEquals(8, PlayerProgression.habitXpFor("Порядок"))
+    }
+
     @Test fun categoryRewardsAreDefined() {
         assertEquals(20, PlayerProgression.xpFor("Здоровье"))
         assertEquals(30, PlayerProgression.xpFor("Мастерство"))
