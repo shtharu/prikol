@@ -63,7 +63,7 @@ const rituals=[{id:'water',label:'Выпить стакан воды',xp:5},{id:
 function fresh(){return {name:'Путник',xp:0,totalXp:0,completed:0,quests:defaults.map(x=>({...x})),rituals:{},ritualDate:'',lastProgressDate:'',streak:0,skills:{health:0,mind:0,craft:0,social:0,order:0,spirit:0},journal:[],createdAt:new Date().toISOString()}}
 let state=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.quests))return {...fresh(),...s}}catch(e){}return fresh()}
-function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(error){console.warn('LIFEQUEST save failed',error)}}
 function dateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function level(){return Math.floor(state.totalXp/100)+1}
