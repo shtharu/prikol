@@ -103,6 +103,9 @@ interface QuestDao {
     @Query("DELETE FROM quests WHERE id = :id")
     suspend fun deleteQuest(id: Long): Int
 
+    @Query("DELETE FROM habit_checkins WHERE habitId = :id")
+    suspend fun deleteHabitCheckIns(id: Long): Int
+
     @Query("DELETE FROM habits WHERE id = :id")
     suspend fun deleteHabit(id: Long): Int
 }
