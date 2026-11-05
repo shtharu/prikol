@@ -46,6 +46,14 @@ class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
         viewModelScope.launch { repository.seedStarterQuests() }
     }
 
+    fun exportBackup(onResult: (Result<String>) -> Unit) {
+        viewModelScope.launch { onResult(runCatching { repository.exportBackup() }) }
+    }
+
+    fun importBackup(json: String, onResult: (Result<Unit>) -> Unit) {
+        viewModelScope.launch { onResult(runCatching { repository.importBackup(json) }) }
+    }
+
     fun addQuest(title: String, category: String) {
         viewModelScope.launch { repository.addQuest(title, category) }
     }
