@@ -362,7 +362,13 @@ private fun AchievementsSection(achievements: List<Achievement>, unlockedCount: 
 }
 
 @Composable
-private fun HabitRow(\n    habit: HabitEntity,\n    isDoneToday: Boolean,\n    onComplete: () -> Unit,\n    onArchive: () -> Unit,\n    onDelete: () -> Unit\n) {
+private fun HabitRow(
+    habit: HabitEntity,
+    isDoneToday: Boolean,
+    onComplete: () -> Unit,
+    onArchive: () -> Unit,
+    onDelete: () -> Unit
+) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
