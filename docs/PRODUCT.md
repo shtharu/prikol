@@ -3,15 +3,14 @@
 ## Product
 A native Android RPG that turns real-life actions into meaningful game progression. The app should make personal development rewarding without turning every minute into a productivity contest.
 
-## First playable release
+## Implemented foundation
 - Native Android UI built with Kotlin and Jetpack Compose.
-- Offline-first operation; progress stays in the device's local database.
-- Player level and XP progression.
-- Custom quests grouped by life category.
-- One-time quest completion rewards.
+- Offline-first operation; progress stays in the device's local Room database.
+- Player level, XP progression, and daily activity streak.
+- Custom one-time quests grouped by six life categories, with filters and safe deletion.
 - Daily habits with individual streaks, one check-in per local day, and repeatable XP rewards.
-- Daily habit completion summary on the home screen.
-- Consecutive-day activity streak.
+- Seven automatically evaluated achievements covering quests, level, streak, and habits.
+- Progress indicators and achievement unlock states on the home screen.
 - Starter quests for a new installation.
 
 ## Design principles
@@ -21,5 +20,12 @@ A native Android RPG that turns real-life actions into meaningful game progressi
 - Reward consistency, not perfection.
 - No account, analytics SDK, ads, or network permission in the first release.
 
-## Not in the first release
-Cloud sync, social features, payments, public profiles, AI coach, push reminders, complex inventory, and leaderboards.
+## Remaining release requirements
+- Backup/export and restore with integrity checks.
+- Habit editing, archiving, and deletion.
+- Notifications with user-controlled schedules and exact-alarm-free defaults.
+- Accessibility, small-screen, large-font, rotation, and lifecycle QA.
+- Room migration instrumentation tests and physical-device testing.
+- Release signing, privacy policy, store listing, and final release build.
+
+Cloud sync, social features, payments, public profiles, AI coach, and leaderboards remain out of scope until separately designed.
