@@ -257,9 +257,12 @@ private fun PlayerCard(state: HomeUiState) {
 @Composable
 private fun HabitsSection(
     state: HomeUiState,
+    showArchived: Boolean,
+    onToggleArchived: () -> Unit,
     onAdd: () -> Unit,
     onComplete: (Long) -> Unit,
     onArchive: (Long) -> Unit,
+    onUnarchive: (Long) -> Unit,
     onDelete: (Long) -> Unit
 ) {
     val today = java.time.LocalDate.now().toString()
@@ -280,7 +283,12 @@ private fun HabitsSection(
                         fontSize = 12.sp
                     )
                 }
-                Column(horizontalAlignment = Alignment.End) {\n                    TextButton(onClick = onAdd) { Text("+ Добавить") }\n                    TextButton(onClick = onToggleArchived) { Text(if (showArchived) "Скрыть архив" else "Архив (${state.archivedHabits.size})") }\n                }
+                Column(horizontalAlignment = Alignment.End) {
+                    TextButton(onClick = onAdd) { Text("+ Добавить") }
+                    TextButton(onClick = onToggleArchived) {
+                        Text(if (showArchived) "Скрыть архив" else "Архив (${state.archivedHabits.size})")
+                    }
+                }
             }
             if (state.habits.isEmpty()) {
                 Text(
@@ -299,10 +307,27 @@ private fun HabitsSection(
                     )
                 }
             }
+            if (showArchived) {
+                if (state.archivedHabits.isEmpty()) {
+                    Text("Архив пуст", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                } else {
+                    state.archivedHabits.forEach { habit ->
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(habit.title, fontWeight = FontWeight.SemiBold)
+                                Text("${habit.category} · архив", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                            }
+                            TextButton(onClick = { onUnarchive(habit.id) }) { Text("Вернуть") }
+                            TextButton(onClick = { onDelete(habit.id) }) {
+                                Text("×", color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
-
 @Composable
 private fun AchievementsSection(achievements: List<Achievement>, unlockedCount: Int) {
     Card(
