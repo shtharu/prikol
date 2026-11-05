@@ -85,6 +85,36 @@ interface QuestDao {
     @Query("SELECT COUNT(*) FROM quests")
     suspend fun questCount(): Int
 
+    @Query("SELECT * FROM quests")
+    suspend fun getAllQuests(): List<QuestEntity>
+
+    @Query("SELECT * FROM habits")
+    suspend fun getAllHabits(): List<HabitEntity>
+
+    @Query("SELECT * FROM habit_checkins")
+    suspend fun getAllHabitCheckIns(): List<HabitCheckInEntity>
+
+    @Query("DELETE FROM quests")
+    suspend fun clearQuests()
+
+    @Query("DELETE FROM habits")
+    suspend fun clearHabits()
+
+    @Query("DELETE FROM habit_checkins")
+    suspend fun clearHabitCheckIns()
+
+    @Query("DELETE FROM player_profile")
+    suspend fun clearPlayer()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertQuests(quests: List<QuestEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertHabits(habits: List<HabitEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertHabitCheckIns(checkIns: List<HabitCheckInEntity>)
+
     @Insert
     suspend fun insertQuest(quest: QuestEntity)
 
