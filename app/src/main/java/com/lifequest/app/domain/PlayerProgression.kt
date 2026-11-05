@@ -8,6 +8,15 @@ object PlayerProgression {
         return if (lastActiveDate == yesterday) currentStreak.coerceAtLeast(0) + 1 else 1
     }
 
+    fun habitXpFor(category: String): Int = when (category) {
+        "Здоровье" -> 10
+        "Интеллект" -> 12
+        "Мастерство" -> 12
+        "Отношения" -> 10
+        "Порядок" -> 8
+        else -> 10
+    }
+
     fun xpFor(category: String): Int = when (category) {
         "Здоровье" -> 20
         "Интеллект" -> 25
