@@ -52,6 +52,14 @@ class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
         viewModelScope.launch { repository.addHabit(title, category) }
     }
 
+    fun archiveHabit(id: Long) {
+        viewModelScope.launch { repository.archiveHabit(id) }
+    }
+
+    fun deleteHabit(id: Long) {
+        viewModelScope.launch { repository.deleteHabit(id) }
+    }
+
     fun completeHabit(id: Long) {
         viewModelScope.launch { repository.completeHabit(id) }
     }
