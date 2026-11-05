@@ -1,0 +1,20 @@
+package com.lifequest.app
+import com.lifequest.app.domain.PlayerProgression
+import org.junit.Assert.assertEquals
+import org.junit.Test
+class PlayerProgressionTest {
+    @Test fun levelStartsAtOne() { assertEquals(1, PlayerProgression.level(0)) }
+    @Test fun levelAdvancesEveryHundredXp() {
+        assertEquals(1, PlayerProgression.level(99))
+        assertEquals(2, PlayerProgression.level(100))
+        assertEquals(3, PlayerProgression.level(200))
+    }
+    @Test fun xpIntoLevelWrapsAtHundred() {
+        assertEquals(0, PlayerProgression.xpIntoLevel(100))
+        assertEquals(42, PlayerProgression.xpIntoLevel(242))
+    }
+    @Test fun categoryRewardsAreDefined() {
+        assertEquals(20, PlayerProgression.xpFor("Здоровье"))
+        assertEquals(30, PlayerProgression.xpFor("Мастерство"))
+    }
+}
