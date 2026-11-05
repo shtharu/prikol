@@ -130,7 +130,7 @@ interface QuestDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun savePlayer(player: PlayerProfileEntity)
 
-    @Query("UPDATE quests SET completedAt = :completedAt WHERE id = :id AND completedAt IS NULL")
+    @androidx.room.Update\n    suspend fun updateQuest(quest: QuestEntity): Int\n\n    @Query("UPDATE quests SET completedAt = :completedAt WHERE id = :id AND completedAt IS NULL")
     suspend fun markQuestComplete(id: Long, completedAt: Long): Int
 
     @Query("UPDATE habits SET streak = :streak, lastCompletedDate = :date WHERE id = :id AND isArchived = 0")
