@@ -2,12 +2,14 @@ package com.lifequest.app.data
 
 import androidx.room.withTransaction
 import com.lifequest.app.domain.PlayerProgression
+import java.time.LocalDate
 
 class QuestRepository(private val database: LifeQuestDatabase) {
     private val dao = database.questDao()
 
     fun observeQuests() = dao.observeQuests()
     fun observePlayer() = dao.observePlayer()
+    fun observeHabits() = dao.observeHabits()
 
     suspend fun addQuest(title: String, category: String) {
         val cleanTitle = title.trim().take(70)
@@ -21,10 +23,49 @@ class QuestRepository(private val database: LifeQuestDatabase) {
         )
     }
 
+    suspend fun addHabit(title: String, category: String) {
+        val cleanTitle = title.trim().take(60)
+        if (cleanTitle.isBlank()) return
+        dao.insertHabit(
+            HabitEntity(
+                title = cleanTitle,
+                category = category,
+                xp = PlayerProgression.habitXpFor(category)
+            )
+        )
+    }
+
+    suspend fun completeHabit(id: Long): Boolean = database.withTransaction {
+        val habit = dao.getHabit(id) ?: return@withTransaction false
+        if (habit.isArchived) return@withTransaction false
+        val today = LocalDate.now().toString()
+        if (habit.lastCompletedDate == today) return@withTransaction false
+
+        val inserted = dao.insertHabitCheckIn(
+            HabitCheckInEntity(habitId = id, date = today, xpAwarded = habit.xp)
+        )
+        if (inserted == -1L) return@withTransaction false
+
+        val nextHabitStreak = if (habit.lastCompletedDate == null) 1
+            else PlayerProgression.nextStreak(habit.streak, habit.lastCompletedDate, today)
+        dao.updateHabitProgress(id, nextHabitStreak, today)
+
+        val player = dao.getPlayer() ?: PlayerProfileEntity()
+        val globalStreak = PlayerProgression.nextStreak(player.streak, player.lastActiveDate, today)
+        dao.savePlayer(
+            player.copy(
+                totalXp = player.totalXp + habit.xp,
+                streak = globalStreak,
+                lastActiveDate = today
+            )
+        )
+        true
+    }
+
     suspend fun completeQuest(id: Long): Boolean = database.withTransaction {
         val quest = dao.getQuest(id) ?: return@withTransaction false
         if (quest.completedAt != null) return@withTransaction false
-        val today = java.time.LocalDate.now().toString()
+        val today = LocalDate.now().toString()
         val player = dao.getPlayer() ?: PlayerProfileEntity()
         val changed = dao.markQuestComplete(id, System.currentTimeMillis())
         if (changed != 1) return@withTransaction false
