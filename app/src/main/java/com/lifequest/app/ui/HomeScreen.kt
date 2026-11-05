@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lifequest.app.domain.Achievement
 import com.lifequest.app.data.HabitEntity
 import com.lifequest.app.data.QuestEntity
 import com.lifequest.app.viewmodel.HomeUiState
@@ -91,6 +92,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
             }
             item { PlayerCard(state) }
             item { HabitsSection(state, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit) }
+            item { AchievementsSection(state.achievements, state.unlockedAchievements) }
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
@@ -271,6 +273,65 @@ private fun HabitsSection(
                     HabitRow(habit = habit, isDoneToday = habit.lastCompletedDate == today) {
                         onComplete(habit.id)
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AchievementsSection(achievements: List<Achievement>, unlockedCount: Int) {
+    Card(
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Достижения", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("$unlockedCount из ${achievements.size} открыто",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                }
+                Text("✦", color = MaterialTheme.colorScheme.primary, fontSize = 24.sp)
+            }
+            achievements.forEach { achievement ->
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(
+                            if (achievement.unlocked) Color(0xFF21443F)
+                            else MaterialTheme.colorScheme.surfaceVariant
+                        ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            if (achievement.unlocked) "✓" else "◇",
+                            color = if (achievement.unlocked) Color(0xFF77E1C8)
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(achievement.title, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        Text(achievement.description, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                        LinearProgressIndicator(
+                            progress = { (achievement.progress.toFloat() / achievement.target).coerceIn(0f, 1f) },
+                            modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape),
+                            color = if (achievement.unlocked) Color(0xFF68E0D0) else MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant
+                        )
+                    }
+                    Text(
+                        achievement.progressLabel,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 10.sp
+                    )
                 }
             }
         }
