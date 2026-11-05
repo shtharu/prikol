@@ -10,6 +10,7 @@ class QuestRepository(private val database: LifeQuestDatabase) {
     fun observeQuests() = dao.observeQuests()
     fun observePlayer() = dao.observePlayer()
     fun observeHabits() = dao.observeHabits()
+    fun observeArchivedHabits() = dao.observeArchivedHabits()
 
     suspend fun addQuest(title: String, category: String) {
         val cleanTitle = title.trim().take(70)
@@ -39,6 +40,10 @@ class QuestRepository(private val database: LifeQuestDatabase) {
         val habit = dao.getHabit(id) ?: return@withTransaction false
         if (habit.isArchived) return@withTransaction false
         dao.updateHabit(habit.copy(isArchived = true)) == 1
+    }
+
+    suspend fun unarchiveHabit(id: Long): Boolean = database.withTransaction {
+        dao.unarchiveHabit(id) == 1
     }
 
     suspend fun deleteHabit(id: Long): Boolean = database.withTransaction {
