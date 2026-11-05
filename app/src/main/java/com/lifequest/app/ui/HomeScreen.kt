@@ -51,9 +51,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lifequest.app.domain.Achievement
 import com.lifequest.app.data.HabitEntity
+import com.lifequest.app.data.HabitCheckInEntity
 import com.lifequest.app.data.QuestEntity
 import com.lifequest.app.viewmodel.HomeUiState
 import com.lifequest.app.viewmodel.QuestViewModel
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 private val Categories = listOf("Здоровье", "Интеллект", "Мастерство", "Отношения", "Порядок", "Личное")
 private val QuestFilters = listOf("Все", "Активные", "Выполненные")
@@ -183,6 +189,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
                 )
             }
             item { ActivitySummary(state) }
+            item { ActivityHistorySection(state) }
         }
     }
 
@@ -568,6 +575,101 @@ private fun ActivitySummary(state: HomeUiState) {
             }
             Text("Каждое выполненное задание приближает тебя к следующему уровню.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+        }
+    }
+}
+
+private data class ActivityEntry(
+    val key: String,
+    val title: String,
+    val dateLabel: String,
+    val xp: Int,
+    val sortTime: Long
+)
+
+private fun buildActivityEntries(state: HomeUiState): List<ActivityEntry> {
+    val zone = ZoneId.systemDefault()
+    val formatter = DateTimeFormatter.ofPattern("d MMM", Locale("ru"))
+    val habitNames = (state.habits + state.archivedHabits).associateBy { it.id }
+    val questEntries = state.quests.mapNotNull { quest ->
+        val completedAt = quest.completedAt ?: return@mapNotNull null
+        val date = Instant.ofEpochMilli(completedAt).atZone(zone).toLocalDate()
+        ActivityEntry(
+            key = "quest-${quest.id}",
+            title = quest.title,
+            dateLabel = date.format(formatter),
+            xp = quest.xp,
+            sortTime = completedAt
+        )
+    }
+    val habitEntries = state.habitCheckIns.map { checkIn ->
+        val date = runCatching { LocalDate.parse(checkIn.date) }.getOrNull()
+        ActivityEntry(
+            key = "habit-${checkIn.id}",
+            title = habitNames[checkIn.habitId]?.title ?: "Привычка",
+            dateLabel = date?.format(formatter) ?: checkIn.date,
+            xp = checkIn.xpAwarded,
+            sortTime = date?.atStartOfDay(zone)?.toInstant()?.toEpochMilli() ?: 0L
+        )
+    }
+    return (questEntries + habitEntries).sortedByDescending { it.sortTime }
+}
+
+@Composable
+private fun ActivityHistorySection(state: HomeUiState) {
+    val entries = buildActivityEntries(state)
+    val weekStart = LocalDate.now().minusDays(6)
+    val weekQuestXp = state.quests.sumOf { quest ->
+        val completedAt = quest.completedAt ?: return@sumOf 0
+        val date = Instant.ofEpochMilli(completedAt).atZone(ZoneId.systemDefault()).toLocalDate()
+        if (date >= weekStart) quest.xp else 0
+    }
+    val weekHabitXp = state.habitCheckIns.sumOf { checkIn ->
+        val date = runCatching { LocalDate.parse(checkIn.date) }.getOrNull()
+        if (date != null && date >= weekStart) checkIn.xpAwarded else 0
+    }
+    Card(
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("История активности", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    Text("Последние выполненные действия", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                }
+                Text("+${weekQuestXp + weekHabitXp} XP", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            }
+            Text("Опыт за последние 7 дней", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+            if (entries.isEmpty()) {
+                Text("Здесь появятся выполненные задания и отметки привычек.", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+            } else {
+                entries.take(10).forEach { entry ->
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Box(
+                            Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("✓", color = Color(0xFF77E1C8), fontWeight = FontWeight.Bold)
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(entry.title, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                            Text(entry.dateLabel, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Text("+${entry.xp} XP", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+                if (entries.size > 10) {
+                    Text("Показаны последние 10 из ${entries.size} событий", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.sp)
+                }
+            }
         }
     }
 }
