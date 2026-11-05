@@ -257,7 +257,9 @@ private fun PlayerCard(state: HomeUiState) {
 private fun HabitsSection(
     state: HomeUiState,
     onAdd: () -> Unit,
-    onComplete: (Long) -> Unit
+    onComplete: (Long) -> Unit,
+    onArchive: (Long) -> Unit,
+    onDelete: (Long) -> Unit
 ) {
     val today = java.time.LocalDate.now().toString()
     Card(
@@ -287,9 +289,13 @@ private fun HabitsSection(
                 )
             } else {
                 state.habits.forEach { habit ->
-                    HabitRow(habit = habit, isDoneToday = habit.lastCompletedDate == today) {
-                        onComplete(habit.id)
-                    }
+                    HabitRow(
+                        habit = habit,
+                        isDoneToday = habit.lastCompletedDate == today,
+                        onComplete = { onComplete(habit.id) },
+                        onArchive = { onArchive(habit.id) },
+                        onDelete = { onDelete(habit.id) }
+                    )
                 }
             }
         }
@@ -381,11 +387,21 @@ private fun HabitRow(\n    habit: HabitEntity,\n    isDoneToday: Boolean,\n    o
                 fontSize = 11.sp
             )
         }
-        if (isDoneToday) {
-            Text("ГОТОВО", color = Color(0xFF77E1C8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-        } else {
-            TextButton(onClick = onComplete, contentPadding = PaddingValues(horizontal = 8.dp)) {
-                Text("Отметить", fontSize = 12.sp)
+        Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(0.dp)) {
+            if (isDoneToday) {
+                Text("ГОТОВО", color = Color(0xFF77E1C8), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            } else {
+                TextButton(onClick = onComplete, contentPadding = PaddingValues(horizontal = 6.dp)) {
+                    Text("Отметить", fontSize = 11.sp)
+                }
+            }
+            Row {
+                TextButton(onClick = onArchive, contentPadding = PaddingValues(horizontal = 3.dp)) {
+                    Text("Архив", fontSize = 10.sp)
+                }
+                TextButton(onClick = onDelete, contentPadding = PaddingValues(horizontal = 3.dp)) {
+                    Text("×", fontSize = 16.sp, color = MaterialTheme.colorScheme.error)
+                }
             }
         }
     }
