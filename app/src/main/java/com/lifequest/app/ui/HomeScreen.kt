@@ -63,7 +63,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
     var showCreateDialog by rememberSaveable { mutableStateOf(false) }
     var showCreateHabitDialog by rememberSaveable { mutableStateOf(false) }
     var selectedFilter by rememberSaveable { mutableStateOf("Активные") }
-    var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
+    var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }\n    var questToEdit by remember { mutableStateOf<QuestEntity?>(null) }\n    var habitToEdit by remember { mutableStateOf<HabitEntity?>(null) }
     var habitToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
     var showArchivedHabits by rememberSaveable { mutableStateOf(false) }
     var pendingBackupImport by rememberSaveable { mutableStateOf<String?>(null) }
@@ -123,7 +123,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
                     TextButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/*")) }) { Text("Восстановить") }
                 }
             }
-            item { HabitsSection(state, showArchived = showArchivedHabits, onToggleArchived = { showArchivedHabits = !showArchivedHabits }, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit, onArchive = viewModel::archiveHabit, onUnarchive = viewModel::unarchiveHabit, onDelete = { habitToDelete = it }) }
+            item { HabitsSection(state, showArchived = showArchivedHabits, onToggleArchived = { showArchivedHabits = !showArchivedHabits }, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit, onArchive = viewModel::archiveHabit, onUnarchive = viewModel::unarchiveHabit, onDelete = { habitToDelete = it }, onEdit = { id -> habitToEdit = (state.habits + state.archivedHabits).firstOrNull { it.id == id } }) }
             item { AchievementsSection(state.achievements, state.unlockedAchievements) }
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -201,7 +201,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
         )
     }
 
-    if (showCreateHabitDialog) {
+    if (habitToEdit != null) {\n        EditHabitDialog(habit = habitToEdit!!, onDismiss = { habitToEdit = null }, onSave = { title, category ->\n            viewModel.updateHabit(habitToEdit!!.id, title, category)\n            habitToEdit = null\n        })\n    }\n\n    if (questToEdit != null) {\n        EditQuestDialog(quest = questToEdit!!, onDismiss = { questToEdit = null }, onSave = { title, category ->\n            viewModel.updateQuest(questToEdit!!.id, title, category)\n            questToEdit = null\n        })\n    }\n\n    if (showCreateHabitDialog) {
         CreateHabitDialog(
             onDismiss = { showCreateHabitDialog = false },
             onCreate = { title, category ->
@@ -568,7 +568,7 @@ private fun StatPill(label: String, value: String) {
 }
 
 @Composable
-private fun QuestCard(quest: QuestEntity, onComplete: () -> Unit, onDelete: () -> Unit) {
+private fun QuestCard(quest: QuestEntity, onComplete: () -> Unit, onDelete: () -> Unit, onEdit: () -> Unit) {
     val done = quest.completedAt != null
     Card(shape = RoundedCornerShape(19.dp),
         colors = CardDefaults.cardColors(containerColor =
@@ -640,3 +640,4 @@ private fun CreateQuestDialog(onDismiss: () -> Unit, onCreate: (String, String) 
         shape = RoundedCornerShape(24.dp)
     )
 }
+\n@Composable\nprivate fun EditQuestDialog(quest: QuestEntity, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {\n    var title by rememberSaveable(quest.id) { mutableStateOf(quest.title) }\n    var category by rememberSaveable(quest.id) { mutableStateOf(quest.category) }\n    AlertDialog(onDismissRequest = onDismiss, title = { Text("Изменить задание") },\n        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            OutlinedTextField(value = title, onValueChange = { title = it.take(70) }, label = { Text("Название") }, singleLine = true)\n            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {\n                items(Categories) { item -> FilterChip(selected = category == item, onClick = { category = item }, label = { Text(item, fontSize = 11.sp) }) }\n            }\n        } },\n        confirmButton = { Button(onClick = { onSave(title, category) }, enabled = title.isNotBlank()) { Text("Сохранить") } },\n        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })\n}\n\n@Composable\nprivate fun EditHabitDialog(habit: HabitEntity, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {\n    var title by rememberSaveable(habit.id) { mutableStateOf(habit.title) }\n    var category by rememberSaveable(habit.id) { mutableStateOf(habit.category) }\n    AlertDialog(onDismissRequest = onDismiss, title = { Text("Изменить привычку") },\n        text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {\n            OutlinedTextField(value = title, onValueChange = { title = it.take(60) }, label = { Text("Название") }, singleLine = true)\n            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {\n                items(Categories) { item -> FilterChip(selected = category == item, onClick = { category = item }, label = { Text(item, fontSize = 11.sp) }) }\n            }\n        } },\n        confirmButton = { Button(onClick = { onSave(title, category) }, enabled = title.isNotBlank()) { Text("Сохранить") } },\n        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })\n}\n
