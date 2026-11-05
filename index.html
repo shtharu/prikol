@@ -69,7 +69,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function level(){return Math.floor(state.totalXp/100)+1}
 function rank(l){return l<3?'Новичок':l<5?'Искатель':l<8?'Практик':l<12?'Мастер':l<18?'Ветеран':l<25?'Элита':'Легенда'}
 function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2300)}
-function addXP(amount,cat){const before=level();state.xp+=amount;state.totalXp+=amount;if(cat&&state.skills[cat]!==undefined)state.skills[cat]+=amount;const after=level();if(after>before)notify('Новый уровень! Теперь ты: '+rank(after));}
+function addXP(amount,cat){const before=level();const gain=Math.max(0,Math.floor(amount));state.totalXp+=gain;state.xp=state.totalXp%100;if(cat&&state.skills[cat]!==undefined)state.skills[cat]+=gain;const after=level();if(after>before)notify('Новый уровень! Теперь ты: '+rank(after));}
 function markProgress(){const today=dateKey(),yesterday=new Date(Date.now()-86400000);const y=yesterday.getFullYear()+'-'+String(yesterday.getMonth()+1).padStart(2,'0')+'-'+String(yesterday.getDate()).padStart(2,'0');if(state.lastProgressDate!==today){state.streak=state.lastProgressDate===y?state.streak+1:1;state.lastProgressDate=today}}
 function dailyReset(){if(state.ritualDate!==dateKey()){state.rituals={};state.ritualDate=dateKey()}}
 function finishQuest(id){const q=state.quests.find(x=>x.id===id);if(!q||q.done)return;q.done=true;state.completed++;addXP(q.xp,q.category);markProgress();persist();render();notify('Задание выполнено · +'+q.xp+' XP')}
