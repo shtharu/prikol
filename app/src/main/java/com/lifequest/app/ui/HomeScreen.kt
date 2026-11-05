@@ -172,7 +172,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
         )
     }
 
-    val deletingHabit = state.habits.firstOrNull { it.id == habitToDelete }
+    val deletingHabit = (state.habits + state.archivedHabits).firstOrNull { it.id == habitToDelete }
     if (deletingHabit != null) {
         AlertDialog(
             onDismissRequest = { habitToDelete = null },
