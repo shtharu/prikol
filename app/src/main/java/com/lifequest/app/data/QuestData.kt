@@ -85,6 +85,9 @@ interface QuestDao {
     @Insert
     suspend fun insertHabit(habit: HabitEntity)
 
+    @androidx.room.Update
+    suspend fun updateHabit(habit: HabitEntity): Int
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertHabitCheckIn(checkIn: HabitCheckInEntity): Long
 
@@ -99,6 +102,9 @@ interface QuestDao {
 
     @Query("DELETE FROM quests WHERE id = :id")
     suspend fun deleteQuest(id: Long): Int
+
+    @Query("DELETE FROM habits WHERE id = :id")
+    suspend fun deleteHabit(id: Long): Int
 }
 
 @Database(
