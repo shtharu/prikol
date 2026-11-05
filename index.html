@@ -94,7 +94,7 @@ document.getElementById('questForm').addEventListener('submit',e=>{e.preventDefa
 document.getElementById('saveJournal').onclick=()=>{const el=document.getElementById('journalText'),value=el.value.trim();if(!value){notify('Сначала напиши пару строк');return}state.journal.push({date:new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeStyle:'short'}).format(new Date()),text:value});el.value='';render();notify('Запись сохранена')};
 document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='lifequest-save.json';a.click();URL.revokeObjectURL(url);notify('Сохранение экспортировано')};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!Array.isArray(s.quests)||typeof s.totalXp!=='number')throw Error();state={...fresh(),...s};render();notify('Сохранение загружено')}catch(err){notify('Не удалось прочитать файл сохранения')}e.target.value=''};
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(!s||!Array.isArray(s.quests)||typeof s.totalXp!=='number'||s.quests.length>1000)throw Error();state=normalizeState(s);dailyReset();render();notify('Сохранение загружено')}catch(err){notify('Файл повреждён или имеет неверный формат')}e.target.value=''};
 render();
 </script>
 </body></html>
