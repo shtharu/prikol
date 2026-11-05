@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.lifequest.app.data.HabitEntity
+import com.lifequest.app.data.HabitCheckInEntity
 import com.lifequest.app.data.PlayerProfileEntity
 import com.lifequest.app.data.QuestEntity
 import com.lifequest.app.data.QuestRepository
@@ -20,7 +21,8 @@ data class HomeUiState(
     val habits: List<HabitEntity> = emptyList(),
     val archivedHabits: List<HabitEntity> = emptyList(),
     val player: PlayerProfileEntity = PlayerProfileEntity(),
-    val isLoading: Boolean = true
+    val isLoading: Boolean = true,
+    val habitCheckIns: List<HabitCheckInEntity> = emptyList()
 ) {
     val completedCount get() = quests.count { it.completedAt != null }
     val activeCount get() = quests.size - completedCount
@@ -37,9 +39,10 @@ class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
         repository.observeQuests(),
         repository.observePlayer(),
         repository.observeHabits(),
-        repository.observeArchivedHabits()
-    ) { quests, player, habits, archivedHabits ->
-        HomeUiState(quests, habits, archivedHabits, player ?: PlayerProfileEntity(), false)
+        repository.observeArchivedHabits(),
+        repository.observeHabitCheckIns()
+    ) { quests, player, habits, archivedHabits, habitCheckIns ->
+        HomeUiState(quests, habits, archivedHabits, player ?: PlayerProfileEntity(), false, habitCheckIns)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     init {
