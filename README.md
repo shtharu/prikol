@@ -14,11 +14,11 @@ LIFEQUEST is being developed as a native Android application, not as a mobile we
 - GitHub Actions workflow to test and assemble a debug APK
 
 ## Build
-Open the repository in Android Studio with JDK 17, Android SDK 36, and Gradle 8.13.
+Open the repository in Android Studio with JDK 17 and Android SDK 36. The repository includes Gradle launch scripts that download Gradle 8.13 on first use.
 
-If Gradle 8.13 is installed, run:
-    gradle :app:testDebugUnitTest
-    gradle :app:assembleDebug
+Run:
+    ./gradlew :app:testDebugUnitTest
+    ./gradlew :app:assembleDebug
 
 The debug APK is produced at app/build/outputs/apk/debug/app-debug.apk.
 
