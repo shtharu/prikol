@@ -61,6 +61,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
     var selectedFilter by rememberSaveable { mutableStateOf("Активные") }
     var questToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
     var habitToDelete by rememberSaveable { mutableStateOf<Long?>(null) }
+    var showArchivedHabits by rememberSaveable { mutableStateOf(false) }
 
     val visibleQuests = when (selectedFilter) {
         "Активные" -> state.quests.filter { it.completedAt == null }
@@ -92,7 +93,7 @@ fun HomeScreen(viewModel: QuestViewModel) {
                 }
             }
             item { PlayerCard(state) }
-            item { HabitsSection(state, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit, onArchive = viewModel::archiveHabit, onDelete = { habitToDelete = it }) }
+            item { HabitsSection(state, showArchived = showArchivedHabits, onToggleArchived = { showArchivedHabits = !showArchivedHabits }, onAdd = { showCreateHabitDialog = true }, onComplete = viewModel::completeHabit, onArchive = viewModel::archiveHabit, onUnarchive = viewModel::unarchiveHabit, onDelete = { habitToDelete = it }) }
             item { AchievementsSection(state.achievements, state.unlockedAchievements) }
             item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -279,7 +280,7 @@ private fun HabitsSection(
                         fontSize = 12.sp
                     )
                 }
-                TextButton(onClick = onAdd) { Text("+ Добавить") }
+                Column(horizontalAlignment = Alignment.End) {\n                    TextButton(onClick = onAdd) { Text("+ Добавить") }\n                    TextButton(onClick = onToggleArchived) { Text(if (showArchived) "Скрыть архив" else "Архив (${state.archivedHabits.size})") }\n                }
             }
             if (state.habits.isEmpty()) {
                 Text(
