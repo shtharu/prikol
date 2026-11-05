@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 data class HomeUiState(
     val quests: List<QuestEntity> = emptyList(),
     val habits: List<HabitEntity> = emptyList(),
+    val archivedHabits: List<HabitEntity> = emptyList(),
     val player: PlayerProfileEntity = PlayerProfileEntity(),
     val isLoading: Boolean = true
 ) {
@@ -35,9 +36,10 @@ class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
     val uiState = combine(
         repository.observeQuests(),
         repository.observePlayer(),
-        repository.observeHabits()
-    ) { quests, player, habits ->
-        HomeUiState(quests, habits, player ?: PlayerProfileEntity(), false)
+        repository.observeHabits(),
+        repository.observeArchivedHabits()
+    ) { quests, player, habits, archivedHabits ->
+        HomeUiState(quests, habits, archivedHabits, player ?: PlayerProfileEntity(), false)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
     init {
@@ -54,6 +56,10 @@ class QuestViewModel(private val repository: QuestRepository) : ViewModel() {
 
     fun archiveHabit(id: Long) {
         viewModelScope.launch { repository.archiveHabit(id) }
+    }
+
+    fun unarchiveHabit(id: Long) {
+        viewModelScope.launch { repository.unarchiveHabit(id) }
     }
 
     fun deleteHabit(id: Long) {
