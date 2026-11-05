@@ -6,6 +6,10 @@ import java.time.LocalDate
 
 class QuestRepository(private val database: LifeQuestDatabase) {
     private val dao = database.questDao()
+    private val backupManager = BackupManager(database)
+
+    suspend fun exportBackup(): String = backupManager.exportJson()
+    suspend fun importBackup(json: String) = backupManager.importJson(json)
 
     fun observeQuests() = dao.observeQuests()
     fun observePlayer() = dao.observePlayer()
