@@ -42,6 +42,7 @@ class QuestRepository(private val database: LifeQuestDatabase) {
     }
 
     suspend fun deleteHabit(id: Long): Boolean = database.withTransaction {
+        dao.deleteHabitCheckIns(id)
         dao.deleteHabit(id) == 1
     }
 
