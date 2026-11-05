@@ -8,7 +8,7 @@ A native Android RPG that turns real-life actions into meaningful game progressi
 - Offline-first operation; progress stays in the device's local Room database.
 - Player level, XP progression, and daily activity streak.
 - Custom one-time quests grouped by six life categories, with filters and safe deletion.
-- Daily habits with individual streaks, one check-in per local day, and repeatable XP rewards.
+- Daily habits with individual streaks, one check-in per local day, repeatable XP rewards, archive, and confirmed permanent deletion.
 - Seven automatically evaluated achievements covering quests, level, streak, and habits.
 - Progress indicators and achievement unlock states on the home screen.
 - Starter quests for a new installation.
