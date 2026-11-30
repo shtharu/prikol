@@ -379,30 +379,54 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
 }
 
 
-/* Окно персонажа: экипировка слева, сумка справа */
-.profile-overlay{width:min(900px,calc(100vw - 24px));height:min(86vh,760px);max-height:86vh;overflow:hidden;padding:38px 14px 14px}
-.profile-overlay>h2{margin-bottom:12px}
-.profile-layout{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);gap:12px;height:calc(100% - 42px);min-height:0;text-align:left}
-.profile-character,.profile-inventory{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px;background:#211a14;border:2px solid #8e693f}
-.profile-character{text-align:center}
-.profile-avatar{width:clamp(74px,12vw,112px);height:clamp(86px,14vw,126px);margin:2px auto 8px;display:grid;place-items:center;font-size:clamp(52px,8vw,78px);color:#f2d89e;background:linear-gradient(145deg,#65513a,#2c261e);border:3px solid #c5a36b;box-shadow:inset 0 0 0 2px #e5c27c33}
-.profile-name{color:#f2d28f;font-weight:900;margin-bottom:10px;font-size:12px}
-.profile-equipment-slot{padding:8px 6px;margin:6px 0;background:#30271e;border:2px solid #8c6a43;text-align:left;font-size:10px;overflow-wrap:anywhere}
-.profile-equipment-slot b{display:block;color:#f2d28f;margin-bottom:3px}
-.profile-equipment-slot button{min-height:32px;padding:4px 8px;font-size:9px;margin-top:5px}
-.profile-inventory h3{margin:0 0 8px;text-align:center;color:#f2d28f;font-size:14px}
-#profileBag .entry{font-size:10px;padding:8px 2px;overflow-wrap:anywhere}
-#profileBag .entry button{min-height:32px;padding:4px 7px;font-size:9px;margin:5px 3px 0 0}
-#profileBag .inventory-section{font-size:11px;margin:10px 0 4px}
-#profileBag .small{font-size:10px}
+/* Окно персонажа: пиксельная панель по новому референсу */
+.profile-overlay{width:min(760px,calc(100vw - 20px));height:min(590px,86vh);max-height:86vh;min-height:310px;overflow:hidden;padding:38px 12px 12px;background:linear-gradient(145deg,#713e4b,#4b2937 58%,#382431);border:5px solid #849b94;border-radius:4px;box-shadow:inset 0 0 0 3px #d0c4a0, inset 0 0 0 6px #4c3940,0 8px 0 #28302b,0 24px 70px #000d;image-rendering:pixelated}
+.profile-overlay:before{content:"";position:absolute;inset:7px;pointer-events:none;border:1px solid #d6c49b;box-shadow:inset 0 0 0 2px #6c4a4b}
+.profile-overlay>h2{position:relative;z-index:1;width:max-content;max-width:70%;margin:0 auto 12px;padding:4px 28px;color:#f2d9a8;font:900 13px "Courier New",monospace;letter-spacing:.18em;text-shadow:2px 2px #38202b;background:#633848;border:2px solid #b39a70;box-shadow:0 3px 0 #38202b}
+.profile-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.38fr);gap:10px;height:calc(100% - 37px);min-height:0;text-align:left}
+.profile-character,.profile-inventory{min-width:0;min-height:0;overflow:hidden;padding:9px;background:linear-gradient(180deg,#653746,#4a2b38);border:2px solid #a68b70;box-shadow:inset 0 0 0 2px #39242f,inset 0 0 14px #20131c}
+.profile-character{text-align:center;display:flex;flex-direction:column;align-items:stretch}
+.profile-section-title{color:#e7cda0;font:900 10px "Courier New",monospace;letter-spacing:.14em;text-align:center;margin:0 0 8px;text-shadow:1px 1px #2b1c23}
+.profile-avatar{width:clamp(76px,10vw,108px);height:clamp(86px,13vw,120px);margin:2px auto 6px;display:grid;place-items:center;font-size:clamp(55px,8vw,76px);color:#f5dca8;background:linear-gradient(145deg,#805d49,#3d2c32);border:3px solid #c4a777;box-shadow:inset 0 0 0 2px #e5c27c33,0 3px 0 #2a1c23;image-rendering:pixelated}
+.profile-name{color:#f2d28f;font:900 11px "Courier New",monospace;margin:0 0 3px}
+.profile-class{font:9px "Courier New",monospace;color:#d4b995;margin-bottom:8px;min-height:12px}
+#profileEquipment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:auto}
+.profile-equipment-slot{min-width:0;min-height:58px;padding:5px 3px;background:linear-gradient(180deg,#704653,#492d3a);border:2px solid #a88b6d;text-align:center;font:8px "Courier New",monospace;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px #38232d}
+.profile-equipment-slot .gear-art{width:25px;height:25px;margin:0 auto 3px;border:1px solid #c2a678;background:#352832;color:#f0d08d;font-size:15px}
+.profile-equipment-slot b{display:block;color:#f2d28f;font-size:8px;margin-bottom:2px}
+.profile-equipment-slot .gear-name{color:#f5e6ca;line-height:1.15;min-height:18px}
+.profile-equipment-slot button{min-height:22px;padding:2px 4px;font:8px "Courier New",monospace;margin-top:3px}
+.profile-inventory{display:flex;flex-direction:column}
+.profile-inventory-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.profile-inventory h3{margin:0;color:#f2d28f;font:900 13px "Courier New",monospace;letter-spacing:.16em}
+#profileItemCount{font:9px "Courier New",monospace;color:#d6bd94;white-space:nowrap}
+#profileBag{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.profile-inventory-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.profile-item-cell{min-width:0;min-height:88px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#744958,#4a2c39);border:2px solid #a88b6d;box-shadow:inset 0 0 0 1px #39232c}
+.profile-item-cell .item-art{width:36px;height:36px;min-width:36px;margin-bottom:4px;border:1px solid #c4a477;background:radial-gradient(circle,#80634f,#342731);font-size:21px;box-shadow:inset 0 0 0 1px #e5c27c22}
+.profile-item-cell b{display:block;width:100%;font:8px "Courier New",monospace;color:#f4dfb9;line-height:1.15;overflow-wrap:anywhere}
+.profile-item-cell .item-actions{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.profile-item-cell button{min-height:22px;padding:2px 4px;margin:0;font:8px "Courier New",monospace}
+.profile-empty{grid-column:1/-1;padding:20px 6px;text-align:center;color:#d4bd9c;font:10px "Courier New",monospace}
+.profile-hotbar-title{font:9px "Courier New",monospace;letter-spacing:.15em;color:#e5c98e;text-align:center;margin:8px 0 5px}
+#profileQuickbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;background:#30242e;border:2px solid #9d866d;box-shadow:inset 0 0 0 1px #d0b58a55}
+.profile-quick-slot{min-width:0;min-height:42px;padding:3px;background:linear-gradient(180deg,#805b4d,#49303a);border:2px solid #ad9472;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:8px "Courier New",monospace}
+.profile-quick-slot .item-glyph{font-size:16px;line-height:17px;color:#f3d89c}
+.profile-quick-slot span:last-child{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:7px}
 @media(max-width:520px){
 .profile-overlay{padding:36px 7px 8px}
-.profile-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:6px}
+.profile-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:5px}
 .profile-character,.profile-inventory{padding:6px}
-.profile-equipment-slot{font-size:9px;padding:6px 4px}
-.profile-name{font-size:10px}
-#profileBag .entry{font-size:9px}
+.profile-avatar{width:68px;height:78px;font-size:49px}
+.profile-equipment-slot{min-height:52px;padding:3px 1px}
+.profile-item-cell{min-height:76px;padding:3px 2px}
+.profile-item-cell .item-art{width:29px;height:29px;min-width:29px;font-size:17px}
+.profile-inventory-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.profile-item-cell b{font-size:7px}
+.profile-item-cell button{font-size:7px;min-height:20px;padding:2px}
+.profile-quick-slot{min-height:36px}
 }
+@media(max-height:420px){.profile-overlay{height:88vh;min-height:0}.profile-avatar{height:60px}.profile-equipment-slot{min-height:43px}.profile-item-cell{min-height:68px}}
 
 #toast{top:auto!important;left:14px!important;right:auto!important;bottom:calc(190px + env(safe-area-inset-bottom))!important;transform:none!important;max-width:min(230px,calc(100vw - 28px));padding:8px 11px;font-size:11px;line-height:1.35;text-align:left;border-width:2px;box-shadow:0 3px 0 #1b150f,0 6px 16px #0009}
 .item-entry{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #a17b4b55;text-align:left}
@@ -483,7 +507,7 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
 <div id="journal" class="overlay"><h2>Дневник путешественника</h2><div id="entries"></div></div>
 <div id="map" class="overlay"><h2>Карта окрестностей</h2><canvas id="mapCanvas" width="360" height="270" style="width:100%;height:auto;border-radius:10px"></canvas><p class="small">Туман скрывает то, чего ты ещё не открывал.</p></div>
 <div id="skills" class="overlay"><h2>Сила</h2><div id="skillContent"></div></div><div id="loadout" class="overlay"><h2>Активные навыки</h2><p class="small">Выбери ячейку, затем назначь ей любой изученный навык.</p><div id="loadoutSlots"></div><div id="loadoutChoices"></div></div><div id="equipment" class="overlay"><h2>Снаряжение</h2><div id="equipmentContent"></div></div>
- <div id="profile" class="overlay profile-overlay"><h2>Персонаж</h2><div class="profile-layout"><section class="profile-character"><div class="profile-avatar">♙</div><div class="profile-name">Путешественник</div><div id="profileEquipment"></div></section><section class="profile-inventory"><h3>Сумка</h3><div id="profileBag"></div></section></div></div>
+ <div id="profile" class="overlay profile-overlay"><h2>Снаряжение и сумка</h2><div class="profile-layout"><section class="profile-character"><div class="profile-section-title">ПЕРСОНАЖ</div><div class="profile-avatar">♙</div><div class="profile-name" id="profileName">Путешественник</div><div class="profile-class" id="profileClass">Странник · ур. 1</div><div id="profileEquipment"></div></section><section class="profile-inventory"><div class="profile-inventory-head"><h3>INVENTORY</h3><span id="profileItemCount">0 ПРЕДМЕТОВ</span></div><div id="profileBag"></div><div class="profile-hotbar-title">БЫСТРЫЙ ДОСТУП</div><div id="profileQuickbar"></div></section></div></div>
 <div id="toast"></div>
 <script>
 const c=document.getElementById('world'),g=c.getContext('2d');let W,H,D=1;
@@ -533,7 +557,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('.overlay'))retu
 document.querySelectorAll('.overlay').forEach(panel=>{let close=document.createElement('button');close.className='overlay-close';close.type='button';close.textContent='×';close.setAttribute('aria-label','Закрыть окно');close.addEventListener('click',()=>{if(panel.id==='intro'){started=true;toast('Путешествие началось.')}hide(panel.id)});panel.appendChild(close)});
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.opacity=0,1700)}
 function say(t,x,action){document.getElementById('dialogTitle').textContent=t;document.getElementById('dialogText').textContent=x;document.getElementById('dialogAction').style.display=action?'inline-block':'none';show('dialog')}
-function updateProfilePanel(){updateInventory();let gear=document.getElementById('profileEquipment');let html='';for(let slot of ['head','body','weapon','accessory','boots']){let id=equipment[slot],item=equipmentData[id];html+='<div class="profile-equipment-slot"><b>'+slotNames[slot]+'</b><div>'+(item?item.name:'Пусто')+'</div>'+(item?'<div class="small">'+item.stats+'</div>':'')+(id?'<button data-profile-unequip="'+slot+'">Снять</button>':'')+'</div>'}gear.innerHTML=html;document.getElementById('profileBag').innerHTML=document.getElementById('inventoryItems').innerHTML;gear.querySelectorAll('[data-profile-unequip]').forEach(b=>b.onclick=()=>{unequipGear(b.dataset.profileUnequip);updateProfilePanel()});let bag=document.getElementById('profileBag');bag.querySelectorAll('[data-quickassign]').forEach(b=>b.onclick=()=>{assignQuickSlot(b.dataset.quickassign);updateProfilePanel()});bag.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{equipGear(b.dataset.equip);updateProfilePanel()})}
+function updateProfilePanel(){updateInventory();let gear=document.getElementById('profileEquipment');let html='';for(let slot of ['head','body','weapon','accessory','boots']){let id=equipment[slot],item=equipmentData[id];html+='<div class="profile-equipment-slot"><div class="gear-art">'+itemGlyph(id||'')+'</div><b>'+slotNames[slot]+'</b><div class="gear-name">'+(item?item.name:'Пусто')+'</div>'+(id?'<button data-profile-unequip="'+slot+'">Снять</button>':'')+'</div>'}gear.innerHTML=html;document.getElementById('profileName').textContent='Путешественник';document.getElementById('profileClass').textContent=(awakening?awakening.className:'Странник')+' · ур. '+playerLevel;let bag=document.getElementById('profileBag');let foundItems=items.filter(it=>found.has(it.id));let cells=foundItems.map(it=>'<div class="profile-item-cell"><div class="item-art">'+itemGlyph(it.id)+'</div><b>'+it.name+'</b><div class="item-actions"><button data-profile-quick="item:'+it.id+'">＋ Быстро</button></div></div>').join('');cells+=equipmentInventory.map(id=>{let item=equipmentData[id];return item?'<div class="profile-item-cell"><div class="item-art">'+itemGlyph(id)+'</div><b>'+item.name+'</b><div class="item-actions"><button data-profile-equip="'+id+'">Надеть</button><button data-profile-quick="gear:'+id+'">＋</button></div></div>':''}).join('');bag.innerHTML=cells?'<div class="profile-inventory-grid">'+cells+'</div>':'<div class="profile-empty">Пока сумка пуста. Исследуй мир, чтобы найти первые вещи.</div>';document.getElementById('profileItemCount').textContent=(foundItems.length+equipmentInventory.length)+' ПРЕДМЕТОВ';let quick=document.getElementById('profileQuickbar');quick.innerHTML=quickSlots.map((id,i)=>{let label='Пусто',glyph='＋';if(id){if(id.startsWith('gear:')){let item=equipmentData[id.slice(5)];label=item?item.name:'Снаряжение';glyph=itemGlyph(id)}else{let item=items.find(v=>v.id===id.slice(5));label=item?item.name:'Находка';glyph=itemGlyph(id)}}return '<button class="profile-quick-slot" data-profile-quickslot="'+i+'"><span class="item-glyph">'+glyph+'</span><span>'+(i+1)+' · '+label+'</span></button>'}).join('');gear.querySelectorAll('[data-profile-unequip]').forEach(b=>b.onclick=()=>{unequipGear(b.dataset.profileUnequip);updateProfilePanel()});bag.querySelectorAll('[data-profile-quick]').forEach(b=>b.onclick=()=>{assignQuickSlot(b.dataset.profileQuick);updateProfilePanel()});bag.querySelectorAll('[data-profile-equip]').forEach(b=>b.onclick=()=>{equipGear(b.dataset.profileEquip);updateProfilePanel()});quick.querySelectorAll('[data-profile-quickslot]').forEach(b=>b.onclick=()=>{useQuickSlot(Number(b.dataset.profileQuickslot));updateProfilePanel()})}
 function updateInventory(){let list=items.filter(it=>found.has(it.id));let html='';html+='<h3 class="inventory-section">Находки</h3>';html+=list.length?list.map(it=>'<div class="item-entry"><div class="item-art">'+itemGlyph(it.id)+'</div><div class="item-copy"><b>'+it.name+'</b><br>'+it.text+'<br><button data-quickassign="item:'+it.id+'">В быстрый доступ</button></div></div>').join(''):'<p class="small">Пока здесь нет находок.</p>';html+='<h3 class="inventory-section">Снаряжение в сумке</h3>';html+=equipmentInventory.length?equipmentInventory.map(id=>{let item=equipmentData[id];return item?'<div class="item-entry"><div class="item-art">'+itemGlyph(id)+'</div><div class="item-copy"><b>'+item.name+'</b><br>'+item.description+'<br><button data-equip="'+id+'">Надеть</button> <button data-quickassign="gear:'+id+'">В быстрый доступ</button></div></div>':''}).join(''):'<p class="small">Нет предметов снаряжения.</p>';document.getElementById('bagCount').textContent=list.length+equipmentInventory.length;document.getElementById('bagHudCount').textContent=list.length+equipmentInventory.length;document.getElementById('inventoryItems').innerHTML=html;document.querySelectorAll('[data-quickassign]').forEach(b=>b.onclick=()=>{assignQuickSlot(b.dataset.quickassign);updateInventory()});document.querySelectorAll('#inventoryItems [data-equip]').forEach(b=>b.onclick=()=>{equipGear(b.dataset.equip);updateInventory()})}document.getElementById('bagBtn').onclick=()=>{updateInventory();show('inventory')};document.getElementById('bagHudBtn').onclick=()=>{updateInventory();show('inventory')};
 function interact(){if(document.getElementById('dialog').style.display==='block'||document.getElementById('menu').style.display==='block')return;let target=null,dist=66;for(let n of npcs){let d=Math.hypot(n.x-p.x,n.y-p.y);if(d<dist){dist=d;target={n}}}for(let it of items){if(found.has(it.id))continue;let d=Math.hypot(it.x-p.x,it.y-p.y);if(d<dist){dist=d;target={it}}}for(let chest of chests){if(openedChests.has(chest.id))continue;let d=Math.hypot(chest.x-p.x,chest.y-p.y);if(d<dist){dist=d;target={chest}}}let ad=Math.hypot(awakeningAltar.x-p.x,awakeningAltar.y-p.y);if(ad<dist){dist=ad;target={altar:true}}if(!target)return;if(target.altar){if(!awakening)performAwakening();else openSkills();return}if(target.n){let n=target.n;say(n.name,n.text);return}if(target.chest){let chest=target.chest;openedChests.add(chest.id);gainXP(25);shards+=chest.reward;document.getElementById('shards').textContent=shards;if(chest.scroll&&!skillScrolls.includes(chest.scroll)&&!learnedSkills.includes(chest.scroll))skillScrolls.push(chest.scroll);if(chest.passive&&!passiveSkills.includes(chest.passive))passiveSkills.push(chest.passive);if(chest.gear&&!equipmentInventory.includes(chest.gear)&&!Object.values(equipment).includes(chest.gear))equipmentInventory.push(chest.gear);updateSkills();updateLoadout();refreshSkillBar();updateEquipment();refreshStats();let rewardText=(chest.scroll?' Ты находишь свиток навыка «'+scrollData[chest.scroll].name+'».':'')+(chest.passive?' Открыта пассивная способность «'+passiveData[chest.passive].name+'».':'')+(chest.gear?' Найдено снаряжение: '+equipmentData[chest.gear].name+'.':'');log.push('Открыт тайник: '+chest.name+'. '+chest.text+rewardText);say(chest.name,chest.text+' Ты находишь '+chest.reward+' осколка света.'+rewardText);return}let it=target.it;found.add(it.id);gainXP(10);updateInventory();if(it.shard){shards++;document.getElementById('shards').textContent=shards}log.push('Находка: '+it.name+'. '+it.text);say(it.name,it.text);if(it.id==='bell'){step=3;document.getElementById('questText').textContent='Ты нашёл колокольчик. Теперь можно идти куда угодно.'}}
 document.getElementById('dialogAction').onclick=()=>{hide('dialog')};
