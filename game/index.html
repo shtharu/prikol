@@ -657,9 +657,8 @@ const a=Number.isFinite(angle)?angle:Math.PI/2;
 const unit=Math.PI/2;
 const pos=(((a%(Math.PI*2))+Math.PI*2)%(Math.PI*2))/unit;
 const base=Math.floor(pos),mix=pos-base;
-const fade=Math.min(.5,mix*.5);
-g.save();g.globalAlpha=1-fade;drawPersonPose(x,y,color,name,bob,player,base*unit);g.restore();
-if(mix>0.001){g.save();g.globalAlpha=fade*2;drawPersonPose(x,y,color,name,bob,player,(base+1)*unit);g.restore()}
+g.save();g.globalAlpha=1-mix;drawPersonPose(x,y,color,name,bob,player,base*unit);g.restore();
+if(mix>0.001){g.save();g.globalAlpha=mix;drawPersonPose(x,y,color,name,bob,player,(base+1)*unit);g.restore()}
 }
 
 function render(){let now=performance.now(),dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;let turnDelta=Math.atan2(Math.sin(p.face-p.drawFace),Math.cos(p.face-p.drawFace));p.drawFace+=turnDelta*(1-Math.exp(-13*dt));if(started&&document.getElementById('dialog').style.display!=='block'&&document.getElementById('menu').style.display!=='block'){gameMinutes=(gameMinutes+dt*2)%1440;let st=getStats();mana=Math.min(st.maxMana,mana+st.manaRegen*dt)}let hour=Math.floor(gameMinutes/60),minute=Math.floor(gameMinutes%60);document.getElementById('clock').textContent=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');move(dt);let cx=Math.max(0,Math.min(world.w-W,p.x-W/2)),cy=Math.max(0,Math.min(world.h-H,p.y-H/2));g.clearRect(0,0,W,H);g.save();g.translate(-cx,-cy);
