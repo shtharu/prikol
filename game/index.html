@@ -89,11 +89,66 @@ button:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px #e5c27c55,0 1
 .menu-grid{gap:6px}
 }
 
+
+/* Второй проход: мягкая фэнтези-графика и удобные сенсорные зоны */
+canvas{image-rendering:auto}
+html,body{font-family:Georgia,serif}
+button{font-family:Georgia,serif;border-width:2px;border-radius:10px;letter-spacing:0;font-weight:600}
+.glass,.overlay,.skill-slot,.skill-card,.gear-row,#toast{border-radius:12px;border-width:2px}
+.overlay{border-radius:16px}
+.overlay-close{border-radius:50%;border-width:2px}
+#hud{grid-template-columns:auto 1fr auto;gap:8px}
+.hud-actions{display:flex;align-items:center;gap:7px;pointer-events:auto}
+.menu-trigger{width:46px;height:46px;border-radius:12px;font-family:Georgia,serif;font-size:23px}
+.bag-quick{min-height:46px;padding:8px 11px;display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#806b48,#493a29);border-color:#b99761;color:#f8e9c9;border-radius:11px;font-size:12px;white-space:nowrap}
+.bag-quick b{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:#2c3829;color:#f7d99b;font-size:10px}
+.world-title{border-radius:11px;border-width:2px}
+.resource-panel{border-radius:11px;border-width:2px}
+#quest{border-left-width:2px}
+#compassDial{border-radius:50%;border-width:1px}
+.stat-track{border-radius:5px;border-width:0}
+#skillBar{z-index:25;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:190px;padding:8px;background:linear-gradient(145deg,#2c382ce8,#171f18eF);border:1px solid #c4a36b99;border-radius:13px;box-shadow:0 5px 18px #0008;pointer-events:auto;touch-action:manipulation}
+.skillbar-label{text-align:center;font-family:Georgia,serif;font-size:10px;letter-spacing:.12em;margin-bottom:7px}
+.skillbar-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.skill-slot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:58px;padding:7px 3px;border:1px solid #b39462;border-radius:10px;background:linear-gradient(180deg,#586344,#303b2b);font-family:Georgia,serif;font-size:10px;touch-action:manipulation;pointer-events:auto;position:relative;z-index:2}
+.skill-slot small{position:static;display:block;font-size:9px;color:#f5d58c;line-height:1}
+.skill-slot span{display:block;width:100%;padding:0;white-space:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.skill-slot:active{transform:scale(.94);filter:brightness(1.25)}
+#joystick{z-index:20;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));width:118px;height:118px;border:2px solid #c4a36b99;border-radius:50%;background:radial-gradient(circle at 38% 32%,#8d987044,#263126dd 72%);box-shadow:0 5px 18px #0008,inset 0 1px 5px #fff2;touch-action:none}
+#stick{width:52px;height:52px;border:2px solid #d5bd8a;border-radius:50%;background:radial-gradient(circle at 35% 28%,#e4d2a8,#8b7955 72%,#51452f);box-shadow:0 3px 10px #0009,inset 0 2px 4px #fff8}
+.menu-panel{border-radius:16px}
+.menu-grid button{border-radius:10px}
+@media(pointer:coarse),(max-width:900px){
+#hud{grid-template-columns:auto 1fr auto;gap:5px}
+.hud-actions{gap:5px}
+.menu-trigger{width:42px;height:44px}
+.bag-quick{height:44px;min-height:44px;padding:7px 8px;font-size:11px;gap:5px}
+.world-title{padding:6px 7px}
+.world-title .brand{font-size:10px;letter-spacing:.06em}
+.world-title .small{font-size:8px}
+.resource-panel{min-width:48px;padding:9px 7px}
+#quest{top:68px;max-width:min(43vw,205px)}
+#skillBar{width:206px;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));padding:7px}
+.skillbar-grid{gap:7px}
+.skill-slot{min-height:62px;font-size:10px}
+#joystick{left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:116px;height:116px}
+#stick{width:50px;height:50px}
+#bottom{left:130px;right:220px;bottom:max(18px,env(safe-area-inset-bottom))}
+#interact{min-height:46px}
+}
+@media(max-width:520px){
+.bag-quick span{display:none}
+.bag-quick{min-width:44px;justify-content:center}
+#skillBar{width:184px}
+.skill-slot{min-height:58px}
+#bottom{left:112px;right:190px}
+}
+
 </style>
 </head>
 <body>
 <canvas id="world"></canvas>
-<div id="hud"><button id="menuBtn" class="menu-trigger" aria-label="Открыть меню">☰</button><div class="world-title"><div class="brand">ТИХИЕ ЗЕМЛИ</div><div class="small"><span id="region">Северная чаща</span> · <span id="clock">09:00</span></div></div><div class="resource-panel">✦ <span id="shards">0</span></div></div>
+<div id="hud"><div class="hud-actions"><button id="menuBtn" class="menu-trigger" aria-label="Открыть меню">☰</button><button id="bagHudBtn" class="bag-quick" aria-label="Открыть сумку">▣ <span>Сумка</span> <b id="bagHudCount">0</b></button></div><div class="world-title"><div class="brand">ТИХИЕ ЗЕМЛИ</div><div class="small"><span id="region">Северная чаща</span> · <span id="clock">09:00</span></div></div><div class="resource-panel">✦ <span id="shards">0</span></div></div>
 <div id="quest" class="glass"><b>Поручение</b><span id="questText">Найди алтарь пробуждения рядом с началом пути.</span></div><div id="compass" class="glass"><div class="compass-title">КОМПАС</div><div id="compassDial"><span class="compass-n">N</span><span id="compassNeedle">▲</span><span class="compass-center"></span></div><div id="compassTarget">Алтарь · —</div></div><div id="playerStats" class="glass"><div>♥ <span id="healthText">100 / 100</span></div><div class="stat-track"><i id="healthFill"></i></div><div>✧ <span id="manaText">100 / 100</span></div><div class="stat-track mana"><i id="manaFill"></i></div></div>
 <div id="bottom"><div id="hint" class="glass">WASD / стрелки — движение<br>Подойди к персонажу или находке и нажми E</div><button id="interact">E · Взаимодействовать</button></div>
 <div id="skillBar"><div class="skillbar-label">АКТИВНЫЕ НАВЫКИ</div><div class="skillbar-grid"><button class="skill-slot" data-slot="0"><small>1</small><span id="slotName0">Пусто</span></button><button class="skill-slot" data-slot="1"><small>2</small><span id="slotName1">Пусто</span></button><button class="skill-slot" data-slot="2"><small>3</small><span id="slotName2">Пусто</span></button><button class="skill-slot" data-slot="3"><small>4</small><span id="slotName3">Пусто</span></button></div></div><div id="joystick" aria-label="Джойстик движения"><div id="stick"></div></div>
@@ -107,7 +162,7 @@ button:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px #e5c27c55,0 1
 <div id="toast"></div>
 <script>
 const c=document.getElementById('world'),g=c.getContext('2d');let W,H,D=1;
-function resize(){D=Math.min(devicePixelRatio||1,2)/1.5;W=innerWidth;H=innerHeight;c.width=Math.ceil(W*D);c.height=Math.ceil(H*D);g.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=Math.ceil(W*D);c.height=Math.ceil(H*D);g.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
 const world={w:2400,h:1800},p={x:360,y:420,s:2.6,vx:0,vy:0,face:0,walk:0,moving:false};let keys={},joyX=0,joyY=0,started=false,step=0,shards=0,found=new Set(),gameMinutes=540,lastFrame=performance.now(),log=['Ты пришёл в Тихие земли. Смотритель у старого моста, кажется, знает больше, чем говорит.'];
 const blocks=[{x:140,y:150,w:300,h:90,t:'water'},{x:620,y:100,w:290,h:150,t:'water'},{x:1000,y:360,w:380,h:90,t:'water'},{x:120,y:690,w:400,h:70,t:'water'},{x:760,y:680,w:220,h:150,t:'water'},{x:1600,y:220,w:340,h:130,t:'water'},{x:1850,y:1200,w:380,h:170,t:'ruin'},{x:580,y:1130,w:250,h:180,t:'house'},{x:900,y:1260,w:220,h:150,t:'house'},{x:1120,y:1450,w:170,h:110,t:'house'},{x:2050,y:500,w:210,h:180,t:'ruin'}];
 let seed=1729;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}const trees=[];for(let i=0;i<230;i++){let x=rnd()*world.w,y=rnd()*world.h;if(!blocks.some(b=>x>b.x-25&&x<b.x+b.w+25&&y>b.y-25&&y<b.y+b.h+25)&&Math.hypot(x-470,y-560)>105)trees.push({x,y,r:14+rnd()*12})}
@@ -137,8 +192,8 @@ function openLoadout(){selectedLoadoutSlot=0;updateLoadout();show('loadout')}
 function updateLoadout(){let slots=document.getElementById('loadoutSlots'),choices=document.getElementById('loadoutChoices');if(!slots||!choices)return;slots.innerHTML=skillLoadout.map((id,i)=>'<button class="loadout-slot" data-slotpick="'+i+'" style="border-color:'+(selectedLoadoutSlot===i?'#e4c28a':'#d7c49a55')+'">'+(i+1)+' · '+(id?(skillNames[id]||id):'Пусто')+'</button>').join('');slots.querySelectorAll('[data-slotpick]').forEach(b=>b.onclick=()=>{selectedLoadoutSlot=Number(b.dataset.slotpick);updateLoadout()});let list=unlockedActiveSkills();let html='<h3 style="color:#e6c997">Изученные навыки</h3>'+(list.length?list.map(id=>'<button class="loadout-choice" data-choose="'+id+'">Назначить: '+(skillNames[id]||id)+'</button>').join(''):'<p>Пока нет активных навыков. Пробудись и найди свитки.</p>');html+='<h3 style="color:#e6c997">Свитки навыков</h3>';html+=skillScrolls.length?skillScrolls.map(id=>'<div class="gear-row">'+scrollData[id].name+'<br><button data-learnscroll="'+id+'">Изучить свиток</button></div>').join(''):'<p class="small">Найденных, но ещё не изученных свитков нет.</p>';choices.innerHTML=html;choices.querySelectorAll('[data-choose]').forEach(b=>b.onclick=()=>{skillLoadout[selectedLoadoutSlot]=b.dataset.choose;updateLoadout();refreshSkillBar();toast('Навык назначен в ячейку '+(selectedLoadoutSlot+1))});choices.querySelectorAll('[data-learnscroll]').forEach(b=>b.onclick=()=>learnScroll(b.dataset.learnscroll));if(skillLoadout[selectedLoadoutSlot])choices.innerHTML+='<button onclick="clearSkillSlot()">Очистить ячейку</button>'}
 function clearSkillSlot(){skillLoadout[selectedLoadoutSlot]=null;updateLoadout();refreshSkillBar()}
 function refreshSkillBar(){for(let i=0;i<4;i++){let el=document.getElementById('slotName'+i);if(el)el.textContent=skillLoadout[i]?(skillNames[skillLoadout[i]]||skillLoadout[i]):'Пусто'}}
-function castEquipped(i){let id=skillLoadout[i];if(!id){selectedLoadoutSlot=i;openLoadout();selectedLoadoutSlot=i;updateLoadout();return}castSkill(id)}
-document.getElementById('loadoutBtn').onclick=openLoadout;document.querySelectorAll('.skill-slot').forEach(b=>b.onclick=()=>castEquipped(Number(b.dataset.slot)));
+function castEquipped(i){if(i<0||i>3)return;let id=skillLoadout[i];if(!id){selectedLoadoutSlot=i;openLoadout();selectedLoadoutSlot=i;updateLoadout();return}if(!unlockedActiveSkills().includes(id)){toast('Этот навык ещё не изучен.');return}castSkill(id)}
+document.getElementById('loadoutBtn').onclick=openLoadout;document.querySelectorAll('.skill-slot').forEach(b=>{b.onclick=null;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(e.button!==undefined&&e.button!==0)return;castEquipped(Number(b.dataset.slot))},{passive:false})});
 function getStats(){let maxHealth=100,maxMana=100,speed=154,manaRegen=7,magic=1;for(let id of Object.values(equipment)){if(id==='duskHood')maxMana+=15;if(id==='trailBoots')speed+=22;if(id==='tidePendant')manaRegen+=1.5;if(id==='ashStaff')magic+=.2;if(id==='wandererCoat')maxHealth+=25}if(passiveSkills.includes('swiftFeet'))speed+=10;if(passiveSkills.includes('rootResonance'))manaRegen+=2;if(passiveSkills.includes('stoneSkin'))maxHealth+=20;return {maxHealth,maxMana,speed,manaRegen,magic}}
 function refreshStats(){let st=getStats();health=Math.min(health,st.maxHealth);mana=Math.min(mana,st.maxMana);document.getElementById('healthText').textContent=Math.round(health)+' / '+st.maxHealth;document.getElementById('manaText').textContent=Math.round(mana)+' / '+st.maxMana;document.getElementById('healthFill').style.width=(health/st.maxHealth*100)+'%';document.getElementById('manaFill').style.width=(mana/st.maxMana*100)+'%'}
 function updateEquipment(){let root=document.getElementById('equipmentContent');if(!root)return;let html='<div class="skill-card">';for(let slot of ['head','body','weapon','accessory','boots']){let id=equipment[slot],item=equipmentData[id];html+='<div class="gear-row"><b>'+slotNames[slot]+'</b><div>'+(item?item.name:'Пусто')+'</div>'+(item?'<div class="small">'+item.stats+'</div>':'')+(id?'<button data-unequip="'+slot+'">Снять</button>':'')+'</div>'}html+='</div><h3 style="color:#e6c997">Вещи в сумке</h3>';if(!equipmentInventory.length)html+='<p class="small">Пока нет найденного снаряжения.</p>';for(let id of equipmentInventory){let item=equipmentData[id];if(item)html+='<div class="gear-row"><b>'+item.name+'</b><div>'+item.description+'</div><div class="small">'+item.stats+'</div><button data-equip="'+id+'">Надеть</button></div>'}root.innerHTML=html;root.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>equipGear(b.dataset.equip));root.querySelectorAll('[data-unequip]').forEach(b=>b.onclick=()=>unequipGear(b.dataset.unequip))}
@@ -150,13 +205,13 @@ function show(id){document.getElementById(id).style.display='block'}function hid
 document.querySelectorAll('.overlay').forEach(panel=>{let close=document.createElement('button');close.className='overlay-close';close.type='button';close.textContent='×';close.setAttribute('aria-label','Закрыть окно');close.addEventListener('click',()=>{if(panel.id==='intro'){started=true;toast('Путешествие началось.')}hide(panel.id)});panel.appendChild(close)});
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.opacity=0,1700)}
 function say(t,x,action){document.getElementById('dialogTitle').textContent=t;document.getElementById('dialogText').textContent=x;document.getElementById('dialogAction').style.display=action?'inline-block':'none';show('dialog')}
-function updateInventory(){let list=items.filter(it=>found.has(it.id));document.getElementById('bagCount').textContent=list.length;document.getElementById('inventoryItems').innerHTML=list.length?list.map(it=>'<div class="entry"><b style="color:#e6c997">'+it.name+'</b><br>'+it.text+'</div>').join(''):'<p>Пока здесь пусто. Мир ещё хранит свои маленькие секреты.</p>'}document.getElementById('bagBtn').onclick=()=>{updateInventory();show('inventory')};
+function updateInventory(){let list=items.filter(it=>found.has(it.id));document.getElementById('bagCount').textContent=list.length;document.getElementById('bagHudCount').textContent=list.length;document.getElementById('inventoryItems').innerHTML=list.length?list.map(it=>'<div class="entry"><b style="color:#e6c997">'+it.name+'</b><br>'+it.text+'</div>').join(''):'<p>Пока здесь пусто. Мир ещё хранит свои маленькие секреты.</p>'}document.getElementById('bagBtn').onclick=()=>{updateInventory();show('inventory')};document.getElementById('bagHudBtn').onclick=()=>{updateInventory();show('inventory')};
 function interact(){if(document.getElementById('dialog').style.display==='block'||document.getElementById('menu').style.display==='block')return;let target=null,dist=66;for(let n of npcs){let d=Math.hypot(n.x-p.x,n.y-p.y);if(d<dist){dist=d;target={n}}}for(let it of items){if(found.has(it.id))continue;let d=Math.hypot(it.x-p.x,it.y-p.y);if(d<dist){dist=d;target={it}}}for(let chest of chests){if(openedChests.has(chest.id))continue;let d=Math.hypot(chest.x-p.x,chest.y-p.y);if(d<dist){dist=d;target={chest}}}let ad=Math.hypot(awakeningAltar.x-p.x,awakeningAltar.y-p.y);if(ad<dist){dist=ad;target={altar:true}}if(!target)return;if(target.altar){if(!awakening)performAwakening();else openSkills();return}if(target.n){let n=target.n;if(n.id==='keeper'&&step===0){say(n.name,'Смотритель поправляет плащ. '+n.text,true)}else if(n.id==='mira'&&step===1){say(n.name,'Ты нашёл что-то интересное? '+n.text);step=2;document.getElementById('questText').textContent='Исследуй древние руины на востоке.';log.push('Мира попросила исследовать восточные руины.')}else say(n.name,n.text);return}if(target.chest){let chest=target.chest;openedChests.add(chest.id);shards+=chest.reward;document.getElementById('shards').textContent=shards;if(chest.scroll&&!skillScrolls.includes(chest.scroll)&&!learnedSkills.includes(chest.scroll))skillScrolls.push(chest.scroll);if(chest.passive&&!passiveSkills.includes(chest.passive))passiveSkills.push(chest.passive);if(chest.gear&&!equipmentInventory.includes(chest.gear)&&!Object.values(equipment).includes(chest.gear))equipmentInventory.push(chest.gear);updateSkills();updateLoadout();refreshSkillBar();updateEquipment();refreshStats();let rewardText=(chest.scroll?' Ты находишь свиток навыка «'+scrollData[chest.scroll].name+'».':'')+(chest.passive?' Открыта пассивная способность «'+passiveData[chest.passive].name+'».':'')+(chest.gear?' Найдено снаряжение: '+equipmentData[chest.gear].name+'.':'');log.push('Открыт тайник: '+chest.name+'. '+chest.text+rewardText);say(chest.name,chest.text+' Ты находишь '+chest.reward+' осколка света.'+rewardText);return}let it=target.it;found.add(it.id);updateInventory();if(it.shard){shards++;document.getElementById('shards').textContent=shards}log.push('Находка: '+it.name+'. '+it.text);say(it.name,it.text);if(it.id==='bell'){step=3;document.getElementById('questText').textContent='Ты нашёл колокольчик. Теперь можно идти куда угодно.'}}
 document.getElementById('dialogAction').onclick=()=>{hide('dialog');step=1;document.getElementById('questText').textContent='Найди Миру в деревне и покажи ей необычную находку.';log.push('Смотритель попросил заглянуть к Мире в деревню.');toast('Новое поручение: поговорить с Мирой.')};
 document.getElementById('interact').onclick=interact;
 function getObjective(){if(!awakening)return awakeningAltar;if(step===0)return npcs.find(n=>n.id==='keeper');if(step===1)return npcs.find(n=>n.id==='mira');if(step===2)return items.find(i=>i.id==='bell'&&!found.has(i.id))||chests.find(ch=>!openedChests.has(ch.id));let candidates=[...items.filter(i=>!found.has(i.id)),...chests.filter(ch=>!openedChests.has(ch.id))];return candidates.sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]||null}
 function updateCompass(){let target=getObjective(),needle=document.getElementById('compassNeedle'),label=document.getElementById('compassTarget');if(!target){label.textContent='Свободное странствие';needle.style.opacity=.25;return}let dx=target.x-p.x,dy=target.y-p.y,dist=Math.hypot(dx,dy),deg=Math.atan2(dx,-dy)*180/Math.PI;needle.style.opacity=1;needle.style.transform='rotate('+deg+'deg)';label.textContent=(target.name||'Цель')+' · '+Math.round(dist)+' м'}
-addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if(k==='e'||k==='Enter')interact();if(k>='1'&&k<='4'&&document.getElementById('menu').style.display!=='block'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))castEquipped(Number(k)-1);if(k==='Escape'){['menu','dialog','journal','map','inventory','skills','loadout','equipment'].forEach(hide)}});addEventListener('keyup',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});
+addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;if(k==='e'||k==='Enter')interact();if(k>='1'&&k<='4'&&document.getElementById('menu').style.display!=='block'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();castEquipped(Number(k)-1)}if(k==='Escape'){['menu','dialog','journal','map','inventory','skills','loadout','equipment'].forEach(hide)}});addEventListener('keyup',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});
 const joystick=document.getElementById('joystick'),stick=document.getElementById('stick');let joyPointer=null;function setJoystick(e){let r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=39,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max}joyX=dx/max;joyY=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`}function resetJoystick(){joyPointer=null;joyX=0;joyY=0;stick.style.transform='translate(0,0)'}joystick.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);setJoystick(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer){e.preventDefault();setJoystick(e)}});['pointerup','pointercancel','lostpointercapture'].forEach(v=>joystick.addEventListener(v,resetJoystick));
 document.getElementById('start').onclick=()=>{started=true;hide('intro');toast('Добро пожаловать. Не спеши.')};
 document.getElementById('menuBtn').onclick=()=>{show('menu')};
