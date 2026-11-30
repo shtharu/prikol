@@ -144,6 +144,44 @@ button{font-family:Georgia,serif;border-width:2px;border-radius:10px;letter-spac
 #bottom{left:112px;right:190px}
 }
 
+
+/* Medieval fantasy art direction */
+:root{--gold:#e7c783;--iron:#343a36;--wine:#512d2b;--parchment:#e8d8b5}
+body{background:#101812;color:#eadbbd}
+.world-title{background:linear-gradient(180deg,#302b22f5,#171b17f5);border:1px solid #c6a56d;border-radius:8px;box-shadow:inset 0 0 0 2px #e6ca8b20,0 5px 18px #0009}
+.world-title:before{content:"✦";display:block;color:#d9b879;font-size:9px;letter-spacing:.5em;margin-bottom:1px}
+.brand{font-family:Georgia,serif;letter-spacing:.2em;color:#f1dba9;text-shadow:0 2px 8px #d5a85a55}
+.small{font-family:Georgia,serif;color:#cbb990}
+.glass{background:linear-gradient(145deg,#272b25f2,#111713f5);border:1px solid #9c8359;border-radius:10px;box-shadow:inset 0 1px #fff2,0 6px 20px #0009}
+button{font-family:Georgia,serif;background:linear-gradient(180deg,#65513a,#30271f);border:1px solid #b79762;border-radius:8px;color:#f4e4c2;box-shadow:inset 0 1px #fff3,0 3px 0 #17110c,0 6px 14px #0007}
+button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17110c}
+.menu-trigger{font-size:22px;background:linear-gradient(145deg,#4a4b3b,#222821);border-color:#c3a36b}
+.bag-quick{background:linear-gradient(180deg,#79603d,#3d3021);border-color:#d0ad70}
+.resource-panel{background:linear-gradient(145deg,#302a20,#171b17);border:1px solid #c3a36b;border-radius:9px;color:#f2d28d}
+#quest{background:linear-gradient(90deg,#211f19ed,#171b17dc);border:1px solid #8e7650;border-left:3px solid #d5b16e;border-radius:7px;box-shadow:0 5px 18px #0007}
+#quest b,.compass-title,.skillbar-label{color:#e5c27e;text-shadow:0 1px 5px #000}
+#compass{background:linear-gradient(145deg,#282a23ed,#121813ed);border:1px solid #a68a5b;border-radius:10px}
+#compassDial{background:radial-gradient(circle,#485044,#171c17);border:2px solid #b99a65;box-shadow:inset 0 0 0 3px #1a1d17,0 2px 8px #0008}
+#compassNeedle{color:#e7c27d;text-shadow:0 0 10px #f2c879}
+#playerStats{background:linear-gradient(145deg,#272a24ed,#111713ed);border:1px solid #a68a5b;border-radius:9px;color:#e8d9ba}
+.stat-track{height:7px;background:#0d120f;border:1px solid #6c6049;border-radius:5px}
+.stat-track i{background:linear-gradient(90deg,#7f342e,#d67a62)}
+.stat-track.mana i{background:linear-gradient(90deg,#315c79,#82c3d1)}
+#skillBar{background:linear-gradient(145deg,#2c3028ed,#141914f2);border:1px solid #b39462;border-radius:12px;box-shadow:0 8px 24px #0009,inset 0 1px #fff2}
+.skill-slot{background:linear-gradient(160deg,#4a5140,#20291f);border:1px solid #b39462;border-radius:8px;box-shadow:inset 0 1px #fff2,0 3px 7px #0008}
+.skill-slot small{color:#e8c77e}
+.overlay{background:radial-gradient(ellipse at 50% 0%,#3b3a2d,#1b211b 72%);border:1px solid #b99a65;border-radius:14px;box-shadow:inset 0 0 0 2px #d7bb7a22,0 18px 60px #000e}
+.overlay h1,.overlay h2{font-family:Georgia,serif;color:#eed39a;text-shadow:0 2px 12px #c28e4855}
+.overlay p,.entry{color:#e2d5bb}
+.skill-card,.gear-row{background:linear-gradient(120deg,#302d24,#20251f);border:1px solid #87734f;border-radius:9px}
+.skill-card b,.gear-row b{color:#e8c57e}
+.overlay-close{background:linear-gradient(145deg,#665039,#30251d);border:1px solid #d4b273;border-radius:50%;color:#ffe8b7}
+#toast{background:linear-gradient(145deg,#302b20f5,#151b16f5);border:1px solid #c5a36b;border-radius:10px;color:#f4dfb2}
+#joystick{background:radial-gradient(circle at 38% 32%,#8d987044,#1a2119ee 72%);border:2px solid #c5a56d;box-shadow:0 6px 18px #0009,inset 0 0 0 3px #e3c88a20}
+#stick{background:radial-gradient(circle at 35% 28%,#e8d7b0,#9b8054 72%,#51402a);border:2px solid #e1c68b}
+#bottom #hint{background:#171c17dd;border:1px solid #8c7652;border-radius:8px}
+@media(max-width:520px){.world-title:before{font-size:7px}}
+
 </style>
 </head>
 <body>
@@ -269,17 +307,31 @@ g.fillStyle='#c3c39a66';for(let i=0;i<9;i++){let x=b.x+((i*71+now*.012)%Math.max
 g.restore()}
 function drawPerson(x,y,color,name,bob,player){
 g.save();g.translate(x,y+bob);
-g.fillStyle='#101a1499';g.beginPath();g.ellipse(1,14,14,6,0,0,Math.PI*2);g.fill();
+g.fillStyle='#10150f99';g.beginPath();g.ellipse(1,15,16,6,0,0,Math.PI*2);g.fill();
 let stride=player&&p.moving?Math.sin(p.walk)*3:Math.sin(performance.now()/520+x)*.8;
-g.strokeStyle='#3b3025';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(-4,7);g.lineTo(-5+stride,14);g.moveTo(4,7);g.lineTo(5-stride,14);g.stroke();
-g.fillStyle=player?'#405944':color;g.beginPath();g.moveTo(-8,-3);g.quadraticCurveTo(-12,4,-9,12);g.quadraticCurveTo(0,17,9,12);g.lineTo(8,-3);g.quadraticCurveTo(0,-8,-8,-3);g.fill();
-g.fillStyle=player?'#9b7955':'#766047';g.beginPath();g.moveTo(-8,-2);g.lineTo(-5,7);g.lineTo(0,11);g.lineTo(5,7);g.lineTo(8,-2);g.closePath();g.fill();
-g.fillStyle=player?'#cdb48c':'#d7bd99';g.beginPath();g.arc(0,-9,7.2,0,Math.PI*2);g.fill();
-g.fillStyle=player?'#493b2c':'#514333';g.beginPath();g.arc(0,-11,7.5,Math.PI,Math.PI*2);g.quadraticCurveTo(9,-8,6,-6);g.lineTo(-6,-6);g.closePath();g.fill();
-g.fillStyle='#29271f';g.fillRect(-3,-5.2,1.7,1.7);g.fillRect(2,-5.2,1.7,1.7);g.fillStyle='#ead8b8';g.fillRect(-2.7,-5.5,.7,.7);g.fillRect(2.3,-5.5,.7,.7);
+g.strokeStyle=player?'#292a25':'#3b3025';g.lineWidth=player?5:4;g.lineCap='round';g.beginPath();g.moveTo(-4,7);g.lineTo(-5+stride,15);g.moveTo(4,7);g.lineTo(5-stride,15);g.stroke();
+if(player){
+g.fillStyle='#4b5148';g.beginPath();g.moveTo(-10,-5);g.lineTo(-8,9);g.lineTo(-4,13);g.lineTo(4,13);g.lineTo(9,8);g.lineTo(10,-5);g.lineTo(0,-11);g.closePath();g.fill();
+g.fillStyle='#777b68';g.beginPath();g.moveTo(-9,-5);g.lineTo(0,-11);g.lineTo(9,-5);g.lineTo(7,3);g.lineTo(0,7);g.lineTo(-7,3);g.closePath();g.fill();
+g.strokeStyle='#c2a66f';g.lineWidth=1.5;g.beginPath();g.moveTo(0,-9);g.lineTo(0,7);g.moveTo(-7,-3);g.lineTo(7,-3);g.stroke();
+g.fillStyle='#b9a17b';g.beginPath();g.arc(0,-13,7.5,0,Math.PI*2);g.fill();
+g.fillStyle='#3c3529';g.beginPath();g.moveTo(-9,-13);g.lineTo(-6,-22);g.lineTo(0,-25);g.lineTo(7,-21);g.lineTo(9,-12);g.lineTo(5,-9);g.lineTo(-6,-9);g.closePath();g.fill();
+g.fillStyle='#a88c5d';g.beginPath();g.moveTo(-8,-16);g.lineTo(0,-24);g.lineTo(8,-16);g.lineTo(5,-14);g.lineTo(-5,-14);g.closePath();g.fill();
+g.fillStyle='#20251f';g.fillRect(-3,-13,2,2);g.fillRect(2,-13,2,2);
+g.strokeStyle='#b9a16d';g.lineWidth=2;g.beginPath();g.moveTo(8,-2);g.lineTo(13,9);g.stroke();
+g.strokeStyle='#d9d0b8';g.lineWidth=2;g.beginPath();g.moveTo(13,9);g.lineTo(17,-13);g.stroke();
+g.fillStyle='#76563a';g.fillRect(11,7,5,3);
+g.fillStyle='#7d4938';g.beginPath();g.moveTo(-9,-5);g.lineTo(-15,0);g.lineTo(-12,10);g.lineTo(-6,7);g.closePath();g.fill();
+g.strokeStyle='#c3a36b';g.lineWidth=1.5;g.strokeRect(-14,0,7,8);
+}else{
+g.fillStyle=color;g.beginPath();g.moveTo(-8,-3);g.quadraticCurveTo(-12,4,-9,12);g.quadraticCurveTo(0,17,9,12);g.lineTo(8,-3);g.quadraticCurveTo(0,-8,-8,-3);g.fill();
+g.fillStyle='#9b7955';g.beginPath();g.moveTo(-8,-2);g.lineTo(-5,7);g.lineTo(0,11);g.lineTo(5,7);g.lineTo(8,-2);g.closePath();g.fill();
+g.fillStyle='#d7bd99';g.beginPath();g.arc(0,-9,7.2,0,Math.PI*2);g.fill();
+g.fillStyle='#514333';g.beginPath();g.arc(0,-11,7.5,Math.PI,Math.PI*2);g.quadraticCurveTo(9,-8,6,-6);g.lineTo(-6,-6);g.closePath();g.fill();
+g.fillStyle='#29271f';g.fillRect(-3,-5.2,1.7,1.7);g.fillRect(2,-5.2,1.7,1.7);
 g.strokeStyle='#d7c49c';g.lineWidth=2;g.beginPath();g.moveTo(-7,0);g.lineTo(-10,7+stride);g.moveTo(7,0);g.lineTo(10,7-stride);g.stroke();
-if(player){g.fillStyle='#725b3e';g.beginPath();g.ellipse(-8,1,3,7,-.2,0,Math.PI*2);g.fill();g.strokeStyle='#d7bd88';g.lineWidth=1.5;g.beginPath();g.moveTo(-7,-2);g.lineTo(-7,7);g.stroke();g.fillStyle='#b9a17b';g.beginPath();g.arc(0,-18,2,0,Math.PI*2);g.fill()}
-if(name){g.font='12px Georgia';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#172019';g.strokeText(name,0,-25);g.fillStyle='#f0e5cc';g.fillText(name,0,-25)}
+}
+if(name){g.font='12px Georgia';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#172019';g.strokeText(name,0,-29);g.fillStyle='#f0e5cc';g.fillText(name,0,-29)}
 g.restore()}
 function render(){let now=performance.now(),dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;if(started&&document.getElementById('dialog').style.display!=='block'&&document.getElementById('menu').style.display!=='block'){gameMinutes=(gameMinutes+dt*2)%1440;let st=getStats();mana=Math.min(st.maxMana,mana+st.manaRegen*dt)}let hour=Math.floor(gameMinutes/60),minute=Math.floor(gameMinutes%60);document.getElementById('clock').textContent=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');move(dt);let cx=Math.max(0,Math.min(world.w-W,p.x-W/2)),cy=Math.max(0,Math.min(world.h-H,p.y-H/2));g.clearRect(0,0,W,H);g.save();g.translate(-cx,-cy);
 let ground=g.createLinearGradient(0,0,world.w,world.h);ground.addColorStop(0,'#536447');ground.addColorStop(.5,'#465b40');ground.addColorStop(1,'#374c39');g.fillStyle=ground;g.fillRect(0,0,world.w,world.h);
