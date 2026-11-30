@@ -380,7 +380,7 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
 
 </style>
 <style>
-/* Единый боевой кластер: навыки строго сверху-слева от атаки */
+/* Навыки дугой в верхнем и левом секторе относительно кнопки атаки */
 @media (pointer:coarse),(max-width:900px){
   #attackBtn{
     position:fixed!important;
@@ -391,30 +391,29 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
   }
   #skillBar{
     position:fixed!important;
-    right:max(176px,calc(env(safe-area-inset-right) + 176px))!important;
-    bottom:max(202px,calc(env(safe-area-inset-bottom) + 202px))!important;
-    width:126px!important;height:auto!important;padding:0!important;
-    background:transparent!important;border:0!important;box-shadow:none!important;
-    pointer-events:none!important;z-index:27!important;
+    right:calc(max(62px,env(safe-area-inset-right) + 62px) + 52px)!important;
+    bottom:calc(max(88px,env(safe-area-inset-bottom) + 88px) + 52px)!important;
+    width:220px!important;height:220px!important;
+    padding:0!important;background:transparent!important;border:0!important;
+    box-shadow:none!important;pointer-events:none!important;z-index:27!important;
   }
   #skillBar .skillbar-label{display:none!important}
-  #skillBar .skillbar-grid{
-    display:grid!important;grid-template-columns:repeat(2,58px)!important;
-    grid-auto-rows:58px!important;gap:10px!important;
-    width:126px!important;height:auto!important;position:static!important;
-  }
+  #skillBar .skillbar-grid{display:block!important;position:static!important;width:100%!important;height:100%!important}
   #skillBar .skill-slot{
-    position:relative!important;left:auto!important;right:auto!important;
-    top:auto!important;bottom:auto!important;transform:none!important;
+    position:absolute!important;display:flex!important;
+    align-items:center!important;justify-content:center!important;
     width:58px!important;height:58px!important;min-height:58px!important;
     padding:4px 2px!important;border-radius:50%!important;
-    display:flex!important;align-items:center!important;justify-content:center!important;
-    pointer-events:auto!important;
+    pointer-events:auto!important;transform:none!important;
   }
+  #skillBar .skill-slot:nth-child(1){left:191px!important;top:71px!important;right:auto!important;bottom:auto!important}
+  #skillBar .skill-slot:nth-child(2){left:121px!important;top:91px!important;right:auto!important;bottom:auto!important}
+  #skillBar .skill-slot:nth-child(3){left:81px!important;top:126px!important;right:auto!important;bottom:auto!important}
+  #skillBar .skill-slot:nth-child(4){left:66px!important;top:186px!important;right:auto!important;bottom:auto!important}
   #skillBar .skill-slot small{font-size:9px!important}
   #skillBar .skill-slot span{font-size:8px!important;line-height:1.05!important}
 }
-@media (pointer:coarse) and (max-width:520px),(max-width:520px){
+@media (max-width:520px){
   #attackBtn{
     right:max(52px,calc(env(safe-area-inset-right) + 52px))!important;
     bottom:max(78px,calc(env(safe-area-inset-bottom) + 78px))!important;
@@ -422,15 +421,15 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
     font-size:47px!important;
   }
   #skillBar{
-    right:max(158px,calc(env(safe-area-inset-right) + 158px))!important;
-    bottom:max(184px,calc(env(safe-area-inset-bottom) + 184px))!important;
-    width:115px!important;
-  }
-  #skillBar .skillbar-grid{
-    grid-template-columns:repeat(2,53px)!important;
-    grid-auto-rows:53px!important;gap:9px!important;width:115px!important;
+    right:calc(max(52px,env(safe-area-inset-right) + 52px) + 48px)!important;
+    bottom:calc(max(78px,env(safe-area-inset-bottom) + 78px) + 48px)!important;
+    width:220px!important;height:220px!important;
   }
   #skillBar .skill-slot{width:53px!important;height:53px!important;min-height:53px!important}
+  #skillBar .skill-slot:nth-child(1){left:193px!important;top:78px!important}
+  #skillBar .skill-slot:nth-child(2){left:128px!important;top:103px!important}
+  #skillBar .skill-slot:nth-child(3){left:88px!important;top:143px!important}
+  #skillBar .skill-slot:nth-child(4){left:73px!important;top:193px!important}
 }
 </style>
 </head>
