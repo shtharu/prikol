@@ -378,6 +378,32 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
  #bottom{bottom:6px}
 }
 
+
+/* Окно персонажа: экипировка слева, сумка справа */
+.profile-overlay{width:min(900px,calc(100vw - 24px));height:min(86vh,760px);max-height:86vh;overflow:hidden;padding:38px 14px 14px}
+.profile-overlay>h2{margin-bottom:12px}
+.profile-layout{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);gap:12px;height:calc(100% - 42px);min-height:0;text-align:left}
+.profile-character,.profile-inventory{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px;background:#211a14;border:2px solid #8e693f}
+.profile-character{text-align:center}
+.profile-avatar{width:clamp(74px,12vw,112px);height:clamp(86px,14vw,126px);margin:2px auto 8px;display:grid;place-items:center;font-size:clamp(52px,8vw,78px);color:#f2d89e;background:linear-gradient(145deg,#65513a,#2c261e);border:3px solid #c5a36b;box-shadow:inset 0 0 0 2px #e5c27c33}
+.profile-name{color:#f2d28f;font-weight:900;margin-bottom:10px;font-size:12px}
+.profile-equipment-slot{padding:8px 6px;margin:6px 0;background:#30271e;border:2px solid #8c6a43;text-align:left;font-size:10px;overflow-wrap:anywhere}
+.profile-equipment-slot b{display:block;color:#f2d28f;margin-bottom:3px}
+.profile-equipment-slot button{min-height:32px;padding:4px 8px;font-size:9px;margin-top:5px}
+.profile-inventory h3{margin:0 0 8px;text-align:center;color:#f2d28f;font-size:14px}
+#profileBag .entry{font-size:10px;padding:8px 2px;overflow-wrap:anywhere}
+#profileBag .entry button{min-height:32px;padding:4px 7px;font-size:9px;margin:5px 3px 0 0}
+#profileBag .inventory-section{font-size:11px;margin:10px 0 4px}
+#profileBag .small{font-size:10px}
+@media(max-width:520px){
+.profile-overlay{padding:36px 7px 8px}
+.profile-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:6px}
+.profile-character,.profile-inventory{padding:6px}
+.profile-equipment-slot{font-size:9px;padding:6px 4px}
+.profile-name{font-size:10px}
+#profileBag .entry{font-size:9px}
+}
+
 </style>
 <style>
 /* Навыки дугой в верхнем и левом секторе относительно кнопки атаки */
@@ -446,6 +472,7 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
 <div id="journal" class="overlay"><h2>Дневник путешественника</h2><div id="entries"></div></div>
 <div id="map" class="overlay"><h2>Карта окрестностей</h2><canvas id="mapCanvas" width="360" height="270" style="width:100%;height:auto;border-radius:10px"></canvas><p class="small">Туман скрывает то, чего ты ещё не открывал.</p></div>
 <div id="skills" class="overlay"><h2>Сила</h2><div id="skillContent"></div></div><div id="loadout" class="overlay"><h2>Активные навыки</h2><p class="small">Выбери ячейку, затем назначь ей любой изученный навык.</p><div id="loadoutSlots"></div><div id="loadoutChoices"></div></div><div id="equipment" class="overlay"><h2>Снаряжение</h2><div id="equipmentContent"></div></div>
+ <div id="profile" class="overlay profile-overlay"><h2>Персонаж</h2><div class="profile-layout"><section class="profile-character"><div class="profile-avatar">♙</div><div class="profile-name">Путешественник</div><div id="profileEquipment"></div></section><section class="profile-inventory"><h3>Сумка</h3><div id="profileBag"></div></section></div></div>
 <div id="toast"></div>
 <script>
 const c=document.getElementById('world'),g=c.getContext('2d');let W,H,D=1;
@@ -487,7 +514,7 @@ function gainXP(amount){playerXP+=amount;while(playerXP>=xpNext){playerXP-=xpNex
 function updateEquipment(){let root=document.getElementById('equipmentContent');if(!root)return;let html='<div class="skill-card">';for(let slot of ['head','body','weapon','accessory','boots']){let id=equipment[slot],item=equipmentData[id];html+='<div class="gear-row"><b>'+slotNames[slot]+'</b><div>'+(item?item.name:'Пусто')+'</div>'+(item?'<div class="small">'+item.stats+'</div>':'')+(id?'<button data-unequip="'+slot+'">Снять</button>':'')+'</div>'}html+='</div><h3 style="color:#e6c997">Вещи в сумке</h3>';if(!equipmentInventory.length)html+='<p class="small">Пока нет найденного снаряжения.</p>';for(let id of equipmentInventory){let item=equipmentData[id];if(item)html+='<div class="gear-row"><b>'+item.name+'</b><div>'+item.description+'</div><div class="small">'+item.stats+'</div><button data-equip="'+id+'">Надеть</button></div>'}root.innerHTML=html;root.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>equipGear(b.dataset.equip));root.querySelectorAll('[data-unequip]').forEach(b=>b.onclick=()=>unequipGear(b.dataset.unequip))}
 function equipGear(id){let item=equipmentData[id];if(!item||!equipmentInventory.includes(id))return;let old=equipment[item.slot];equipment[item.slot]=id;equipmentInventory=equipmentInventory.filter(x=>x!==id);if(old&&old!=='travelerTunic')equipmentInventory.push(old);updateEquipment();refreshStats();toast('Надето: '+item.name)}
 function unequipGear(slot){let old=equipment[slot];if(!old)return;equipment[slot]=null;equipmentInventory.push(old);updateEquipment();refreshStats()}
-document.getElementById('gearBtn').onclick=()=>{updateEquipment();show('equipment')};document.getElementById('gearHudBtn').onclick=()=>{updateEquipment();show('equipment')};document.getElementById('characterIcon').onclick=()=>{updateEquipment();show('equipment')};
+document.getElementById('gearBtn').onclick=()=>{updateEquipment();show('equipment')};document.getElementById('gearHudBtn').onclick=()=>{updateEquipment();show('equipment')};document.getElementById('characterIcon').onclick=()=>{updateProfilePanel();show('profile')};
 document.getElementById('skillBtn').onclick=openSkills;
 function show(id){document.getElementById(id).style.display='block'}function hide(id){document.getElementById(id).style.display='none'}
 // Закрытие открытого окна нажатием за его пределами.
@@ -495,6 +522,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('.overlay'))retu
 document.querySelectorAll('.overlay').forEach(panel=>{let close=document.createElement('button');close.className='overlay-close';close.type='button';close.textContent='×';close.setAttribute('aria-label','Закрыть окно');close.addEventListener('click',()=>{if(panel.id==='intro'){started=true;toast('Путешествие началось.')}hide(panel.id)});panel.appendChild(close)});
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.opacity=0,1700)}
 function say(t,x,action){document.getElementById('dialogTitle').textContent=t;document.getElementById('dialogText').textContent=x;document.getElementById('dialogAction').style.display=action?'inline-block':'none';show('dialog')}
+function updateProfilePanel(){updateInventory();let gear=document.getElementById('profileEquipment');let html='';for(let slot of ['head','body','weapon','accessory','boots']){let id=equipment[slot],item=equipmentData[id];html+='<div class="profile-equipment-slot"><b>'+slotNames[slot]+'</b><div>'+(item?item.name:'Пусто')+'</div>'+(item?'<div class="small">'+item.stats+'</div>':'')+(id?'<button data-profile-unequip="'+slot+'">Снять</button>':'')+'</div>'}gear.innerHTML=html;document.getElementById('profileBag').innerHTML=document.getElementById('inventoryItems').innerHTML;gear.querySelectorAll('[data-profile-unequip]').forEach(b=>b.onclick=()=>{unequipGear(b.dataset.profileUnequip);updateProfilePanel()});let bag=document.getElementById('profileBag');bag.querySelectorAll('[data-quickassign]').forEach(b=>b.onclick=()=>{assignQuickSlot(b.dataset.quickassign);updateProfilePanel()});bag.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{equipGear(b.dataset.equip);updateProfilePanel()})}
 function updateInventory(){let list=items.filter(it=>found.has(it.id));let html='';html+='<h3 class="inventory-section">Находки</h3>';html+=list.length?list.map(it=>'<div class="entry"><b>'+it.name+'</b><br>'+it.text+'<br><button data-quickassign="item:'+it.id+'">В быстрый доступ</button></div>').join(''):'<p class="small">Пока здесь нет находок.</p>';html+='<h3 class="inventory-section">Снаряжение в сумке</h3>';html+=equipmentInventory.length?equipmentInventory.map(id=>{let item=equipmentData[id];return item?'<div class="entry"><b>'+item.name+'</b><br>'+item.description+'<br><button data-equip="'+id+'">Надеть</button> <button data-quickassign="gear:'+id+'">В быстрый доступ</button></div>':''}).join(''):'<p class="small">Нет предметов снаряжения.</p>';document.getElementById('bagCount').textContent=list.length+equipmentInventory.length;document.getElementById('bagHudCount').textContent=list.length+equipmentInventory.length;document.getElementById('inventoryItems').innerHTML=html;document.querySelectorAll('[data-quickassign]').forEach(b=>b.onclick=()=>{assignQuickSlot(b.dataset.quickassign);updateInventory()});document.querySelectorAll('#inventoryItems [data-equip]').forEach(b=>b.onclick=()=>{equipGear(b.dataset.equip);updateInventory()})}document.getElementById('bagBtn').onclick=()=>{updateInventory();show('inventory')};document.getElementById('bagHudBtn').onclick=()=>{updateInventory();show('inventory')};
 function interact(){if(document.getElementById('dialog').style.display==='block'||document.getElementById('menu').style.display==='block')return;let target=null,dist=66;for(let n of npcs){let d=Math.hypot(n.x-p.x,n.y-p.y);if(d<dist){dist=d;target={n}}}for(let it of items){if(found.has(it.id))continue;let d=Math.hypot(it.x-p.x,it.y-p.y);if(d<dist){dist=d;target={it}}}for(let chest of chests){if(openedChests.has(chest.id))continue;let d=Math.hypot(chest.x-p.x,chest.y-p.y);if(d<dist){dist=d;target={chest}}}let ad=Math.hypot(awakeningAltar.x-p.x,awakeningAltar.y-p.y);if(ad<dist){dist=ad;target={altar:true}}if(!target)return;if(target.altar){if(!awakening)performAwakening();else openSkills();return}if(target.n){let n=target.n;say(n.name,n.text);return}if(target.chest){let chest=target.chest;openedChests.add(chest.id);gainXP(25);shards+=chest.reward;document.getElementById('shards').textContent=shards;if(chest.scroll&&!skillScrolls.includes(chest.scroll)&&!learnedSkills.includes(chest.scroll))skillScrolls.push(chest.scroll);if(chest.passive&&!passiveSkills.includes(chest.passive))passiveSkills.push(chest.passive);if(chest.gear&&!equipmentInventory.includes(chest.gear)&&!Object.values(equipment).includes(chest.gear))equipmentInventory.push(chest.gear);updateSkills();updateLoadout();refreshSkillBar();updateEquipment();refreshStats();let rewardText=(chest.scroll?' Ты находишь свиток навыка «'+scrollData[chest.scroll].name+'».':'')+(chest.passive?' Открыта пассивная способность «'+passiveData[chest.passive].name+'».':'')+(chest.gear?' Найдено снаряжение: '+equipmentData[chest.gear].name+'.':'');log.push('Открыт тайник: '+chest.name+'. '+chest.text+rewardText);say(chest.name,chest.text+' Ты находишь '+chest.reward+' осколка света.'+rewardText);return}let it=target.it;found.add(it.id);gainXP(10);updateInventory();if(it.shard){shards++;document.getElementById('shards').textContent=shards}log.push('Находка: '+it.name+'. '+it.text);say(it.name,it.text);if(it.id==='bell'){step=3;document.getElementById('questText').textContent='Ты нашёл колокольчик. Теперь можно идти куда угодно.'}}
 document.getElementById('dialogAction').onclick=()=>{hide('dialog')};
