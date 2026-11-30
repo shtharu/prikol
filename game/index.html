@@ -490,6 +490,8 @@ function unequipGear(slot){let old=equipment[slot];if(!old)return;equipment[slot
 document.getElementById('gearBtn').onclick=()=>{updateEquipment();show('equipment')};document.getElementById('gearHudBtn').onclick=()=>{updateEquipment();show('equipment')};document.getElementById('characterIcon').onclick=()=>{updateEquipment();show('equipment')};
 document.getElementById('skillBtn').onclick=openSkills;
 function show(id){document.getElementById(id).style.display='block'}function hide(id){document.getElementById(id).style.display='none'}
+// Закрытие открытого окна нажатием за его пределами.
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.overlay'))return;let opened=[...document.querySelectorAll('.overlay')].find(panel=>panel.id!=='intro'&&getComputedStyle(panel).display!=='none');if(opened)hide(opened.id)});
 document.querySelectorAll('.overlay').forEach(panel=>{let close=document.createElement('button');close.className='overlay-close';close.type='button';close.textContent='×';close.setAttribute('aria-label','Закрыть окно');close.addEventListener('click',()=>{if(panel.id==='intro'){started=true;toast('Путешествие началось.')}hide(panel.id)});panel.appendChild(close)});
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.opacity=1;clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.opacity=0,1700)}
 function say(t,x,action){document.getElementById('dialogTitle').textContent=t;document.getElementById('dialogText').textContent=x;document.getElementById('dialogAction').style.display=action?'inline-block':'none';show('dialog')}
