@@ -477,7 +477,7 @@ button:active{transform:translateY(2px);box-shadow:inset 0 1px #fff3,0 1px 0 #17
 <script>
 const c=document.getElementById('world'),g=c.getContext('2d');let W,H,D=1;
 function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=Math.ceil(W*D);c.height=Math.ceil(H*D);g.setTransform(D,0,0,D,0,0)}addEventListener('resize',resize);resize();
-const world={w:1200,h:900},p={x:360,y:420,s:2.6,vx:0,vy:0,face:Math.PI/2,drawFace:Math.PI/2,walk:0,moving:false};let keys={},joyX=0,joyY=0,started=false,step=0,shards=0,found=new Set(),gameMinutes=540,lastFrame=performance.now(),log=['Ты находишься на базовой тренировочной площадке Тихих земель.'];
+const world={w:1200,h:900},p={x:360,y:420,s:2.6,vx:0,vy:0,face:Math.PI/2,walk:0,moving:false};let keys={},joyX=0,joyY=0,started=false,step=0,shards=0,found=new Set(),gameMinutes=540,lastFrame=performance.now(),log=['Ты находишься на базовой тренировочной площадке Тихих земель.'];
 const blocks=[];
 const trees=[];
 const npcs=[{id:'keeper',name:'Смотритель',x:790,y:420,color:'#c4a477',text:'Я буду здесь, если тебе понадобится помощь. Осмотрись, проверь предметы и не забудь заглянуть к алтарю.'}];
@@ -629,7 +629,7 @@ g.fillStyle=player?'#315b57':'#65513b';g.beginPath();g.moveTo(-7,-10);g.lineTo(0
 }else if(side){
 g.save();g.scale(mirror,1);
 g.fillStyle=player?'#d4b28d':'#d7c3a3';g.beginPath();g.ellipse(0,-17,7,9,0,0,Math.PI*2);g.fill();
-g.fillStyle=player?'#493327':'#e1d7c4';g.beginPath();g.moveTo(-8,-17);g.quadraticCurveTo(-11,-31,0,-31);g.quadraticCurveTo(10,-30,9,-18);g.lineTo(7,-12);g.quadraticCurveTo(4,-16,1,-17);g.lineTo(-3,-16);g.lineTo(-7,-12);g.closePath();g.fill();g.fillStyle=player?'#62432f':'#c8bda8';g.beginPath();g.moveTo(-5,-19);g.quadraticCurveTo(-12,-13,-10,-4);g.quadraticCurveTo(-8,1,-5,2);g.lineTo(-4,-9);g.closePath();g.fill();
+g.fillStyle=player?'#493327':'#e1d7c4';g.beginPath();g.moveTo(-8,-17);g.quadraticCurveTo(-11,-31,0,-31);g.quadraticCurveTo(10,-30,9,-18);g.lineTo(7,-12);g.quadraticCurveTo(4,-16,1,-17);g.lineTo(-3,-16);g.lineTo(-7,-12);g.closePath();g.fill();g.fillStyle=player?'#62432f':'#c8bda8';g.beginPath();g.moveTo(-5,-20);g.quadraticCurveTo(-11,-17,-9,-12);g.quadraticCurveTo(-8,-9,-5,-10);g.lineTo(-4,-15);g.closePath();g.fill();
 g.fillStyle='#44352a';g.beginPath();g.moveTo(4,-18);g.lineTo(10,-16);g.lineTo(4,-14);g.closePath();g.fill();
 if(player){g.strokeStyle='#d9d4c8';g.lineWidth=1;g.beginPath();g.arc(2,-18,3.8,-1.2,1.2);g.stroke();g.fillStyle='#d8bd83';g.beginPath();g.arc(-5,-15,1.6,0,7);g.fill()}
 g.restore();
@@ -654,21 +654,18 @@ g.restore()
 
 function drawPerson(x,y,color,name,bob,player,angle){
 const a=Number.isFinite(angle)?angle:Math.PI/2;
-const unit=Math.PI/2;
-const pos=(((a%(Math.PI*2))+Math.PI*2)%(Math.PI*2))/unit;
-const base=Math.floor(pos),mix=pos-base;
-g.save();g.globalAlpha=1-mix;drawPersonPose(x,y,color,name,bob,player,base*unit);g.restore();
-if(mix>0.001){g.save();g.globalAlpha=mix;drawPersonPose(x,y,color,name,bob,player,(base+1)*unit);g.restore()}
+const sector=((Math.round(a/(Math.PI/2))%4)+4)%4;
+drawPersonPose(x,y,color,name,bob,player,sector*Math.PI/2);
 }
 
-function render(){let now=performance.now(),dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;let turnDelta=Math.atan2(Math.sin(p.face-p.drawFace),Math.cos(p.face-p.drawFace));p.drawFace+=turnDelta*(1-Math.exp(-13*dt));if(started&&document.getElementById('dialog').style.display!=='block'&&document.getElementById('menu').style.display!=='block'){gameMinutes=(gameMinutes+dt*2)%1440;let st=getStats();mana=Math.min(st.maxMana,mana+st.manaRegen*dt)}let hour=Math.floor(gameMinutes/60),minute=Math.floor(gameMinutes%60);document.getElementById('clock').textContent=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');move(dt);let cx=Math.max(0,Math.min(world.w-W,p.x-W/2)),cy=Math.max(0,Math.min(world.h-H,p.y-H/2));g.clearRect(0,0,W,H);g.save();g.translate(-cx,-cy);
+function render(){let now=performance.now(),dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;if(started&&document.getElementById('dialog').style.display!=='block'&&document.getElementById('menu').style.display!=='block'){gameMinutes=(gameMinutes+dt*2)%1440;let st=getStats();mana=Math.min(st.maxMana,mana+st.manaRegen*dt)}let hour=Math.floor(gameMinutes/60),minute=Math.floor(gameMinutes%60);document.getElementById('clock').textContent=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');move(dt);let cx=Math.max(0,Math.min(world.w-W,p.x-W/2)),cy=Math.max(0,Math.min(world.h-H,p.y-H/2));g.clearRect(0,0,W,H);g.save();g.translate(-cx,-cy);
 let ground=g.createLinearGradient(0,0,world.w,world.h);ground.addColorStop(0,'#536447');ground.addColorStop(.5,'#465b40');ground.addColorStop(1,'#374c39');g.fillStyle=ground;g.fillRect(0,0,world.w,world.h);
 for(let i=0;i<520;i++){let x=(i*137+Math.sin(i*2.7)*21)%world.w,y=(i*211+Math.cos(i*5.1)*17)%world.h;g.fillStyle=i%4===0?'#c5c28a24':i%3===0?'#172d2020':'#d0c99518';g.beginPath();g.ellipse(x,y,2+(i%4),1+(i%2),i%6,0,Math.PI*2);g.fill()}
 g.save();g.strokeStyle='#a39470';g.lineWidth=3;g.setLineDash([5,12]);g.beginPath();g.ellipse(awakeningAltar.x,awakeningAltar.y,88,58,0,0,Math.PI*2);g.stroke();g.setLineDash([]);g.restore();
 for(let n of npcs){let bob=Math.sin(now/480+n.x)*2;drawPerson(n.x,n.y,n.color,n.name,bob,false,n.face??Math.PI/2)}
 for(let chest of chests){if(openedChests.has(chest.id))continue;g.save();g.translate(chest.x,chest.y);g.fillStyle='#17201899';g.beginPath();g.ellipse(0,9,16,6,0,0,7);g.fill();g.fillStyle='#563a25';rr(-13,-7,26,17,5);g.fillStyle='#9a6d3e';rr(-14,-11,28,9,5);g.fillStyle='#c69a59';g.fillRect(-12,-4,24,2);g.fillRect(-12,5,24,2);g.fillStyle='#e6c77e';rr(-3,-5,6,10,2);g.fillStyle='#fff0bb';g.fillRect(-1,-3,2,3);g.restore()}
 for(let it of items){if(found.has(it.id))continue;g.save();g.translate(it.x,it.y);let pulse=1+Math.sin(now/300+it.x)*.15;g.shadowColor='#f2d89b';g.shadowBlur=22;g.fillStyle='#e6d39c';g.beginPath();g.arc(0,0,6*pulse,0,7);g.fill();g.shadowBlur=0;g.strokeStyle='#fff0c7';g.lineWidth=1.5;g.beginPath();g.arc(0,0,11*pulse,0,7);g.stroke();g.restore()}
-g.save();g.translate(awakeningAltar.x,awakeningAltar.y);g.shadowColor='#d9bb78';g.shadowBlur=22;g.strokeStyle='#d9bb78';g.lineWidth=3;g.beginPath();g.arc(0,0,22+Math.sin(now/400)*2,0,Math.PI*2);g.stroke();g.shadowBlur=0;g.fillStyle='#81765b';g.beginPath();g.moveTo(-16,8);g.lineTo(-10,-19);g.lineTo(0,-29);g.lineTo(10,-19);g.lineTo(16,8);g.closePath();g.fill();g.fillStyle='#f0d99c';g.beginPath();g.arc(0,-12,4+Math.sin(now/260),0,Math.PI*2);g.fill();g.restore();let bob=p.moving?Math.abs(Math.sin(p.walk))*3:Math.sin(now/900)*.8;drawPerson(p.x,p.y,'#435a43','',-bob,true,p.drawFace);
+g.save();g.translate(awakeningAltar.x,awakeningAltar.y);g.shadowColor='#d9bb78';g.shadowBlur=22;g.strokeStyle='#d9bb78';g.lineWidth=3;g.beginPath();g.arc(0,0,22+Math.sin(now/400)*2,0,Math.PI*2);g.stroke();g.shadowBlur=0;g.fillStyle='#81765b';g.beginPath();g.moveTo(-16,8);g.lineTo(-10,-19);g.lineTo(0,-29);g.lineTo(10,-19);g.lineTo(16,8);g.closePath();g.fill();g.fillStyle='#f0d99c';g.beginPath();g.arc(0,-12,4+Math.sin(now/260),0,Math.PI*2);g.fill();g.restore();let bob=p.moving?Math.abs(Math.sin(p.walk))*3:Math.sin(now/900)*.8;drawPerson(p.x,p.y,'#435a43','',-bob,true,p.face);
 for(let i=spellEffects.length-1;i>=0;i--){let e=spellEffects[i];if(now>e.until){spellEffects.splice(i,1);continue}if(e.type==='projectile'){e.x+=e.vx*dt;e.y+=e.vy*dt}let k=(e.until-now)/1800;g.save();g.translate(e.x,e.y);g.globalAlpha=Math.min(1,k);g.lineWidth=3;if(e.type==='slash'){g.rotate(e.face);g.strokeStyle='#f4d28a';g.shadowColor='#ffe4a8';g.shadowBlur=15;g.lineWidth=7;g.beginPath();g.arc(0,0,42,-.95,.95);g.stroke();g.restore();continue}g.strokeStyle=e.type==='fire'||e.type==='projectile'?'#ff9b4a':e.type==='shadow'?'#a99bd6':e.type==='heal'?'#a9e6a5':e.type==='echo'?'#e4d59b':e.type==='ice'?'#9eeaff':e.type==='lightning'?'#f5ed8a':e.type==='wind'?'#b9d8bd':'#8bdde8';g.shadowColor=g.strokeStyle;g.shadowBlur=18;g.beginPath();g.arc(0,0,18+(1-k)*34,0,Math.PI*2);g.stroke();if(e.type==='water'){g.beginPath();g.arc(0,0,31,0,Math.PI*2);g.stroke()}g.restore()}let daylight=Math.max(0,Math.min(1,(gameMinutes/60-5)/2,(21-gameMinutes/60)/2));let nightAlpha=.52*(1-daylight);if(nightAlpha>.01){g.fillStyle='rgba(9,15,30,'+nightAlpha+')';g.fillRect(0,0,world.w,world.h);for(let b of blocks.filter(v=>v.t==='house')){let lx=b.x+b.w/2,ly=b.y+b.h/2,rad=g.createRadialGradient(lx,ly,4,lx,ly,150);rad.addColorStop(0,'rgba(255,190,112,'+(nightAlpha*.8)+')');rad.addColorStop(1,'rgba(255,190,112,0)');g.fillStyle=rad;g.fillRect(lx-150,ly-150,300,300)}}
 g.restore();
 document.getElementById('region').textContent='Базовая локация';updateCompass();refreshStats();refreshQuickBar();requestAnimationFrame(render)}
