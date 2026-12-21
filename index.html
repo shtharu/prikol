@@ -598,8 +598,23 @@ html[data-theme="dark"] #page-operations .table td button{
   border-color:#3a453e!important;
 }
 
+
+/* Brand identity — clearer contrast and a distinctive pulse mark */
+.logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#244b40,#142f29);color:#e5cda0;border:1px solid rgba(220,194,145,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 16px rgba(0,0,0,.16)}
+.logo svg{width:29px;height:29px;display:block}
+.brand{gap:12px}
+.brand-copy{display:grid;gap:3px;min-width:0}
+.brand b{display:block;font-size:22px!important;font-weight:760!important;letter-spacing:-.055em!important;line-height:1.05}
+.brand small{display:block;font-size:10px!important;font-weight:650;letter-spacing:.13em!important;text-transform:uppercase;line-height:1.2}
+html[data-theme="dark"] .brand b{color:#f0f2ed!important;text-shadow:0 1px 14px rgba(226,211,178,.09)}
+html[data-theme="dark"] .brand small{color:#b6a98d!important}
+html[data-theme="dark"] .logo{background:linear-gradient(145deg,#294b3e 0%,#172b25 100%);color:#e6c995;border-color:rgba(230,201,149,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.28)}
+html[data-theme="light"] .brand b{color:#183346!important}
+html[data-theme="light"] .brand small{color:#8a7960!important}
+html[data-theme="light"] .logo{background:linear-gradient(145deg,#244b40,#17382f);color:#ead5ad}
+
 </style></head><body>
-<div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>Пульс</b><small>небанк</small></div></div>
+<div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
 <div><div class="navlabel">ПЛАНИРОВАНИЕ</div><nav class="nav"><button data-page="planning"><span>▦</span>Бюджеты и планы</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="goals"><span>◎</span>Финансовые цели</button><button data-page="bills"><span>◷</span>Обязательные платежи</button></nav></div>
 <div><div class="navlabel">ИНСТРУМЕНТЫ</div><nav class="nav"><button data-page="assistant"><span>◉</span>Помощник</button><button data-page="settings"><span>⚙</span>Настройки</button></nav></div><div class="sidefoot">Твои деньги. Твои решения.<br>Данные хранятся на устройстве.</div></aside>
