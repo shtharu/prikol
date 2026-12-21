@@ -1,32 +1,24 @@
-# LIFEQUEST — Android
+# Пульс — личные финансы
 
-LIFEQUEST is a native Android RPG that turns real-life actions into meaningful game progression.
+Пульс — нативное Android-приложение для понятного учёта личных денег. Быстрый ввод, голосовые операции, бюджеты и долги — без банковских подключений и лишних сервисов.
 
-## Current features
-- Native Kotlin + Jetpack Compose + Material 3 interface.
-- Offline-first local storage with Room; no account, analytics, ads, or network permission.
-- Player XP, levels, and daily activity streak.
-- Custom one-time quests across six life categories, with filters and safe deletion.
-- Daily habits with individual streaks, archive support, permanent deletion, and one reward per habit per local day.
-- Seven live achievements with progress indicators and automatic unlock evaluation.
-- Starter quests for a new installation.
-- Unit tests for progression, streaks, rewards, and achievement thresholds.
-- GitHub Actions tests and assembles a debug APK.
+## Возможности
+- Учёт доходов и расходов с категориями и историей операций.
+- Голосовой ввод на русском через системное распознавание Android. Перед сохранением можно проверить сумму, тип и категорию.
+- Месячный итог, доходы, расходы и последние операции на главном экране.
+- Лимиты по категориям с индикацией остатка и превышения.
+- Учёт долгов и фиксация платежей с автоматическим уменьшением остатка.
+- Локальный финансовый помощник: анализ темпа расходов, лимитов и долгов без отправки данных в облако.
+- Room database, работа без аккаунта и без разрешения на интернет.
+- Данные остаются на устройстве; миграция Room сохраняет существующие данные LIFEQUEST.
 
-## Build
-Open in Android Studio with JDK 17 and Android SDK 36.
+## Запуск
+Открой проект в Android Studio с JDK 17 и Android SDK 36, затем запусти конфигурацию app.
 
-    ./gradlew :app:testDebugUnitTest
-    ./gradlew :app:assembleDebug
+Для проверки:
+```
+./gradlew :app:testDebugUnitTest
+```
 
-The debug APK is produced at `app/build/outputs/apk/debug/app-debug.apk`.
-
-## Data and privacy
-Progress is stored in the app's private Room database and works offline. Uninstalling the app removes local data. Backup/export and device-to-device transfer remain planned before a production release.
-
-## Legacy prototype
-The root `index.html` is the earlier browser prototype retained for reference. It is not the Android application.
-
-## Project notes
-- Product scope: `docs/PRODUCT.md`
-- Architecture: `docs/ARCHITECTURE.md`
+## Конфиденциальность и ограничения
+Приложение не подключается к банкам и не получает автоматически операции. Голосовое распознавание выполняет установленный на устройстве системный сервис Android. Финансовый помощник использует локальные правила и расчёты, а не облачную языковую модель. Не вводи секретные банковские данные.
