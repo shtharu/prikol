@@ -564,6 +564,40 @@ button:active,.btn:active,.ai-starters button:active{transform:scale(.975)}
 }
 body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 
+
+/* Operations table: eliminate the remaining light strip in dark mode */
+html[data-theme="dark"] #page-operations .tablewrap,
+html[data-theme="dark"] #page-operations .table,
+html[data-theme="dark"] #page-operations .table thead,
+html[data-theme="dark"] #page-operations .table tbody,
+html[data-theme="dark"] #page-operations .table tr{
+  background:#1c2321!important;
+  color:#d7ded9!important;
+}
+html[data-theme="dark"] #page-operations .table th{
+  background:#242d29!important;
+  color:#929c95!important;
+  border-color:#303a35!important;
+}
+html[data-theme="dark"] #page-operations .table td{
+  background:transparent!important;
+  color:#cbd4ce!important;
+  border-color:#303a35!important;
+}
+html[data-theme="dark"] #page-operations .table tr:hover td{
+  background:#252f2a!important;
+}
+html[data-theme="dark"] #page-operations .tablewrap{
+  border:1px solid #303a35!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] #page-operations .table td .btn,
+html[data-theme="dark"] #page-operations .table td button{
+  background:#303e36!important;
+  color:#c3d0c7!important;
+  border-color:#3a453e!important;
+}
+
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
