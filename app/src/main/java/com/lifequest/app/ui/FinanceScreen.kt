@@ -222,8 +222,7 @@ fun FinanceScreen(dao: FinanceDao) {
         DebtPaymentDialog(debt, onDismiss = { payingDebt = null }) { amount ->
             scope.launch {
                 val remaining = (debt.remainingAmount - amount).coerceAtLeast(0)
-                dao.updateDebtBalance(debt.id, remaining)
-                dao.insertTransaction(FinanceTransactionEntity(type = "EXPENSE", category = "Долги", title = "Платёж: ${debt.creditor}", amount = amount, date = LocalDate.now().toString()))
+                dao.recordDebtPayment(debt.id, remaining, FinanceTransactionEntity(type = "EXPENSE", category = "Долги", title = "Платёж: ${debt.creditor}", amount = amount, date = LocalDate.now().toString()))
                 payingDebt = null
                 toast = "Платёж записан"
             }
