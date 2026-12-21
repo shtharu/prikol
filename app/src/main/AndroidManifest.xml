@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <queries>\n        <intent><action android:name="android.speech.RecognitionService" /></intent>\n    </queries>
     <application android:name=".LifeQuestApplication" android:allowBackup="false"
         android:label="Пульс — небанк" android:icon="@mipmap/ic_launcher" android:supportsRtl="true"
         android:theme="@style/Theme.LifeQuest">
