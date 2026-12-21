@@ -165,6 +165,76 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;le
 .dashboard-grid{grid-template-columns:1fr;gap:9px}
 .dashboard-card{padding:13px}
 }
+
+/* Unified banking-style interface */
+:root{--bg:#f4f6f8;--surface:#fff;--ink:#172b3a;--muted:#758391;--line:#e6ebef;--green:#123f35;--green2:#246451;--mint:#e8f1ed;--red:#bd5b58;--shadow:0 2px 12px #20344808}
+body{background:#f4f6f8;color:#172b3a;letter-spacing:-.015em}
+.app{background:#f4f6f8}
+.side{background:#fff;border-right:1px solid #e8edf1;padding:22px 13px;gap:25px}
+.brand{padding:0 10px 8px}.logo{background:#143f35;border-radius:12px;width:40px;height:40px;font-size:19px}
+.brand b{font-size:20px;color:#183346}.brand small{font-size:10px;color:#8996a1}
+.navlabel{font-size:9px;color:#9aa6b0;letter-spacing:.11em;padding:0 12px 8px}
+.nav{gap:4px}.nav button{min-height:42px;padding:10px 12px;border-radius:10px;color:#637381;font-size:12px;font-weight:550;gap:11px}
+.nav button span{width:20px;font-size:17px;color:#82919c}
+.nav button.active{background:#eaf2ee;color:#174b3d;font-weight:750}
+.nav button.active span{color:#174b3d}
+.nav button:hover{background:#f3f6f5}
+.sidefoot{border-top:1px solid #edf0f2;padding:14px 10px 4px;color:#96a1aa;line-height:1.6}
+.main{background:#f4f6f8;padding-top:22px}
+.top{border-bottom:1px solid #e7ecf0;padding:0 2px 14px;margin-bottom:17px}
+.top h1{font-size:22px;font-weight:720;color:#1c3445;letter-spacing:-.045em}
+.date{font-size:11px;color:#8795a1}
+.page{scrollbar-color:#d6dfe4 transparent}
+.page-context{display:flex;flex-direction:column;gap:4px;margin:0 0 15px;padding:0 2px}
+.page-context b{font-size:16px;font-weight:720;letter-spacing:-.035em;color:#233b4b}
+.page-context span{font-size:11px;line-height:1.5;color:#82909b}
+.card,.dashboard-card{background:#fff;border:1px solid #e7edf0;border-radius:14px;box-shadow:0 2px 8px #1e354408}
+.cardhead h2,.card h2{color:#233b4b;font-size:14px;font-weight:720;letter-spacing:-.02em}
+.stats{gap:10px}.stat{background:#fff;border:1px solid #e7edf0;border-radius:12px;padding:14px}
+.stat small{font-size:10px;color:#81909b}.stat b{font-size:17px;color:#203949}
+.btn{border-radius:9px;min-height:38px;font-weight:700}
+.primary{background:#164b3d;color:#fff}.primary:hover{background:#0f3e32}
+.soft{background:#eaf2ee;color:#18503f}.outline{border:1px solid #dfe6ea;color:#425767}
+.toolbar{align-items:center}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid #dfe6ea;border-radius:10px;background:#fff;color:#203747}
+.table th{background:#f7f9fa;color:#84929d;font-weight:700;letter-spacing:.04em}
+.table td{color:#354b59}.table tr:hover td{background:#fafcfc}
+.item{border-bottom-color:#edf1f3}.itemmain b{color:#2b4150}.itemmain small{color:#84919b}
+.value{color:#253d4d}
+.hero,.dashboard-balance{background:linear-gradient(115deg,#143f35,#205747);border-radius:16px}
+.dashboard-greeting h2{color:#20394a}.dashboard-greeting p{color:#8796a1}
+.dashboard-month{border-bottom-color:#e5ebee}
+.month-metric b{color:#233c4c}
+.dashboard-card{border-color:#e6ecef}
+.overview-icon{border-radius:9px}
+.modal{border-radius:16px;box-shadow:0 18px 60px #102c3c26}.modalbg{backdrop-filter:blur(3px)}
+.mobilebar{background:#fff;border-top:1px solid #e4eaee;box-shadow:0 -5px 20px #1e354408}
+.mobilebar button{color:#788793;border-radius:10px;font-weight:600}
+.mobilebar button.active{background:#eaf2ee;color:#174b3d}
+.mobilebar button span{color:inherit}
+.assistant-fab{background:#164b3d;box-shadow:0 5px 18px #163e3240}
+.assistant-panel{border-color:#e3eaed;box-shadow:0 18px 55px #18354826}
+.page-chat .assistant-panel{border-color:#e4eaee}
+.more-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.more-link{width:100%;min-height:76px;position:relative;text-align:left;border:1px solid #e6ecef;background:#fff;border-radius:13px;padding:15px 40px 14px 15px;color:#203a4a;box-shadow:0 2px 8px #1e354406}
+.more-link b{font-size:13px;font-weight:720}.more-link p{margin:5px 0 0;font-size:10px;color:#82909b;line-height:1.4}
+.more-arrow{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:24px;color:#9aa7af}
+.more-link:active{background:#f7faf8}
+@media(max-width:850px){
+ .main{background:#f4f6f8}
+ .top{padding:0 1px 9px;margin-bottom:11px}
+ .top h1{font-size:20px}
+ .page-context{margin-bottom:11px}.page-context b{font-size:15px}
+ .stats{gap:7px}.stat{padding:11px 9px}.stat b{font-size:14px}
+ .mobilebar{box-shadow:0 -4px 16px #2034480b}
+ .more-links{grid-template-columns:1fr;gap:8px}
+ .more-link{min-height:68px;padding:12px 40px 12px 13px}
+}
+@media(max-width:520px){
+ .page-context span{font-size:10px}
+ .card{border-radius:12px}
+ .toolbar .btn{min-height:38px}
+ .table{min-width:560px}
+}
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>пульс</b><small>финансы в порядке</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
@@ -192,14 +262,14 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;le
 <div class="card dashboard-card accounts-card"><div class="cardhead"><div><h3>Мои счета</h3><p>Где хранятся деньги</p></div><button class="btn soft" onclick="go('accounts')">Все счета →</button></div><div id="homeAccounts"></div></div>
 <div class="card dashboard-card debts-card"><div class="cardhead"><div><h3>Долги</h3><p>Текущие обязательства</p></div><button class="btn soft" onclick="go('debts')">Подробнее →</button></div><div id="homeDebts"></div></div>
 </div></section>
-<section class="page" id="page-operations"><div class="toolbar"><input id="txSearch" placeholder="Поиск по описанию или категории"><select id="txFilter"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option><option value="transfer">Переводы</option></select><button class="btn primary" onclick="openTx('expense')">＋ Операция</button><button class="btn soft" onclick="openTx('income')">＋ Доход</button><button class="btn outline" onclick="openTx('transfer')">↔ Перевод</button></div><div class="card tablewrap"><table class="table"><thead><tr><th>ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>СЧЁТ</th><th>ДАТА</th><th>СУММА</th><th></th></tr></thead><tbody id="txTable"></tbody></table></div></section>
-<section class="page" id="page-accounts"><div class="stats"><div class="stat"><small>Всего на счетах</small><b id="accountsSum">0 ₽</b></div><div class="stat"><small>Свободные деньги</small><b id="accountsFree">0 ₽</b></div><div class="stat"><small>Счетов</small><b id="accountsCount">0</b></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Мои счета</h2><button class="btn soft" onclick="addAccount()">＋ Добавить счёт</button></div><div id="accountList"></div></div></section>
-<section class="page" id="page-analytics"><div class="stats"><div class="stat"><small>Доходы</small><b id="anIncome">0 ₽</b></div><div class="stat"><small>Расходы</small><b id="anExpense">0 ₽</b></div><div class="stat"><small>Разница</small><b id="anDelta">0 ₽</b></div></div><div class="card" style="margin-top:15px"><h2>Расходы по категориям</h2><div id="categoryChart"></div><div id="insights"></div></div></section>
-<section class="page" id="page-planning"><div class="grid2"><div class="card"><div class="cardhead"><h2>Лимиты расходов</h2><button class="btn soft" onclick="addBudget()">＋ Лимит</button></div><div id="budgetList"></div></div><div class="card"><h2>План месяца</h2><div id="monthPlan"></div></div></div></section>
-<section class="page" id="page-debts"><div class="stats"><div class="stat"><small>Осталось выплатить</small><b id="debtRemain">0 ₽</b></div><div class="stat"><small>Погашено</small><b id="debtPaid">0 ₽</b></div><div class="stat"><small>Кредиторов</small><b id="debtCount">0</b></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Обязательства</h2><button class="btn soft" onclick="addDebt()">＋ Добавить долг</button></div><div id="debtList"></div></div></section>
-<section class="page" id="page-goals"><div class="card"><div class="cardhead"><h2>К чему идём</h2><button class="btn soft" onclick="addGoal()">＋ Новая цель</button></div><div id="goalList"></div></div></section>
-<section class="page" id="page-bills"><div class="card"><div class="cardhead"><h2>Регулярные расходы</h2><button class="btn soft" onclick="addBill()">＋ Добавить платёж</button></div><div id="billList"></div></div></section>
-<section class="page" id="page-settings"><div class="card"><h2>Резервная копия</h2><p class="hint">Экспортируй данные перед очисткой браузера или переносом на другое устройство.</p><div class="toolbar"><button class="btn soft" onclick="exportData()">Экспорт JSON</button><label class="btn outline">Импорт JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="btn danger" onclick="resetData()">Сбросить данные</button></div><p class="hint">Все данные хранятся локально в браузере. Облачной синхронизации пока нет.</p></div></section><section class="page" id="page-more"><div class="grid2"><button class="card" onclick="go('planning')"><b>Бюджеты и планы</b><p class="hint">Лимиты и план месяца</p></button><button class="card" onclick="go('analytics')"><b>Аналитика</b><p class="hint">Динамика доходов и расходов</p></button><button class="card" onclick="go('goals')"><b>Финансовые цели</b><p class="hint">Накопления и прогресс</p></button><button class="card" onclick="go('bills')"><b>Обязательные платежи</b><p class="hint">Регулярные расходы и даты</p></button><button class="card" onclick="go('settings')"><b>Настройки</b><p class="hint">Резервная копия и данные</p></button></div></section>
+<section class="page" id="page-operations"><div class="page-context"><b>История движения денег</b><span>Все поступления, расходы и переводы — в одном месте.</span></div><div class="toolbar"><input id="txSearch" placeholder="Поиск по описанию или категории"><select id="txFilter"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option><option value="transfer">Переводы</option></select><button class="btn primary" onclick="openTx('expense')">＋ Операция</button><button class="btn soft" onclick="openTx('income')">＋ Доход</button><button class="btn outline" onclick="openTx('transfer')">↔ Перевод</button></div><div class="card tablewrap"><table class="table"><thead><tr><th>ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>СЧЁТ</th><th>ДАТА</th><th>СУММА</th><th></th></tr></thead><tbody id="txTable"></tbody></table></div></section>
+<section class="page" id="page-accounts"><div class="page-context"><b>Твои деньги по счетам</b><span>Сверяй общий остаток и распределяй средства по счетам.</span></div><div class="stats"><div class="stat"><small>Всего на счетах</small><b id="accountsSum">0 ₽</b></div><div class="stat"><small>Свободные деньги</small><b id="accountsFree">0 ₽</b></div><div class="stat"><small>Счетов</small><b id="accountsCount">0</b></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Мои счета</h2><button class="btn soft" onclick="addAccount()">＋ Добавить счёт</button></div><div id="accountList"></div></div></section>
+<section class="page" id="page-analytics"><div class="page-context"><b>Финансовая картина</b><span>Смотри, откуда приходят деньги и на что они уходят.</span></div><div class="stats"><div class="stat"><small>Доходы</small><b id="anIncome">0 ₽</b></div><div class="stat"><small>Расходы</small><b id="anExpense">0 ₽</b></div><div class="stat"><small>Разница</small><b id="anDelta">0 ₽</b></div></div><div class="card" style="margin-top:15px"><h2>Расходы по категориям</h2><div id="categoryChart"></div><div id="insights"></div></div></section>
+<section class="page" id="page-planning"><div class="page-context"><b>Планируй заранее</b><span>Лимиты и обязательные расходы помогают держать месяц под контролем.</span></div><div class="grid2"><div class="card"><div class="cardhead"><h2>Лимиты расходов</h2><button class="btn soft" onclick="addBudget()">＋ Лимит</button></div><div id="budgetList"></div></div><div class="card"><h2>План месяца</h2><div id="monthPlan"></div></div></div></section>
+<section class="page" id="page-debts"><div class="page-context"><b>Контроль обязательств</b><span>Следи за остатками и отмечай погашения по каждому кредитору.</span></div><div class="stats"><div class="stat"><small>Осталось выплатить</small><b id="debtRemain">0 ₽</b></div><div class="stat"><small>Погашено</small><b id="debtPaid">0 ₽</b></div><div class="stat"><small>Кредиторов</small><b id="debtCount">0</b></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Обязательства</h2><button class="btn soft" onclick="addDebt()">＋ Добавить долг</button></div><div id="debtList"></div></div></section>
+<section class="page" id="page-goals"><div class="page-context"><b>Накопления с понятным прогрессом</b><span>Фиксируй цель, пополняй её и отслеживай путь к результату.</span></div><div class="card"><div class="cardhead"><h2>К чему идём</h2><button class="btn soft" onclick="addGoal()">＋ Новая цель</button></div><div id="goalList"></div></div></section>
+<section class="page" id="page-bills"><div class="page-context"><b>Регулярные платежи</b><span>Собери повторяющиеся расходы и даты в одном списке.</span></div><div class="card"><div class="cardhead"><h2>Регулярные расходы</h2><button class="btn soft" onclick="addBill()">＋ Добавить платёж</button></div><div id="billList"></div></div></section>
+<section class="page" id="page-settings"><div class="page-context"><b>Управление данными</b><span>Создай резервную копию или перенеси данные на другое устройство.</span></div><div class="card"><h2>Резервная копия</h2><p class="hint">Экспортируй данные перед очисткой браузера или переносом на другое устройство.</p><div class="toolbar"><button class="btn soft" onclick="exportData()">Экспорт JSON</button><label class="btn outline">Импорт JSON<input id="importFile" type="file" accept="application/json" hidden></label><button class="btn danger" onclick="resetData()">Сбросить данные</button></div><p class="hint">Все данные хранятся локально в браузере. Облачной синхронизации пока нет.</p></div></section><section class="page" id="page-more"><div class="more-links"><button class="more-link" onclick="go('planning')"><b>Бюджеты и планы</b><p class="hint">Лимиты и план месяца</p></button><button class="more-link" onclick="go('analytics')"><b>Аналитика</b><p class="hint">Динамика доходов и расходов</p></button><button class="more-link" onclick="go('goals')"><b>Финансовые цели</b><p class="hint">Накопления и прогресс</p></button><button class="more-link" onclick="go('bills')"><b>Обязательные платежи</b><p class="hint">Регулярные расходы и даты</p></button><button class="more-link" onclick="go('settings')"><b>Настройки</b><p class="hint">Резервная копия и данные</p><span class="more-arrow">›</span></button></div></section>
 <section class="page page-chat" id="page-assistant"><section class="assistant-panel" id="assistantPanel" aria-label="Финансовый помощник"><header class="assistant-head"><div class="assistant-avatar">🎙</div><div class="assistant-head-copy"><b>Помощник</b><small>Голосом или сообщением — о твоих финансах</small></div><button class="ai-icon-btn" onclick="clearAIChat()" aria-label="Новый диалог">↻</button><button class="ai-icon-btn" onclick="currentPage==='assistant'?go('home'):toggleAssistant()" aria-label="Закрыть">×</button></header><div class="assistant-messages" id="aiMessages"><div class="ai-welcome"><b>Давай спокойно разберёмся с деньгами.</b>Спроси про остаток, расходы, долги, цели или платежи. Я покажу расчёт по данным Пульса.</div><div class="ai-starters"><button onclick="aiQuick('Сколько у меня сейчас свободных денег?')">Сколько свободно?</button><button onclick="aiQuick('Разбери мои расходы за месяц')">Куда уходят деньги?</button><button onclick="aiQuick('Помоги разобраться с долгами')">Что с долгами?</button><button onclick="aiQuick('Какие платежи скоро предстоят?')">Ближайшие платежи</button></div></div><div class="assistant-compose"><textarea id="aiQuestion" rows="1" placeholder="Скажи или напиши, что хочешь узнать…"></textarea><div class="assistant-compose-row"><button class="ai-icon-btn" id="aiMic" onclick="assistantVoice()" aria-label="Голосовой ввод">🎙</button><span class="hint">Enter — отправить</span><button class="btn primary" onclick="askAssistant()">Отправить</button></div></div><div class="ai-disclaimer">Ответы рассчитаны по данным, сохранённым в этом браузере. Это локальный помощник, не подключённая языковая модель. Операции выполняются только после твоего подтверждения.</div></section></section></main><nav class="mobilebar"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="assistant"><span>◉</span>Чат</button><button data-page="more"><span>•••</span>Ещё</button></nav></div>
 <button class="assistant-fab" id="assistantFab" aria-label="Начать голосовой разговор">🎙</button><div class="modalbg" id="modal"><form class="modal" id="modalForm"><h2 id="modalTitle"></h2><div id="modalFields"></div><div class="modalfoot"><button type="button" class="btn outline" onclick="closeModal()">Отмена</button><button class="btn primary">Сохранить</button></div></form></div><div class="toast" id="toast"></div>
 <script>
