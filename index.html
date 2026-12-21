@@ -104,13 +104,94 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;le
 .page-chat .assistant-messages{background:#f8f9f6}.page-chat .assistant-compose{padding:12px}
 .page-chat .assistant-compose textarea{font-size:14px;min-height:48px}.page-chat .ai-msg{font-size:13px;max-width:88%}.page-chat .ai-welcome{font-size:13px}
 @media(max-width:850px){.top{border:0;padding:0}.page-chat.active{padding:0 0 4px}.page-chat .assistant-panel{border-radius:13px}.mobilebar button{font-size:9px}.mobilebar button span{font-size:17px}}
+
+/* Dashboard — clear hierarchy, financial overview first */
+.dashboard{padding:0 2px 24px!important}
+.dashboard-greeting{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:2px 0 14px}
+.dashboard-greeting p{margin:0 0 4px;color:#879189;font-size:9px;letter-spacing:.14em;font-weight:750}
+.dashboard-greeting h2{margin:0;font-size:19px;letter-spacing:-.045em;font-weight:680;color:#27342d}
+.dashboard-period{font-size:10px;color:#78827b;padding-bottom:2px}
+.dashboard-balance{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(190px,.8fr);align-items:center;gap:20px;padding:22px 24px;background:#294b3d;color:#fff;border-radius:15px;position:relative;overflow:hidden}
+.balance-main{position:relative;z-index:1}.balance-label{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.12em;font-weight:750;color:#c5d5ca}
+.balance-dot{width:6px;height:6px;border-radius:50%;background:#a9c5ae}
+.balance-main strong{display:block;font-size:clamp(30px,4vw,43px);line-height:1.15;letter-spacing:-.055em;margin:8px 0 5px;font-weight:690}
+.balance-main p{margin:0;color:#c3d1c7;font-size:10px}
+.balance-details{display:grid;gap:12px;border-left:1px solid #ffffff27;padding-left:22px}
+.balance-details div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.balance-details span{font-size:10px;color:#c3d1c7}.balance-details b{font-size:14px;font-weight:650;white-space:nowrap}
+.dashboard-actions{display:flex;gap:8px;margin:12px 0 18px}
+.dashboard-actions .btn{min-width:100px;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
+.dashboard-actions .btn span{font-size:16px;line-height:10px}
+.dashboard-month{padding:0 2px 15px;border-bottom:1px solid #e5e8e2;margin-bottom:15px}
+.dashboard-section-head h3,.dashboard-card h3{margin:0;font-size:13px;font-weight:680;letter-spacing:-.02em;color:#2d3932}
+.dashboard-section-head p,.dashboard-card .cardhead p{margin:3px 0 0;font-size:10px;color:#8a938c}
+.month-metrics{display:flex;align-items:center;gap:26px;margin-top:12px}
+.month-metric{display:grid;gap:4px}.month-metric span{font-size:10px;color:#879189}.month-metric b{font-size:19px;font-weight:680;letter-spacing:-.035em;color:#2d3932}
+.income-metric b{color:#47765b}.expense-metric b{color:#9a6659}.month-divider{height:30px;width:1px;background:#e4e8e2}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.85fr);gap:12px}
+.dashboard-card{padding:16px 17px;border:1px solid #e8ebe5;border-radius:13px;background:#fff;box-shadow:none;min-width:0}
+.dashboard-card .cardhead{margin-bottom:10px;align-items:center}
+.dashboard-card .cardhead .btn{font-size:10px;padding:7px 9px;white-space:nowrap}
+.dashboard-card .item{padding:9px 0}
+.dashboard-card .itemmain b{font-size:11px}.dashboard-card .itemmain small{font-size:9px}
+.dashboard-card .value{font-size:11px}
+.overview-row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #eef0eb}
+.overview-icon{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.debt-icon{background:#f4ece8;color:#9a6659}.goal-icon{background:#edf2e9;color:#62815e}.bill-icon{background:#eef0f3;color:#697b8c}
+.overview-copy{flex:1;min-width:0;display:grid;gap:3px}.overview-copy span{font-size:10px;color:#7e8981}.overview-copy b{font-size:12px;color:#303b34;font-weight:680}
+.overview-row>button{border:0;background:transparent;color:#89948c;font-size:16px;padding:4px 5px}
+.dashboard #upcoming .item{padding:8px 0 2px;border:0}
+.dashboard #upcoming .itemmain b{font-size:10px}
+.dashboard #upcoming .value{font-size:10px}
+.dashboard #homeAccounts .item,.dashboard #homeDebts .item{padding:9px 0}
+.dashboard #homeAccounts .itemmain b,.dashboard #homeDebts .itemmain b{font-size:11px}
+.dashboard #homeAccounts .value,.dashboard #homeDebts .value{font-size:11px}
+@media(max-width:850px){
+.dashboard{padding-bottom:18px!important}
+.dashboard-greeting{margin:0 0 10px}.dashboard-greeting h2{font-size:17px}
+.dashboard-balance{padding:17px 18px;gap:12px;grid-template-columns:minmax(0,1.2fr) minmax(145px,.8fr)}
+.balance-details{padding-left:13px}.balance-details span{font-size:9px}.balance-details b{font-size:12px}
+.dashboard-actions{margin:9px 0 13px}.dashboard-month{padding-bottom:11px;margin-bottom:11px}
+.dashboard-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:9px}
+.dashboard-card{padding:12px}
+}
+@media(max-width:520px){
+.dashboard-greeting{align-items:center}.dashboard-greeting h2{font-size:16px}.dashboard-period{font-size:9px}
+.dashboard-balance{grid-template-columns:1fr;padding:16px;border-radius:13px;gap:13px}
+.balance-main strong{font-size:32px}.balance-details{display:flex;border-left:0;border-top:1px solid #ffffff27;padding:10px 0 0;gap:18px}
+.balance-details div{flex:1;display:grid;gap:3px}.balance-details b{font-size:12px}
+.dashboard-actions .btn{flex:1;min-width:0;font-size:10px;padding:8px 5px}
+.month-metrics{gap:18px}.month-metric b{font-size:17px}
+.dashboard-grid{grid-template-columns:1fr;gap:9px}
+.dashboard-card{padding:13px}
+}
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>пульс</b><small>финансы в порядке</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
 <div><div class="navlabel">ПЛАНИРОВАНИЕ</div><nav class="nav"><button data-page="planning"><span>▦</span>Бюджеты и планы</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="goals"><span>◎</span>Финансовые цели</button><button data-page="bills"><span>◷</span>Обязательные платежи</button></nav></div>
 <div><div class="navlabel">ИНСТРУМЕНТЫ</div><nav class="nav"><button data-page="assistant"><span>◉</span>Помощник</button><button data-page="settings"><span>⚙</span>Настройки</button></nav></div><div class="sidefoot">Твои деньги. Твои решения.<br>Данные хранятся на устройстве.</div></aside>
 <main class="main"><header class="top"><h1 id="pageTitle">Обзор</h1><span class="date" id="today"></span></header>
-<section class="page active" id="page-home"><div class="quick-actions"><button class="btn primary" onclick="openTx('expense')">− Расход</button><button class="btn soft" onclick="openTx('income')">＋ Доход</button><button class="btn outline" onclick="openTx('transfer')">↔ Перевод</button></div><div class="hero"><small>СВОБОДНЫЕ ДЕНЬГИ</small><strong id="available">0 ₽</strong><small>После учёта резервов и плановых взносов</small></div><div class="stats"><div class="stat"><small>Доходы за месяц</small><b id="homeIncome">0 ₽</b></div><div class="stat"><small>Расходы за месяц</small><b id="homeExpense">0 ₽</b></div><div class="stat"><small>Зарезервировано</small><b id="reserved">0 ₽</b></div></div><div class="grid2"><div class="card"><div class="cardhead"><h2>Последние операции</h2><button class="btn soft" onclick="go('operations')">Все</button></div><div id="recentTx"></div></div><div class="card"><div class="cardhead"><h2>Финансовое состояние</h2></div><div class="item"><div class="itemmain"><b>Общий долг</b></div><div class="value" id="totalDebt">0 ₽</div></div><div class="item"><div class="itemmain"><b>Осталось накопить на цели</b></div><div class="value" id="goalTotal">0 ₽</div></div><div class="item"><div class="itemmain"><b>Обязательные платежи</b></div><div class="value" id="billTotal">0 ₽</div></div><div id="upcoming"></div></div></div><div class="grid2"><div class="card"><div class="cardhead"><h2>Счета</h2><button class="btn soft" onclick="go('accounts')">Управлять</button></div><div id="homeAccounts"></div></div><div class="card"><div class="cardhead"><h2>Долги</h2><button class="btn soft" onclick="go('debts')">Подробнее</button></div><div id="homeDebts"></div></div></div></section>
+<section class="page active dashboard" id="page-home">
+<div class="dashboard-greeting"><div><p>ФИНАНСЫ</p><h2>Твоя картина на сегодня</h2></div><span class="dashboard-period">Текущий месяц</span></div>
+<div class="dashboard-balance">
+<div class="balance-main"><div class="balance-label">ДОСТУПНО СЕЙЧАС <span class="balance-dot"></span></div><strong id="available">0 ₽</strong><p>С учётом резервов и плановых взносов</p></div>
+<div class="balance-details"><div><span>Всего на счетах</span><b id="totalBalance">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
+</div>
+<div class="dashboard-actions"><button class="btn primary" onclick="openTx('expense')"><span>−</span> Расход</button><button class="btn soft" onclick="openTx('income')"><span>＋</span> Доход</button><button class="btn outline" onclick="openTx('transfer')"><span>↔</span> Перевод</button></div>
+<div class="dashboard-month">
+<div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
+<div class="month-metrics"><div class="month-metric income-metric"><span>Получено</span><b id="homeIncome">0 ₽</b></div><div class="month-divider"></div><div class="month-metric expense-metric"><span>Потрачено</span><b id="homeExpense">0 ₽</b></div></div>
+</div>
+<div class="dashboard-grid">
+<div class="card dashboard-card transactions-card"><div class="cardhead"><div><h3>Недавние операции</h3><p>Последние движения по счетам</p></div><button class="btn soft" onclick="go('operations')">Все операции <span>→</span></button></div><div id="recentTx"></div></div>
+<div class="card dashboard-card overview-card"><div class="cardhead"><div><h3>Что важно</h3><p>Обязательства и цели</p></div></div>
+<div class="overview-row"><span class="overview-icon debt-icon">↗</span><div class="overview-copy"><span>Остаток долгов</span><b id="totalDebt">0 ₽</b></div><button onclick="go('debts')" aria-label="Открыть долги">→</button></div>
+<div class="overview-row"><span class="overview-icon goal-icon">◎</span><div class="overview-copy"><span>До целей осталось</span><b id="goalTotal">0 ₽</b></div><button onclick="go('goals')" aria-label="Открыть цели">→</button></div>
+<div class="overview-row"><span class="overview-icon bill-icon">▤</span><div class="overview-copy"><span>Плановые платежи</span><b id="billTotal">0 ₽</b></div><button onclick="go('bills')" aria-label="Открыть платежи">→</button></div><div id="upcoming"></div>
+</div>
+<div class="card dashboard-card accounts-card"><div class="cardhead"><div><h3>Мои счета</h3><p>Где хранятся деньги</p></div><button class="btn soft" onclick="go('accounts')">Все счета →</button></div><div id="homeAccounts"></div></div>
+<div class="card dashboard-card debts-card"><div class="cardhead"><div><h3>Долги</h3><p>Текущие обязательства</p></div><button class="btn soft" onclick="go('debts')">Подробнее →</button></div><div id="homeDebts"></div></div>
+</div></section>
 <section class="page" id="page-operations"><div class="toolbar"><input id="txSearch" placeholder="Поиск по описанию или категории"><select id="txFilter"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option><option value="transfer">Переводы</option></select><button class="btn primary" onclick="openTx('expense')">＋ Операция</button><button class="btn soft" onclick="openTx('income')">＋ Доход</button><button class="btn outline" onclick="openTx('transfer')">↔ Перевод</button></div><div class="card tablewrap"><table class="table"><thead><tr><th>ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>СЧЁТ</th><th>ДАТА</th><th>СУММА</th><th></th></tr></thead><tbody id="txTable"></tbody></table></div></section>
 <section class="page" id="page-accounts"><div class="stats"><div class="stat"><small>Всего на счетах</small><b id="accountsSum">0 ₽</b></div><div class="stat"><small>Свободные деньги</small><b id="accountsFree">0 ₽</b></div><div class="stat"><small>Счетов</small><b id="accountsCount">0</b></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Мои счета</h2><button class="btn soft" onclick="addAccount()">＋ Добавить счёт</button></div><div id="accountList"></div></div></section>
 <section class="page" id="page-analytics"><div class="stats"><div class="stat"><small>Доходы</small><b id="anIncome">0 ₽</b></div><div class="stat"><small>Расходы</small><b id="anExpense">0 ₽</b></div><div class="stat"><small>Разница</small><b id="anDelta">0 ₽</b></div></div><div class="card" style="margin-top:15px"><h2>Расходы по категориям</h2><div id="categoryChart"></div><div id="insights"></div></div></section>
@@ -139,7 +220,7 @@ function closeModal(){$('modal').classList.remove('open')}
 $('modalForm').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));let ok=modalHandler?modalHandler(v):true;if(ok===false)return;closeModal();render()};
 function txName(x){return x.note||x.category||'Операция'}
 function txRow(x){return '<div class="item"><div class="itemmain"><b>'+esc(txName(x))+'</b><small>'+esc(x.category||'')+' · '+new Date(x.date).toLocaleDateString('ru-RU')+(x.type==='transfer'?' · перевод на '+esc(account(x.toAccount)?.name||'счёт'):'')+'</small></div><div class="value">'+(x.type==='income'?'+':x.type==='expense'?'−':'↔ ')+fmt(x.amount)+'</div></div>'}
-function render(){let t=monthTx(),inc=sum(t.filter(x=>x.type==='income')),out=sum(t.filter(x=>x.type==='expense'));$('available').textContent=fmt(free());$('homeIncome').textContent=fmt(inc);$('homeExpense').textContent=fmt(out);$('reserved').textContent=fmt(reserved());$('totalDebt').textContent=fmt(sum(db.debts.map(x=>({amount:x.remaining}))));$('goalTotal').textContent=fmt(sum(db.goals.map(x=>({amount:Math.max(0,x.target-x.saved)}))));$('billTotal').textContent=fmt(reserved());$('recentTx').innerHTML=db.tx.length?db.tx.slice().sort((a,b)=>b.id-a.id).slice(0,5).map(txRow).join(''):'<div class="empty">Операций пока нет.</div>';$('homeAccounts').innerHTML=db.accounts.map(a=>'<div class="item"><div class="itemmain"><b>'+esc(a.name)+'</b><small>'+esc(a.type)+'</small></div><div class="value">'+fmt(a.balance)+'</div></div>').join('');$('homeDebts').innerHTML=db.debts.length?db.debts.slice(0,4).map(debtRow).join(''):'<div class="empty">Долгов пока нет.</div>';$('upcoming').innerHTML=db.bills.filter(b=>b.active!==false).slice(0,3).map(b=>'<div class="item"><div class="itemmain"><b>'+esc(b.name)+'</b><small>До '+esc(b.day||'—')+' числа</small></div><div class="value">'+fmt(b.amount)+'</div></div>').join('');renderOperations();renderAccounts();renderAnalytics();renderPlanning();renderDebts();renderGoals();renderBills();save()}
+function render(){let t=monthTx(),inc=sum(t.filter(x=>x.type==='income')),out=sum(t.filter(x=>x.type==='expense'));$('available').textContent=fmt(free());$('totalBalance').textContent=fmt(allBalance());$('homeIncome').textContent=fmt(inc);$('homeExpense').textContent=fmt(out);$('reserved').textContent=fmt(reserved());$('totalDebt').textContent=fmt(sum(db.debts.map(x=>({amount:x.remaining}))));$('goalTotal').textContent=fmt(sum(db.goals.map(x=>({amount:Math.max(0,x.target-x.saved)}))));$('billTotal').textContent=fmt(reserved());$('recentTx').innerHTML=db.tx.length?db.tx.slice().sort((a,b)=>b.id-a.id).slice(0,5).map(txRow).join(''):'<div class="empty">Операций пока нет.</div>';$('homeAccounts').innerHTML=db.accounts.map(a=>'<div class="item"><div class="itemmain"><b>'+esc(a.name)+'</b><small>'+esc(a.type)+'</small></div><div class="value">'+fmt(a.balance)+'</div></div>').join('');$('homeDebts').innerHTML=db.debts.length?db.debts.slice(0,4).map(debtRow).join(''):'<div class="empty">Долгов пока нет.</div>';$('upcoming').innerHTML=db.bills.filter(b=>b.active!==false).slice(0,3).map(b=>'<div class="item"><div class="itemmain"><b>'+esc(b.name)+'</b><small>До '+esc(b.day||'—')+' числа</small></div><div class="value">'+fmt(b.amount)+'</div></div>').join('');renderOperations();renderAccounts();renderAnalytics();renderPlanning();renderDebts();renderGoals();renderBills();save()}
 function renderOperations(){let q=$('txSearch').value.toLowerCase(),f=$('txFilter').value;let a=db.tx.slice().sort((x,y)=>y.id-x.id).filter(x=>(f==='all'||x.type===f)&&(txName(x)+' '+x.category).toLowerCase().includes(q));$('txTable').innerHTML=a.length?a.map(x=>'<tr><td>'+esc(txName(x))+'</td><td>'+esc(x.category||'—')+'</td><td>'+esc(account(x.account)?.name||'—')+'</td><td>'+new Date(x.date).toLocaleDateString('ru-RU')+'</td><td>'+fmt(x.amount)+'</td><td><button class="btn outline" onclick="deleteTx('+x.id+')">Удалить</button></td></tr>').join(''):'<tr><td colspan="6" class="empty">Операций нет</td></tr>'}
 function renderAccounts(){$('accountsSum').textContent=fmt(allBalance());$('accountsFree').textContent=fmt(free());$('accountsCount').textContent=db.accounts.length;$('accountList').innerHTML=db.accounts.map(a=>'<div class="item"><div class="itemmain"><b>'+esc(a.name)+'</b><small>'+esc(a.type)+'</small></div><div class="value">'+fmt(a.balance)+' <button class="btn outline" onclick="editAccount('+a.id+')">Изменить</button></div></div>').join('')}
 function renderAnalytics(){let t=monthTx(),inc=sum(t.filter(x=>x.type==='income')),out=sum(t.filter(x=>x.type==='expense'));$('anIncome').textContent=fmt(inc);$('anExpense').textContent=fmt(out);$('anDelta').textContent=fmt(inc-out);let c={};t.filter(x=>x.type==='expense').forEach(x=>c[x.category||'Другое']=(c[x.category||'Другое']||0)+num(x.amount));let a=Object.entries(c).sort((x,y)=>y[1]-x[1]);$('categoryChart').innerHTML=a.length?a.map(([k,v])=>'<div class="item"><div class="itemmain"><b>'+esc(k)+'</b><div class="bar"><i style="width:'+(out?v/out*100:0)+'%"></i></div></div><div class="value">'+fmt(v)+'</div></div>').join(''):'<div class="empty">Добавь расходы, чтобы увидеть аналитику.</div>';$('insights').innerHTML='<p class="hint">За месяц: доходы '+fmt(inc)+', расходы '+fmt(out)+'.</p>'}
