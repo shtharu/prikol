@@ -12,7 +12,7 @@ object FinanceVoiceParser {
     fun parse(phrase: String): VoiceTransactionDraft? {
         val text = phrase.trim()
         if (text.isBlank()) return null
-        val match = Regex("""(?<!\\d)(\\d[\\d\\s]*(?:[.,]\\d{1,2})?)""").find(text) ?: return null
+        val match = Regex("""(?<!\d)(\d[\d\s]*(?:[.,]\d{1,2})?)""").find(text) ?: return null
         val amount = match.value.replace(" ", "").replace(",", ".").toDoubleOrNull()?.toLong() ?: return null
         if (amount <= 0L || amount > 100_000_000L) return null
         val lower = text.lowercase()
