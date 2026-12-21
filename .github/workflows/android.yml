@@ -1,4 +1,4 @@
-name: Android build
+name: Android unit tests
 on:
   push:
     paths: ["app/**", "*.gradle.kts", "gradle.properties", ".github/workflows/android.yml"]
@@ -24,10 +24,3 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Run unit tests
         run: gradle :app:testDebugUnitTest
-      - name: Assemble debug APK
-        run: gradle :app:assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lifequest-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
