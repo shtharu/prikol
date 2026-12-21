@@ -1,4 +1,4 @@
-name: Android APK build
+name: Android tests and APK
 on:
   push:
     paths: ["app/**", "*.gradle.kts", "gradle.properties", ".github/workflows/android.yml"]
@@ -9,7 +9,7 @@ concurrency:
   group: android-build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
+  unit-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
