@@ -1,19 +1,18 @@
 # Repository instructions
 
 ## Product direction
-LIFEQUEST is a native Android app. The root index.html is a legacy browser prototype; do not extend it as the primary product.
+PRIKOL now ships Пульс — a personal finance manager for Android. The launcher app is an offline-first income, expense, budget, debt and financial-insights tool. The former LIFEQUEST experience remains in the source tree as legacy code, but is no longer the launcher experience.
 
 ## Android stack
 - Kotlin + Jetpack Compose + Material 3
-- ViewModel + StateFlow
 - Room for persistent local data
 - Min SDK 26; compile/target SDK 36
 - JDK 17; Gradle 8.13
 
 ## Engineering rules
-- Preserve offline-first behavior. Do not add network access, analytics, ads, or cloud sync without an explicit product decision.
-- Put progression rules in the domain layer, not composables.
-- Keep quest completion and XP changes transactional.
-- Never award XP twice for the same quest.
-- Add focused unit tests for progression rules and boundary cases.
-- Run :app:testDebugUnitTest and :app:assembleDebug before calling a build verified.
+- Preserve offline-first behavior. No bank connections, internet permission, analytics, ads, cloud sync, or remote AI without a separate explicit product decision.
+- Voice entry uses Android's system speech-recognition activity; always show the parsed transaction for confirmation before saving.
+- Financial calculations must be deterministic and derived from stored transactions; never invent missing balances or imply bank synchronization.
+- Keep currency in integer rubles; do not use floating-point values for stored money.
+- Keep database migrations non-destructive and add focused tests for parsing and calculations.
+- Run :app:testDebugUnitTest before calling tests verified. Do not create a release APK without explicit approval.
