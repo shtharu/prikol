@@ -2,6 +2,7 @@ package com.lifequest.app.ui
 
 import android.content.Intent
 import android.speech.RecognizerIntent
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -79,6 +80,7 @@ fun FinanceScreen(dao: FinanceDao) {
     var showBudget by remember { mutableStateOf(false) }
     var showDebt by remember { mutableStateOf(false) }
     var voiceDraft by remember { mutableStateOf<Triple<String, String, String>?>(null) }
+    var voiceTitle by remember { mutableStateOf("") }
     var payingDebt by remember { mutableStateOf<FinanceDebtEntity?>(null) }
     var toast by remember { mutableStateOf("") }
 
@@ -88,6 +90,7 @@ fun FinanceScreen(dao: FinanceDao) {
             val parsed = FinanceVoiceParser.parse(phrase)
             if (parsed != null) {
                 voiceDraft = Triple(parsed.type, parsed.amount.toString(), parsed.category)
+                voiceTitle = parsed.title
                 showTransaction = true
                 toast = "Проверьте распознанную запись перед сохранением"
             } else {
@@ -111,6 +114,13 @@ fun FinanceScreen(dao: FinanceDao) {
     val monthExpense = monthTransactions.filter { it.type == "EXPENSE" }.sumOf { it.amount }
     val monthResult = monthIncome - monthExpense
     val totalDebt = debts.sumOf { it.remainingAmount }
+    LaunchedEffect(Unit) {
+        if (dao.debtCount() == 0) {
+            dao.insertDebt(FinanceDebtEntity(creditor = "Коллекторы — проверить расчёт", kind = "МФО / коллекторы", initialAmount = 30000, remainingAmount = 30000, note = "Оценка по текущим данным"))
+            dao.insertDebt(FinanceDebtEntity(creditor = "Другие кредиторы", kind = "Банк", initialAmount = 5000, remainingAmount = 5000))
+            dao.insertDebt(FinanceDebtEntity(creditor = "Долги знакомым", kind = "Люди", initialAmount = 5000, remainingAmount = 5000))
+        }
+    }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(Canvas)) {
         val wide = maxWidth >= 760.dp
@@ -148,8 +158,8 @@ fun FinanceScreen(dao: FinanceDao) {
                     "assistant" -> AssistantPage(monthIncome, monthExpense, monthResult, totalDebt, budgets, monthTransactions, modifier = Modifier.weight(1f))
                     else -> HomePage(
                         monthIncome, monthExpense, monthResult, totalDebt, monthTransactions, budgets,
-                        onAddExpense = { voiceDraft = Triple("EXPENSE", "", "Продукты"); showTransaction = true },
-                        onAddIncome = { voiceDraft = Triple("INCOME", "", "Зарплата"); showTransaction = true },
+                        onAddExpense = { voiceDraft = Triple("EXPENSE", "", "Продукты"); voiceTitle = ""; showTransaction = true },
+                        onAddIncome = { voiceDraft = Triple("INCOME", "", "Зарплата"); voiceTitle = ""; showTransaction = true },
                         onVoice = ::startVoice,
                         onHistory = { tab = "history" },
                         modifier = Modifier.weight(1f)
@@ -175,12 +185,14 @@ fun FinanceScreen(dao: FinanceDao) {
     if (showTransaction) {
         TransactionDialog(
             initial = voiceDraft,
-            onDismiss = { showTransaction = false; voiceDraft = null },
+            initialTitle = voiceTitle,
+            onDismiss = { showTransaction = false; voiceDraft = null; voiceTitle = "" },
             onSave = { type, category, title, amount ->
                 scope.launch {
                     dao.insertTransaction(FinanceTransactionEntity(type = type, category = category, title = title, amount = amount, date = LocalDate.now().toString()))
                     showTransaction = false
                     voiceDraft = null
+                    voiceTitle = ""
                     toast = "Запись добавлена"
                 }
             }
@@ -219,11 +231,9 @@ fun FinanceScreen(dao: FinanceDao) {
     }
     if (toast.isNotBlank()) {
         LaunchedEffect(toast) {
+            Toast.makeText(context, toast, Toast.LENGTH_LONG).show()
             kotlinx.coroutines.delay(2400)
             toast = ""
-        }
-        Surface(Modifier.padding(18.dp), color = Ink, shape = RoundedCornerShape(14.dp), shadowElevation = 8.dp) {
-            Text(toast, Modifier.padding(horizontal = 18.dp, vertical = 12.dp), color = Color.White, fontSize = 12.sp)
         }
     }
 }
@@ -506,13 +516,14 @@ private fun EmptyCard(title: String, caption: String) {
 @Composable
 private fun TransactionDialog(
     initial: Triple<String, String, String>?,
+    initialTitle: String,
     onDismiss: () -> Unit,
     onSave: (String, String, String, Long) -> Unit
 ) {
     var type by remember { mutableStateOf(initial?.first ?: "EXPENSE") }
     var amount by remember { mutableStateOf(initial?.second ?: "") }
     var category by remember { mutableStateOf(initial?.third ?: "Продукты") }
-    var title by remember { mutableStateOf("") }
+    var title by remember { mutableStateOf(initialTitle) }
     val options = if (type == "INCOME") incomeCategories else categories
     LaunchedEffect(type) { if (category !in options) category = options.first() }
     AlertDialog(
