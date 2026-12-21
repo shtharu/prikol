@@ -753,12 +753,22 @@ html[data-theme=light] .entry-consent-card a,html[data-theme=light] .entry-priva
 @keyframes softRowIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(hover:hover){.more-link,.settings-card .btn,.table tr{transition:background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 180ms var(--ease-out)}.more-link:hover{transform:translateX(3px)}}
 @media(max-width:850px){.entry-layer.open .entry-card{animation:entryCardIn 360ms var(--ease-out) both}.info-layer.open .info-sheet,.feedback-layer.open .feedback-sheet{animation:sheetIn 300ms var(--ease-out) both}}
+
+/* Мобильный бренд в верхней панели */
+.mobile-brand{display:none;align-items:center;gap:10px;min-width:0}
+.mobile-brand .logo{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#294b3e 0%,#172b25 100%);color:#e6c995;border:1px solid rgba(230,201,149,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 14px rgba(0,0,0,.2)}
+.mobile-brand .logo svg{width:25px;height:25px;display:block}
+.mobile-brand .brand-copy{display:grid;gap:2px}
+.mobile-brand .brand-copy b{font-size:19px;font-weight:760;letter-spacing:-.04em;line-height:1.05;color:#f0f2ed}
+.mobile-brand .brand-copy small{font-size:9px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;line-height:1.2;color:#b6a98d}
+@media(max-width:850px){.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 1px 11px;margin-bottom:14px;border-bottom:1px solid var(--line)}.mobile-brand{display:flex}.top h1{font-size:13px!important;font-weight:650;letter-spacing:0!important;margin-left:auto;white-space:nowrap;color:var(--muted)} }
+@media(max-width:380px){.mobile-brand{gap:8px}.mobile-brand .logo{width:33px;height:33px;flex-basis:33px}.mobile-brand .brand-copy b{font-size:17px}.mobile-brand .brand-copy small{font-size:8px}}
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
 <div><div class="navlabel">ПЛАНИРОВАНИЕ</div><nav class="nav"><button data-page="planning"><span>▦</span>Бюджеты и планы</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="goals"><span>◎</span>Финансовые цели</button><button data-page="bills"><span>◷</span>Обязательные платежи</button></nav></div>
 <div><div class="navlabel">ИНСТРУМЕНТЫ</div><nav class="nav"><button data-page="assistant"><span>◉</span>Помощник</button><button data-page="settings"><span>⚙</span>Настройки</button></nav></div><div class="sidefoot">Твои деньги. Твои решения.<br>Данные хранятся на устройстве.</div></aside>
-<main class="main"><header class="top"><h1 id="pageTitle">Обзор</h1><span class="date" id="today"></span></header>
+<main class="main"><header class="top"><div class="mobile-brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div><h1 id="pageTitle">Обзор</h1><span class="date" id="today"></span></header>
 <section class="page active dashboard" id="page-home">
 <div class="dashboard-greeting"><div><p>ФИНАНСЫ</p><h2>Твоя картина на сегодня</h2></div><span class="dashboard-period">Текущий месяц</span></div>
 <div class="dashboard-balance">
