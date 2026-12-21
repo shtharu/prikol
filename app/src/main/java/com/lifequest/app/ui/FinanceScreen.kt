@@ -117,7 +117,7 @@ fun FinanceScreen(dao: FinanceDao) {
     LaunchedEffect(Unit) {
         if (dao.debtCount() == 0) {
             dao.insertDebt(FinanceDebtEntity(creditor = "Коллекторы — проверить расчёт", kind = "МФО / коллекторы", initialAmount = 30000, remainingAmount = 30000, note = "Оценка по текущим данным"))
-            dao.insertDebt(FinanceDebtEntity(creditor = "Другие кредиторы", kind = "Банк", initialAmount = 5000, remainingAmount = 5000))
+            dao.insertDebt(FinanceDebtEntity(creditor = "Другие кредиторы", kind = "Другое", initialAmount = 5000, remainingAmount = 5000))
             dao.insertDebt(FinanceDebtEntity(creditor = "Долги знакомым", kind = "Люди", initialAmount = 5000, remainingAmount = 5000))
         }
     }
@@ -157,7 +157,7 @@ fun FinanceScreen(dao: FinanceDao) {
                     "plan" -> PlanPage(budgets, monthTransactions, debts, totalDebt, onAddBudget = { showBudget = true }, onAddDebt = { showDebt = true }, onPayDebt = { payingDebt = it }, modifier = Modifier.weight(1f))
                     "assistant" -> AssistantPage(monthIncome, monthExpense, monthResult, totalDebt, budgets, monthTransactions, modifier = Modifier.weight(1f))
                     else -> HomePage(
-                        monthIncome, monthExpense, monthResult, totalDebt, monthTransactions, budgets,
+                        monthIncome, monthExpense, monthResult, totalDebt, transactions, budgets,
                         onAddExpense = { voiceDraft = Triple("EXPENSE", "", "Продукты"); voiceTitle = ""; showTransaction = true },
                         onAddIncome = { voiceDraft = Triple("INCOME", "", "Зарплата"); voiceTitle = ""; showTransaction = true },
                         onVoice = ::startVoice,
