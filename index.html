@@ -248,6 +248,129 @@ body{background:#f4f6f8;color:#172b3a;letter-spacing:-.015em}
 .dashboard-actions .action-tile{min-height:40px;gap:5px;padding:7px 4px;font-size:11px;border-radius:9px}
 .dashboard-actions .action-symbol{width:21px;height:21px}
 }
+
+/* PULSE SIGNATURE — premium private-banking visual language */
+:root{
+ --bg:#f1f2f1;--surface:#fff;--ink:#172a35;--muted:#7d8b91;--line:#e4e8e7;
+ --green:#102f35;--green2:#1d4b4b;--mint:#e8efeb;--red:#b65e57;
+ --gold:#c5a875;--gold-soft:#e9dfcc;--shadow:0 8px 26px #142c3210;
+}
+body{background:#f1f2f1;color:#172a35;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.018em}
+.app,.main{background:#f1f2f1}
+.side{background:#fbfcfb;border-right:1px solid #e3e8e6;padding:25px 15px;gap:28px}
+.brand{padding:0 10px 10px;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#173e42,#0c292f);color:#e8d8b8;box-shadow:0 5px 13px #102f3526;font-size:20px}
+.brand b{font-size:21px;font-weight:760;letter-spacing:-.06em;color:#17323a}
+.brand small{font-size:10px;letter-spacing:.015em;color:#89969a}
+.navlabel{color:#9aa5a5;font-size:9px;letter-spacing:.16em;font-weight:800;padding-left:13px}
+.nav{gap:5px}
+.nav button{min-height:44px;border-radius:11px;padding:11px 13px;color:#66777d;font-size:12px;font-weight:570;transition:background .18s,color .18s}
+.nav button span{font-size:17px;color:#8a999b}
+.nav button.active{background:#e8efeb;color:#153f3d;font-weight:750;box-shadow:inset 2px 0 #b89a68}
+.nav button.active span{color:#987c4f}
+.nav button:hover{background:#f0f3f1}
+.sidefoot{border-top:1px solid #e8ece9;color:#9aa4a2;font-size:10px;line-height:1.7;padding:15px 10px 4px}
+.main{padding-top:24px}
+.top{border-bottom:1px solid #e2e8e5;padding:0 3px 15px;margin-bottom:19px}
+.top h1{font-size:23px;font-weight:720;letter-spacing:-.05em;color:#18323a}
+.date{font-size:11px;color:#8a9899}
+.page-context{margin-bottom:17px}
+.page-context b{font-size:17px;letter-spacing:-.04em;color:#1c3840}
+.page-context span{font-size:11px;color:#849294;line-height:1.55}
+.card,.dashboard-card{background:#fff;border:1px solid #e3e9e6;border-radius:15px;box-shadow:0 3px 13px #1a353408}
+.cardhead h2,.card h2,.dashboard-section-head h3,.dashboard-card h3{color:#1c3740;font-weight:730;letter-spacing:-.035em}
+.cardhead h2,.card h2{font-size:14px}
+.dashboard-greeting{margin:3px 0 16px}
+.dashboard-greeting p{color:#9a8662;font-size:9px;letter-spacing:.19em;font-weight:850}
+.dashboard-greeting h2{font-size:20px;font-weight:720;letter-spacing:-.05em;color:#1b343c}
+.dashboard-period{color:#8a9696;font-size:10px}
+.dashboard-balance{
+ background:radial-gradient(ellipse at 82% 0%,#315c58 0%,transparent 42%),linear-gradient(118deg,#102d34 0%,#173f42 58%,#204c48 100%);
+ border:1px solid #315653;border-radius:19px;padding:23px 24px 15px;
+ box-shadow:0 13px 30px #102f3524;position:relative;
+}
+.dashboard-balance:after{content:"";position:absolute;right:-46px;top:-86px;width:230px;height:230px;border:1px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 22px #ffffff06,0 0 0 46px #ffffff04;pointer-events:none}
+.balance-label{color:#c6d3cd;font-size:9px;letter-spacing:.16em}
+.balance-dot{background:#c9b184;box-shadow:0 0 0 4px #c9b18422}
+.balance-main strong{font-size:clamp(34px,4.2vw,47px);font-weight:680;letter-spacing:-.065em;color:#fff}
+.balance-main p{color:#c1ceca;font-size:10px}
+.balance-details{border-left-color:#ffffff24;gap:14px}
+.balance-details span{color:#b9c9c4;font-size:10px}
+.balance-details b{color:#f5f4ed;font-size:14px;font-weight:660}
+.dashboard-actions{border-top:1px solid #ffffff26;position:relative;z-index:1}
+.dashboard-actions .action-tile{background:#ffffff0d;border:1px solid #ffffff28;border-radius:11px;min-height:44px;font-size:12px;color:#f6f7f2;transition:all .18s}
+.dashboard-actions .action-tile:hover{background:#ffffff19;border-color:#c5b18a88;transform:translateY(-1px)}
+.dashboard-actions .action-symbol{background:#ffffff14;color:#d7c39e;border-radius:8px}
+.dashboard-month{padding:2px 3px 17px;border-bottom:1px solid #e1e7e4;margin-bottom:16px}
+.dashboard-section-head h3,.dashboard-card h3{font-size:13px;color:#213b42}
+.dashboard-section-head p,.dashboard-card .cardhead p{font-size:10px;color:#8c9999}
+.month-metrics{gap:30px;margin-top:13px}
+.month-metric span{font-size:10px;color:#849293}
+.month-metric b{font-size:20px;font-weight:720;letter-spacing:-.045em;color:#203a40}
+.income-metric b{color:#39765e}.expense-metric b{color:#a76b5e}
+.month-divider{background:#e2e8e5;height:34px}
+.dashboard-grid{gap:13px}
+.dashboard-card{padding:17px 18px;border-radius:15px}
+.dashboard-card .cardhead{margin-bottom:11px}
+.dashboard-card .cardhead .btn{font-size:10px}
+.item{border-bottom-color:#edf0ee}
+.itemmain b{color:#263e45}.itemmain small{color:#8a9798}
+.value{color:#203a40}
+.overview-row{border-bottom:1px solid #edf0ed;padding:11px 0}
+.overview-row:last-of-type{border-bottom:0}
+.overview-icon{width:30px;height:30px;border-radius:9px}
+.debt-icon{background:#f4eeeb;color:#a06c5d}.goal-icon{background:#edf2eb;color:#66805e}.bill-icon{background:#eef1f2;color:#647b83}
+.overview-copy span{font-size:10px;color:#829191}.overview-copy b{font-size:12px;color:#263f45}
+.btn{border-radius:10px;min-height:40px;font-weight:680;letter-spacing:-.01em;transition:background .16s,border-color .16s,transform .16s}
+.primary{background:#173f40;color:#fff;box-shadow:0 3px 8px #173f4018}
+.primary:hover{background:#0e3438}
+.soft{background:#eaf0ec;color:#1b4a43}
+.outline{background:#fff;border:1px solid #dfe7e4;color:#40575e}
+.danger{color:#ad5a55}
+.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid #dfe6e4;border-radius:11px;background:#fff;color:#203a40;min-height:44px}
+.toolbar input:focus,.toolbar select:focus,.field input:focus,.field select:focus,.field textarea:focus,.assistant-compose textarea:focus{outline:2px solid #c6b18455;border-color:#b9a176}
+.stat{background:#fff;border:1px solid #e3e9e6;border-radius:13px;box-shadow:0 2px 8px #1a353405}
+.stat small{color:#849293}.stat b{color:#203a40;font-weight:720}
+.tablewrap{border-radius:15px}
+.table th{background:#f7f9f8;color:#899696;letter-spacing:.09em}
+.table td{color:#344d53}
+.table tr:hover td{background:#fafcfb}
+.modal{border:1px solid #e4eae7;border-radius:19px;box-shadow:0 24px 70px #102d3430}
+.modalbg{background:#10282f80;backdrop-filter:blur(7px)}
+.mobilebar{background:#fbfcfb;border-top:1px solid #e1e8e5;box-shadow:0 -6px 22px #18353c0a}
+.mobilebar button{color:#7b8b8d}
+.mobilebar button.active{background:#e8efeb;color:#174541}
+.assistant-fab{background:linear-gradient(145deg,#173f40,#102f35);border:1px solid #ffffff24;box-shadow:0 8px 24px #102f3540}
+.assistant-panel{border:1px solid #e1e8e5;box-shadow:0 22px 65px #102d3430}
+.assistant-head{background:#fff}
+.assistant-avatar{background:#eaf0ec;color:#1d5147}
+.assistant-messages{background:#f7f9f7}
+.ai-welcome,.ai-msg.bot{border-color:#e4eae6}
+.ai-msg.user{background:#174442}
+.assistant-compose{background:#fff}
+.assistant-compose textarea{border-color:#dfe7e3}
+.ai-disclaimer{background:#f7f9f7}
+@media(max-width:850px){
+ .side{display:none}
+ .main{padding-top:12px}
+ .top{margin-bottom:12px}
+ .top h1{font-size:20px}
+ .dashboard-greeting{margin-bottom:11px}
+ .dashboard-greeting h2{font-size:17px}
+ .dashboard-balance{padding:18px 17px 12px;border-radius:16px}
+ .balance-main strong{font-size:34px}
+ .dashboard-grid{gap:9px}
+ .dashboard-card{padding:13px}
+}
+@media(max-width:520px){
+ .dashboard-balance{padding:17px 15px 11px}
+ .balance-main strong{font-size:32px}
+ .dashboard-actions .action-tile{font-size:10px}
+ .dashboard-card{border-radius:13px}
+ .card{border-radius:13px}
+ .page-context{margin-bottom:10px}
+}
+
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>пульс</b><small>финансы в порядке</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
