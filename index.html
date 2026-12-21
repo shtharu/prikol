@@ -235,6 +235,19 @@ body{background:#f4f6f8;color:#172b3a;letter-spacing:-.015em}
  .toolbar .btn{min-height:38px}
  .table{min-width:560px}
 }
+
+/* Transaction shortcuts belong to the account balance module */
+.dashboard-balance{padding:21px 22px 14px;overflow:hidden}
+.dashboard-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0 0;padding-top:13px;border-top:1px solid #ffffff25}
+.dashboard-actions .action-tile{min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:8px 10px;border:1px solid #ffffff38;border-radius:10px;background:#ffffff12;color:#fff;font-size:12px;font-weight:650;transition:background .15s}
+.dashboard-actions .action-tile:active,.dashboard-actions .action-tile:hover{background:#ffffff24}
+.dashboard-actions .action-symbol{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#ffffff20;color:#fff;font-size:17px;line-height:1}
+@media(max-width:520px){
+.dashboard-balance{padding:18px 15px 12px}
+.dashboard-actions{gap:6px;margin-top:14px;padding-top:11px}
+.dashboard-actions .action-tile{min-height:40px;gap:5px;padding:7px 4px;font-size:11px;border-radius:9px}
+.dashboard-actions .action-symbol{width:21px;height:21px}
+}
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>пульс</b><small>финансы в порядке</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
@@ -246,8 +259,8 @@ body{background:#f4f6f8;color:#172b3a;letter-spacing:-.015em}
 <div class="dashboard-balance">
 <div class="balance-main"><div class="balance-label">ДОСТУПНО СЕЙЧАС <span class="balance-dot"></span></div><strong id="available">0 ₽</strong><p>С учётом резервов и плановых взносов</p></div>
 <div class="balance-details"><div><span>Всего на счетах</span><b id="totalBalance">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
+<div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div>
 </div>
-<div class="dashboard-actions"><button class="btn primary" onclick="openTx('expense')"><span>−</span> Расход</button><button class="btn soft" onclick="openTx('income')"><span>＋</span> Доход</button><button class="btn outline" onclick="openTx('transfer')"><span>↔</span> Перевод</button></div>
 <div class="dashboard-month">
 <div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
 <div class="month-metrics"><div class="month-metric income-metric"><span>Получено</span><b id="homeIncome">0 ₽</b></div><div class="month-divider"></div><div class="month-metric expense-metric"><span>Потрачено</span><b id="homeExpense">0 ₽</b></div></div>
