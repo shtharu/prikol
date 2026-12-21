@@ -116,10 +116,14 @@ fun FinanceScreen(dao: FinanceDao) {
     val monthResult = monthIncome - monthExpense
     val totalDebt = debts.sumOf { it.remainingAmount }
     LaunchedEffect(Unit) {
-        if (dao.debtCount() == 0) {
-            dao.insertDebt(FinanceDebtEntity(creditor = "Коллекторы — проверить расчёт", kind = "МФО / коллекторы", initialAmount = 30000, remainingAmount = 30000, note = "Оценка по текущим данным"))
-            dao.insertDebt(FinanceDebtEntity(creditor = "Другие кредиторы", kind = "Другое", initialAmount = 5000, remainingAmount = 5000))
-            dao.insertDebt(FinanceDebtEntity(creditor = "Долги знакомым", kind = "Люди", initialAmount = 5000, remainingAmount = 5000))
+        val prefs = context.getSharedPreferences("finance_setup", android.content.Context.MODE_PRIVATE)
+        if (!prefs.getBoolean("starter_debts_created", false)) {
+            if (dao.debtCount() == 0) {
+                dao.insertDebt(FinanceDebtEntity(creditor = "Коллекторы — проверить расчёт", kind = "МФО / коллекторы", initialAmount = 30000, remainingAmount = 30000, note = "Оценка по текущим данным"))
+                dao.insertDebt(FinanceDebtEntity(creditor = "Другие кредиторы", kind = "Другое", initialAmount = 5000, remainingAmount = 5000))
+                dao.insertDebt(FinanceDebtEntity(creditor = "Долги знакомым", kind = "Люди", initialAmount = 5000, remainingAmount = 5000))
+            }
+            prefs.edit().putBoolean("starter_debts_created", true).apply()
         }
     }
 
