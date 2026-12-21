@@ -1,31 +1,23 @@
-# LIFEQUEST — product brief
+# Пульс — продуктовый документ
 
-## Product
-A native Android RPG that turns real-life actions into meaningful game progression. The app should make personal development rewarding without turning every minute into a productivity contest.
+## Назначение
+Помочь человеку без финансовых терминов и сложных таблиц понимать, сколько он получает, тратит, кому должен и сколько может безопасно оставить.
 
-## Implemented foundation
-- Native Android UI built with Kotlin and Jetpack Compose.
-- Offline-first operation; progress stays in the device's local Room database.
-- Player level, XP progression, and daily activity streak.
-- Custom one-time quests grouped by six life categories, with filters and safe deletion.
-- Daily habits with individual streaks, one check-in per local day, repeatable XP rewards, archive, and confirmed permanent deletion.
-- Seven automatically evaluated achievements covering quests, level, streak, and habits.
-- Progress indicators and achievement unlock states on the home screen.
-- Starter quests for a new installation.
+## Основные сценарии
+1. За несколько секунд записать доход или расход.
+2. Продиктовать покупку по-русски и проверить распознанную запись перед сохранением.
+3. Посмотреть итог текущего месяца и последние операции.
+4. Задать лимит категории и увидеть остаток/превышение.
+5. Добавить долг и фиксировать платежи, чтобы остаток уменьшался.
+6. Получить понятную локальную подсказку на основе реальных записей.
 
-## Design principles
-- Game atmosphere, not a spreadsheet.
-- One obvious primary action on the home screen.
-- Short readable cards and large touch targets.
-- Reward consistency, not perfection.
-- No account, analytics SDK, ads, or network permission in the first release.
+## Принципы
+- Одна главная точка входа: месячный денежный итог.
+- Ручной ввод должен быть быстрым, голосовой — подтверждаемым.
+- Не маскировать отсутствие данных: нет операций — нет выдуманного баланса.
+- Не путать месячный денежный поток с остатком на банковском счёте.
+- Все данные локальные; без аккаунта, рекламы, аналитики и банковских интеграций.
+- У помощника только проверяемые расчёты и прозрачные правила; он не выдаёт себя за лицензированного советника.
 
-## Remaining release requirements
-- Backup/export and restore with integrity checks.
-- Habit editing, archiving, and deletion.
-- Notifications with user-controlled schedules and exact-alarm-free defaults.
-- Accessibility, small-screen, large-font, rotation, and lifecycle QA.
-- Room migration instrumentation tests and physical-device testing.
-- Release signing, privacy policy, store listing, and final release build.
-
-Cloud sync, social features, payments, public profiles, AI coach, and leaderboards remain out of scope until separately designed.
+## Границы первой версии
+Без банковского open banking, синхронизации, удалённой LLM, платежей и инвестиций. Эти функции требуют отдельного решения по безопасности, стоимости и приватности.
