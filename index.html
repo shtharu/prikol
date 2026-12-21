@@ -727,6 +727,32 @@ html[data-theme=light] .entry-card-profile .field label{color:#506157}
 html[data-theme=light] .entry-card-profile .field input,html[data-theme=light] .entry-email-field{background:#f8faf7;color:#20352e;border-color:#dfe6df}
 html[data-theme=light] .entry-consent-card a,html[data-theme=light] .entry-privacy-link a,html[data-theme=light] .entry-email-field a{color:#536f5d}
 @media(max-width:520px){.entry-layer{padding:10px;align-items:flex-start}.entry-card-profile{margin:auto 0;max-height:calc(100dvh - 20px);padding:19px;border-radius:17px}.entry-brand{margin-bottom:19px}.entry-local-note{margin-bottom:14px}.entry-required>i{font-size:7px}}
+
+/* Refined motion pass: onboarding, sheets, controls and analytics */
+.entry-layer.open .entry-card{animation:entryCardIn 460ms var(--ease-spring) both}
+@keyframes entryCardIn{0%{opacity:0;transform:translateY(18px) scale(.975);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.entry-layer.open .entry-progress i{animation:progressIn 380ms var(--ease-out) both}
+.entry-layer.open .entry-progress i:nth-child(2){animation-delay:45ms}
+.entry-layer.open .entry-progress i:nth-child(3){animation-delay:90ms}
+.entry-layer.open .entry-progress i:nth-child(4){animation-delay:135ms}
+.entry-layer.open .entry-progress i:nth-child(5){animation-delay:180ms}
+@keyframes progressIn{from{opacity:.35;transform:scaleX(.55)}to{opacity:1;transform:scaleX(1)}}
+.info-layer.open .info-sheet,.feedback-layer.open .feedback-sheet{animation:sheetIn 360ms var(--ease-spring) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.splash-mark{animation:splashPulse 2.4s ease-in-out infinite}
+@keyframes splashPulse{0%,100%{transform:translateY(0) scale(1);opacity:.82}50%{transform:translateY(-4px) scale(1.055);opacity:1}}
+.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus,.assistant-compose textarea:focus{outline:none;border-color:#789987;box-shadow:0 0 0 3px rgba(120,153,135,.15);transition:border-color 180ms ease,box-shadow 180ms ease}
+.switch span,.switch span:before,.entry-card input[type=checkbox]{transition:background-color 220ms var(--ease-out),transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
+.btn:focus-visible,.ai-icon-btn:focus-visible{outline:2px solid #8da995;outline-offset:3px}
+.chart-bar{transform-origin:bottom;animation:chartColumnIn 650ms var(--ease-out) both}
+.chart-bar:nth-child(2){animation-delay:55ms}
+@keyframes chartColumnIn{from{transform:scaleY(.08);opacity:.35}to{transform:scaleY(1);opacity:1}}
+.donut{animation:donutIn 760ms var(--ease-out) both}
+@keyframes donutIn{from{opacity:.35;transform:rotate(-18deg) scale(.88)}to{opacity:1;transform:rotate(0) scale(1)}}
+.category-line,.insight-row,.overview-row,.settings-card{animation:softRowIn 360ms var(--ease-out) both}
+@keyframes softRowIn{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){.more-link,.settings-card .btn,.table tr{transition:background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),transform 180ms var(--ease-out)}.more-link:hover{transform:translateX(3px)}}
+@media(max-width:850px){.entry-layer.open .entry-card{animation:entryCardIn 360ms var(--ease-out) both}.info-layer.open .info-sheet,.feedback-layer.open .feedback-sheet{animation:sheetIn 300ms var(--ease-out) both}}
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
