@@ -6,6 +6,7 @@ import androidx.room.Index
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
+import androidx.room.Transaction
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
@@ -68,6 +69,13 @@ interface FinanceDao {
 
     @Query("UPDATE finance_debts SET remainingAmount = :amount WHERE id = :id")
     suspend fun updateDebtBalance(id: Long, amount: Long): Int
+
+    @Transaction
+    suspend fun recordDebtPayment(id: Long, remaining: Long, transaction: FinanceTransactionEntity): Boolean {
+        if (updateDebtBalance(id, remaining) != 1) return false
+        insertTransaction(transaction)
+        return true
+    }
 
     @Query("DELETE FROM finance_debts WHERE id = :id")
     suspend fun deleteDebt(id: Long): Int
