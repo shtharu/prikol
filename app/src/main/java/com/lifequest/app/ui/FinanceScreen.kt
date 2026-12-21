@@ -588,8 +588,10 @@ private fun DebtDialog(onDismiss: () -> Unit, onSave: (String, String, Long, Dou
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 OutlinedTextField(value = creditor, onValueChange = { creditor = it.take(60) }, label = { Text("Кому должен") }, singleLine = true)
-                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    listOf("Банк", "МФО / коллекторы", "Люди", "Другое").forEach { k -> FilterChip(selected = kind == k, onClick = { kind = k }, label = { Text(k, fontSize = 9.sp) }) }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(listOf("Банк", "МФО / коллекторы"), listOf("Люди", "Другое")).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) { row.forEach { k -> FilterChip(selected = kind == k, onClick = { kind = k }, label = { Text(k, fontSize = 9.sp) }) } }
+                    }
                 }
                 OutlinedTextField(value = amount, onValueChange = { amount = it.filter(Char::isDigit) }, label = { Text("Остаток долга, ₽") }, singleLine = true)
                 OutlinedTextField(value = rate, onValueChange = { rate = it.filter { ch -> ch.isDigit() || ch == '.' || ch == ',' } }, label = { Text("Ставка % (если известна)") }, singleLine = true)
