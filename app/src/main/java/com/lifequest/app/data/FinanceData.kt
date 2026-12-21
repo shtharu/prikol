@@ -51,6 +51,9 @@ interface FinanceDao {
     @Query("SELECT * FROM finance_debts WHERE remainingAmount > 0 ORDER BY remainingAmount DESC")
     fun observeDebts(): Flow<List<FinanceDebtEntity>>
 
+    @Query("SELECT COUNT(*) FROM finance_debts")
+    suspend fun debtCount(): Int
+
     @Insert
     suspend fun insertTransaction(item: FinanceTransactionEntity): Long
 
