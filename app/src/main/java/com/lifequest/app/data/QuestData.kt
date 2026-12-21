@@ -153,12 +153,13 @@ interface QuestDao {
 }
 
 @Database(
-    entities = [QuestEntity::class, PlayerProfileEntity::class, HabitEntity::class, HabitCheckInEntity::class],
-    version = 2,
+    entities = [QuestEntity::class, PlayerProfileEntity::class, HabitEntity::class, HabitCheckInEntity::class, FinanceTransactionEntity::class, FinanceBudgetEntity::class, FinanceDebtEntity::class],
+    version = 3,
     exportSchema = true
 )
 abstract class LifeQuestDatabase : RoomDatabase() {
     abstract fun questDao(): QuestDao
+    abstract fun financeDao(): FinanceDao
 
     companion object {
         @Volatile private var INSTANCE: LifeQuestDatabase? = null
@@ -189,12 +190,22 @@ abstract class LifeQuestDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS finance_transactions (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, type TEXT NOT NULL, category TEXT NOT NULL, title TEXT NOT NULL, amount INTEGER NOT NULL, date TEXT NOT NULL, createdAt INTEGER NOT NULL)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_finance_transactions_date ON finance_transactions(date)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS finance_budgets (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, category TEXT NOT NULL, month TEXT NOT NULL, limitAmount INTEGER NOT NULL)")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_finance_budgets_category_month ON finance_budgets(category, month)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS finance_debts (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, creditor TEXT NOT NULL, kind TEXT NOT NULL, initialAmount INTEGER NOT NULL, remainingAmount INTEGER NOT NULL, interestRate REAL NOT NULL, note TEXT NOT NULL, createdAt INTEGER NOT NULL)")
+            }
+        }
+
         fun getInstance(context: Context): LifeQuestDatabase = INSTANCE ?: synchronized(this) {
             INSTANCE ?: Room.databaseBuilder(
                 context.applicationContext,
                 LifeQuestDatabase::class.java,
                 "lifequest.db"
-            ).addMigrations(MIGRATION_1_2).build().also { INSTANCE = it }
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { INSTANCE = it }
         }
     }
 }
