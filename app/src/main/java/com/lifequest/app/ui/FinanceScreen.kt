@@ -82,6 +82,7 @@ fun FinanceScreen(dao: FinanceDao) {
     var voiceDraft by remember { mutableStateOf<Triple<String, String, String>?>(null) }
     var voiceTitle by remember { mutableStateOf("") }
     var payingDebt by remember { mutableStateOf<FinanceDebtEntity?>(null) }
+    var deletingDebt by remember { mutableStateOf<FinanceDebtEntity?>(null) }
     var toast by remember { mutableStateOf("") }
 
     val voiceLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -154,7 +155,7 @@ fun FinanceScreen(dao: FinanceDao) {
                 }
                 when (tab) {
                     "history" -> HistoryPage(transactions, monthTransactions, onDelete = { scope.launch { dao.deleteTransaction(it) } }, onAdd = { showTransaction = true }, modifier = Modifier.weight(1f))
-                    "plan" -> PlanPage(budgets, monthTransactions, debts, totalDebt, onAddBudget = { showBudget = true }, onAddDebt = { showDebt = true }, onPayDebt = { payingDebt = it }, modifier = Modifier.weight(1f))
+                    "plan" -> PlanPage(budgets, monthTransactions, debts, totalDebt, onAddBudget = { showBudget = true }, onAddDebt = { showDebt = true }, onPayDebt = { payingDebt = it }, onDeleteDebt = { deletingDebt = it }, modifier = Modifier.weight(1f))
                     "assistant" -> AssistantPage(monthIncome, monthExpense, monthResult, totalDebt, budgets, monthTransactions, modifier = Modifier.weight(1f))
                     else -> HomePage(
                         monthIncome, monthExpense, monthResult, totalDebt, transactions, budgets,
@@ -218,6 +219,16 @@ fun FinanceScreen(dao: FinanceDao) {
             }
         }
     )
+    deletingDebt?.let { debt ->
+        AlertDialog(
+            onDismissRequest = { deletingDebt = null },
+            title = { Text("Удалить долг?") },
+            text = { Text("Запись «${debt.creditor}» будет удалена из списка долгов. История уже записанных платежей останется.") },
+            confirmButton = { Button(onClick = { scope.launch { dao.deleteDebt(debt.id); deletingDebt = null; toast = "Долг удалён" } }, colors = ButtonDefaults.buttonColors(containerColor = Red)) { Text("Удалить") } },
+            dismissButton = { TextButton(onClick = { deletingDebt = null }) { Text("Отмена") } },
+            containerColor = Paper
+        )
+    }
     payingDebt?.let { debt ->
         DebtPaymentDialog(debt, onDismiss = { payingDebt = null }) { amount ->
             scope.launch {
@@ -359,7 +370,7 @@ private fun HistoryPage(
 private fun PlanPage(
     budgets: List<FinanceBudgetEntity>, transactions: List<FinanceTransactionEntity>,
     debts: List<FinanceDebtEntity>, totalDebt: Long, onAddBudget: () -> Unit, onAddDebt: () -> Unit,
-    onPayDebt: (FinanceDebtEntity) -> Unit, modifier: Modifier = Modifier
+    onPayDebt: (FinanceDebtEntity) -> Unit, onDeleteDebt: (FinanceDebtEntity) -> Unit, modifier: Modifier = Modifier
 ) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Surface(color = GreenPale, shape = RoundedCornerShape(20.dp)) {
@@ -388,6 +399,7 @@ private fun PlanPage(
                     }
                     if (debt.note.isNotBlank()) Text(debt.note, color = Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
                     Row(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.End) {
+                        TextButton(onClick = { onDeleteDebt(debt) }) { Text("Удалить", color = Red, fontSize = 11.sp) }
                         TextButton(onClick = { onPayDebt(debt) }) { Text("Записать платёж", color = Green, fontWeight = FontWeight.Bold) }
                     }
                 }
