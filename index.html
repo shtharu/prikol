@@ -439,6 +439,82 @@ body{background:#f1f2f1;color:#172a35;font-family:Inter,-apple-system,BlinkMacSy
 .privacy-blur .balance-main strong,.privacy-blur .balance-details b,.privacy-blur .value,.privacy-blur .stat b,.privacy-blur .month-metric b,.privacy-blur .settings-storage b,.privacy-blur .category-line>strong,.privacy-blur .insight-row b{filter:blur(7px);user-select:none}
 .reduce-motion *, .reduce-motion *:before,.reduce-motion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 @media(max-width:850px){.analytics-extra-grid{grid-template-columns:1fr}}
+
+/* Dark theme refinement — softer contrast and muted banking palette */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#151a19!important;
+  --surface:#1c2321!important;
+  --ink:#d7ded9!important;
+  --muted:#929c95!important;
+  --line:#303a35!important;
+  --green:#647f70!important;
+  --green2:#789482!important;
+  --mint:#29362f!important;
+  --red:#b9827c!important;
+  --shadow:0 3px 16px #00000020!important;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app{background:#151a19!important;color:#d7ded9!important}
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .assistant-panel,
+html[data-theme="dark"] .assistant-compose,
+html[data-theme="dark"] .assistant-head{background:#1c2321!important;color:#d7ded9!important;border-color:#303a35!important}
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .dashboard-balance{background:#293b33!important;color:#e0e6e1!important}
+html[data-theme="dark"] .hero small,
+html[data-theme="dark"] .balance-label,
+html[data-theme="dark"] .balance-details span,
+html[data-theme="dark"] .balance-main p{color:#b4c1b8!important}
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .assistant-messages,
+html[data-theme="dark"] .ai-welcome,
+html[data-theme="dark"] .ai-msg.bot,
+html[data-theme="dark"] .assistant-answer{background:#222b27!important;color:#d7ded9!important;border-color:#354139!important}
+html[data-theme="dark"] .soft,
+html[data-theme="dark"] .ai-msg-action,
+html[data-theme="dark"] .assistant-avatar{background:#303e36!important;color:#c3d0c7!important}
+html[data-theme="dark"] .primary,
+html[data-theme="dark"] .assistant-fab{background:#526e5d!important;color:#f0f3f0!important}
+html[data-theme="dark"] .nav button,
+html[data-theme="dark"] .mobilebar button{color:#aab5ad!important}
+html[data-theme="dark"] .nav button.active,
+html[data-theme="dark"] .mobilebar button.active{background:#2b3931!important;color:#d0dbd2!important}
+html[data-theme="dark"] .nav button:hover,
+html[data-theme="dark"] .mobilebar button:hover{background:#26322c!important}
+html[data-theme="dark"] .toolbar input,
+html[data-theme="dark"] .toolbar select,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .assistant-compose textarea,
+html[data-theme="dark"] .ai-icon-btn{background:#202925!important;color:#d7ded9!important;border-color:#39443e!important}
+html[data-theme="dark"] .outline{background:#222b27!important;color:#cbd5ce!important;border-color:#3a453e!important}
+html[data-theme="dark"] .table th,
+html[data-theme="dark"] .table td,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .overview-row,
+html[data-theme="dark"] .dashboard-month{border-color:#303a35!important}
+html[data-theme="dark"] .dashboard-greeting h2,
+html[data-theme="dark"] .dashboard-section-head h3,
+html[data-theme="dark"] .dashboard-card h3,
+html[data-theme="dark"] .month-metric b,
+html[data-theme="dark"] .overview-copy b{color:#d7ded9!important}
+html[data-theme="dark"] .income-metric b{color:#8eaa96!important}
+html[data-theme="dark"] .expense-metric b{color:#bd8c82!important}
+html[data-theme="dark"] .bar{background:#303a35!important}
+html[data-theme="dark"] .bar i{background:#789482!important}
+html[data-theme="dark"] .mobilebar{background:#1b2220f5!important;border-color:#303a35!important}
+html[data-theme="dark"] .ai-starters button{background:#222b27!important;color:#c3d0c7!important;border-color:#3a453e!important}
+html[data-theme="dark"] .ai-disclaimer{background:#202925!important;color:#929c95!important;border-color:#303a35!important}
+html[data-theme="dark"] .toast{background:#303d35!important;color:#e0e6e1!important}
+html[data-theme="dark"] .logo{background:#526e5d!important}
+html[data-theme="dark"] .page::-webkit-scrollbar-thumb,
+html[data-theme="dark"] .side::-webkit-scrollbar-thumb{background:#3a453e!important}
+
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
