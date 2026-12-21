@@ -515,6 +515,55 @@ html[data-theme="dark"] .logo{background:#526e5d!important}
 html[data-theme="dark"] .page::-webkit-scrollbar-thumb,
 html[data-theme="dark"] .side::-webkit-scrollbar-thumb{background:#3a453e!important}
 
+
+/* Premium interaction polish: remove Android/WebKit blue tap flash */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent;outline-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid rgba(133,166,145,.72)!important;outline-offset:3px!important}
+button, a, input, select, textarea{accent-color:#819b89}
+button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
+input,textarea,select{-webkit-appearance:none;appearance:none}
+::selection{background:rgba(132,158,139,.28);color:inherit}
+
+/* Restrained motion system — soft, deliberate, never flashy */
+:root{--motion-fast:180ms;--motion-ui:260ms;--motion-slow:420ms;--ease-out:cubic-bezier(.22,.75,.25,1);--ease-spring:cubic-bezier(.2,.8,.2,1)}
+button,.btn,.nav button,.mobilebar button,.card,.dashboard-card,.overview-row,.item,.assistant-fab,.assistant-panel,.modal,.toast,.stat,.hero,.dashboard-balance,.ai-msg,.ai-starters button,.ai-icon-btn{
+  transition:background-color var(--motion-ui) var(--ease-out),border-color var(--motion-ui) var(--ease-out),color var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out),transform var(--motion-ui) var(--ease-out),opacity var(--motion-ui) var(--ease-out);
+}
+button:active,.btn:active,.ai-starters button:active{transform:scale(.975)}
+.primary:hover,.assistant-fab:hover{filter:brightness(1.07);box-shadow:0 7px 22px #00000024}
+.card:hover,.dashboard-card:hover{border-color:rgba(130,151,137,.28)}
+.nav button:hover,.mobilebar button:hover{transform:translateX(2px)}
+.dashboard-actions .btn:hover{transform:translateY(-2px)}
+.assistant-fab:hover{transform:translateY(-3px)}
+.assistant-panel{transform-origin:bottom right}
+.assistant-panel.open{animation:panelReveal var(--motion-slow) var(--ease-spring) both}
+@keyframes panelReveal{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modalbg.open .modal{animation:modalReveal 300ms var(--ease-spring) both}
+@keyframes modalReveal{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast{animation:toastReveal 240ms var(--ease-out) both}
+@keyframes toastReveal{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.page.active{animation:pageReveal 300ms var(--ease-out) both}
+@keyframes pageReveal{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page.active .card,.page.active .dashboard-card{animation:cardReveal 420ms var(--ease-out) both}
+.page.active .card:nth-child(2),.page.active .dashboard-card:nth-child(2){animation-delay:35ms}
+.page.active .card:nth-child(3),.page.active .dashboard-card:nth-child(3){animation-delay:65ms}
+.page.active .card:nth-child(4),.page.active .dashboard-card:nth-child(4){animation-delay:90ms}
+@keyframes cardReveal{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.ai-msg{animation:messageReveal 220ms var(--ease-out) both}
+@keyframes messageReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.bar i{transform-origin:left center;animation:barGrow 700ms var(--ease-out) both}
+@keyframes barGrow{from{transform:scaleX(.82);opacity:.65}to{transform:scaleX(1);opacity:1}}
+@media(hover:hover){
+  .card,.dashboard-card,.overview-row{transition:transform 260ms var(--ease-out),border-color 260ms var(--ease-out),box-shadow 260ms var(--ease-out)}
+  .dashboard-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #0000000c}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
 </style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo">₽</div><div><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
