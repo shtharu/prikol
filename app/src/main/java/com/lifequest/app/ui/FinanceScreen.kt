@@ -546,7 +546,7 @@ private fun TransactionDialog(
                     FilterChip(selected = type == "EXPENSE", onClick = { type = "EXPENSE" }, label = { Text("Расход") })
                     FilterChip(selected = type == "INCOME", onClick = { type = "INCOME" }, label = { Text("Доход") })
                 }
-                OutlinedTextField(value = amount, onValueChange = { amount = it.filter { ch -> ch.isDigit() || ch == ',' || ch == '.' } }, label = { Text("Сумма, ₽") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = amount, onValueChange = { amount = it.filter(Char::isDigit) }, label = { Text("Сумма, ₽") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = title, onValueChange = { title = it.take(80) }, label = { Text("За что? (необязательно)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Text("Категория", color = Muted, fontSize = 11.sp)
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -558,7 +558,7 @@ private fun TransactionDialog(
                 }
             }
         },
-        confirmButton = { Button(onClick = { val n = amount.replace(",", ".").toDoubleOrNull()?.toLong() ?: 0L; if (n > 0) onSave(type, category, title.ifBlank { category }, n) }, enabled = (amount.replace(",", ".").toDoubleOrNull() ?: 0.0) > 0, colors = ButtonDefaults.buttonColors(containerColor = Green)) { Text("Сохранить") } },
+        confirmButton = { Button(onClick = { val n = amount.toLongOrNull() ?: 0L; if (n > 0) onSave(type, category, title.ifBlank { category }, n) }, enabled = (amount.toLongOrNull() ?: 0L) > 0, colors = ButtonDefaults.buttonColors(containerColor = Green)) { Text("Сохранить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } },
         containerColor = Paper
     )
