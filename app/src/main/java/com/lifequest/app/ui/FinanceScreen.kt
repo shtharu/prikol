@@ -36,12 +36,12 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 private val Ink = Color(0xFF1E2D32)
-private val Muted = Color(0xFF7C8987)
+private val Muted = Color(0xFF5F6C66)
 private val Canvas = Color(0xFFF4F3EE)
 private val Paper = Color(0xFFFFFEFA)
-private val Green = Color(0xFF287B61)
+private val Green = Color(0xFF236E55)
 private val GreenPale = Color(0xFFE2F0E9)
-private val Red = Color(0xFFB75E51)
+private val Red = Color(0xFFA94E43)
 private val RedPale = Color(0xFFF8E8E3)
 private val Line = Color(0xFFE8E7DF)
 private val categories = listOf("Продукты", "Кафе и еда", "Жильё", "Транспорт", "Связь", "Здоровье", "Одежда", "Долги", "Подписки", "Развлечения", "Другое")
