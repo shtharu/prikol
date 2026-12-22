@@ -772,7 +772,155 @@ html[data-theme=light] .entry-consent-card a,html[data-theme=light] .entry-priva
 .splash-mark,.entry-brand-mark{display:grid;place-items:center}
 .splash-mark svg{width:39px;height:39px;display:block}
 .entry-brand-mark svg{width:29px;height:29px;display:block}
-.mic-icon{display:inline-block;width:19px;height:19px;flex:0 0 19px;vertical-align:middle;stroke:currentColor}.assistant-avatar .mic-icon{width:24px;height:24px;flex-basis:24px}.assistant-compose-row .ai-icon-btn{display:inline-flex;align-items:center;justify-content:center}.assistant-avatar{display:flex;align-items:center;justify-content:center}.debt-row{cursor:pointer;border-radius:10px;padding-left:9px;padding-right:9px;margin:2px -9px;transition:background .16s,transform .16s}.debt-row:hover{background:#f5f8f5}.debt-row:focus-visible{outline:2px solid #6b9b84;outline-offset:2px}.debt-card-layer{position:fixed;inset:0;z-index:45;background:#14251f88;display:none;align-items:flex-end;justify-content:center;padding:14px}.debt-card-layer.open{display:flex}.debt-card-sheet{width:min(520px,100%);max-height:min(88dvh,760px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#172b3a);border:1px solid var(--line,#e6ebef);border-radius:22px;padding:20px;box-shadow:0 20px 70px #10251c35;animation:debtCardIn .2s ease-out}.debt-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.debt-card-top h2{font-size:19px;margin:0;overflow-wrap:anywhere}.debt-card-kind{font-size:11px;color:var(--muted);margin:6px 0 18px}.debt-card-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.debt-card-metric{background:#f3f6f3;border:1px solid #e8eee8;border-radius:13px;padding:13px}.debt-card-metric span{display:block;color:#758391;font-size:10px;margin-bottom:6px}.debt-card-metric b{font-size:18px;letter-spacing:-.03em}.debt-card-note{margin-top:17px}.debt-card-note label{display:block;font-size:12px;font-weight:650;margin-bottom:7px}.debt-card-note textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}.debt-card-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.debt-card-actions .btn{min-height:42px}@keyframes debtCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:600px){.debt-card-layer{align-items:center}}@media(prefers-reduced-motion:reduce){.debt-card-sheet,.debt-row{animation:none;transition:none}}</style></head><body>
+.mic-icon{display:inline-block;width:19px;height:19px;flex:0 0 19px;vertical-align:middle;stroke:currentColor}.assistant-avatar .mic-icon{width:24px;height:24px;flex-basis:24px}.assistant-compose-row .ai-icon-btn{display:inline-flex;align-items:center;justify-content:center}.assistant-avatar{display:flex;align-items:center;justify-content:center}.debt-row{cursor:pointer;border-radius:10px;padding-left:9px;padding-right:9px;margin:2px -9px;transition:background .16s,transform .16s}.debt-row:hover{background:#f5f8f5}.debt-row:focus-visible{outline:2px solid #6b9b84;outline-offset:2px}.debt-card-layer{position:fixed;inset:0;z-index:45;background:#14251f88;display:none;align-items:flex-end;justify-content:center;padding:14px}.debt-card-layer.open{display:flex}.debt-card-sheet{width:min(520px,100%);max-height:min(88dvh,760px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#172b3a);border:1px solid var(--line,#e6ebef);border-radius:22px;padding:20px;box-shadow:0 20px 70px #10251c35;animation:debtCardIn .2s ease-out}.debt-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.debt-card-top h2{font-size:19px;margin:0;overflow-wrap:anywhere}.debt-card-kind{font-size:11px;color:var(--muted);margin:6px 0 18px}.debt-card-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.debt-card-metric{background:#f3f6f3;border:1px solid #e8eee8;border-radius:13px;padding:13px}.debt-card-metric span{display:block;color:#758391;font-size:10px;margin-bottom:6px}.debt-card-metric b{font-size:18px;letter-spacing:-.03em}.debt-card-note{margin-top:17px}.debt-card-note label{display:block;font-size:12px;font-weight:650;margin-bottom:7px}.debt-card-note textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}.debt-card-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.debt-card-actions .btn{min-height:42px}@keyframes debtCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:600px){.debt-card-layer{align-items:center}}@media(prefers-reduced-motion:reduce){.debt-card-sheet,.debt-row{animation:none;transition:none}}</style>
+<style id="pulse-dark-no-white">
+html[data-theme="dark"]{
+  color-scheme:dark!important;
+  --bg:#141b19!important;--surface:#1d2723!important;--ink:#cbd5cd!important;
+  --muted:#8d9b91!important;--line:#344139!important;--green:#536f5e!important;
+  --green2:#718b78!important;--mint:#293a30!important;--red:#b77e73!important;
+  --shadow:0 4px 18px #0005!important;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app,
+html[data-theme="dark"] .main{background:#141b19!important;color:#cbd5cd!important}
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .mobilebar,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .assistant-panel,
+html[data-theme="dark"] .assistant-head,
+html[data-theme="dark"] .assistant-compose,
+html[data-theme="dark"] .debt-card-sheet,
+html[data-theme="dark"] .more-link,
+html[data-theme="dark"] .settings-info-card,
+html[data-theme="dark"] .settings-link{
+  background:#1d2723!important;color:#cbd5cd!important;border-color:#344139!important;
+}
+html[data-theme="dark"] .top,
+html[data-theme="dark"] .dashboard-month,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] .settings-row,
+html[data-theme="dark"] .category-line,
+html[data-theme="dark"] .insight-row{border-color:#344139!important}
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .dashboard-balance{background:#293d33!important;color:#cbd5cd!important}
+html[data-theme="dark"] .hero *,
+html[data-theme="dark"] .dashboard-balance *{color:#cbd5cd!important}
+html[data-theme="dark"] .hero small,
+html[data-theme="dark"] .balance-label,
+html[data-theme="dark"] .balance-details span,
+html[data-theme="dark"] .balance-main p{color:#a7b7aa!important}
+html[data-theme="dark"] .primary,
+html[data-theme="dark"] .assistant-fab,
+html[data-theme="dark"] .ai-msg.user,
+html[data-theme="dark"] .toast,
+html[data-theme="dark"] .logo{
+  background:#465f50!important;color:#cbd5cd!important;border-color:#536b59!important;
+}
+html[data-theme="dark"] .soft,
+html[data-theme="dark"] .ai-msg-action,
+html[data-theme="dark"] .assistant-avatar,
+html[data-theme="dark"] .ai-starters button{background:#2b3c32!important;color:#b9c9bb!important;border-color:#405044!important}
+html[data-theme="dark"] .outline,
+html[data-theme="dark"] .ai-welcome,
+html[data-theme="dark"] .ai-msg.bot,
+html[data-theme="dark"] .assistant-answer,
+html[data-theme="dark"] .assistant-messages{background:#222e28!important;color:#c5d0c7!important;border-color:#3a4940!important}
+html[data-theme="dark"] .toolbar input,
+html[data-theme="dark"] .toolbar select,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .assistant-compose textarea,
+html[data-theme="dark"] .ai-icon-btn,
+html[data-theme="dark"] .analytics-toolbar select,
+html[data-theme="dark"] .settings-row select{
+  background:#202b25!important;color:#cbd5cd!important;border-color:#3a4940!important;
+}
+html[data-theme="dark"] .brand b,
+html[data-theme="dark"] .top h1,
+html[data-theme="dark"] .dashboard-greeting h2,
+html[data-theme="dark"] .dashboard-section-head h3,
+html[data-theme="dark"] .dashboard-card h3,
+html[data-theme="dark"] .month-metric b,
+html[data-theme="dark"] .overview-copy b,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] .cardhead h2,
+html[data-theme="dark"] .itemmain b,
+html[data-theme="dark"] .value,
+html[data-theme="dark"] .settings-title h2,
+html[data-theme="dark"] .settings-row b,
+html[data-theme="dark"] .category-label b,
+html[data-theme="dark"] .category-line>strong,
+html[data-theme="dark"] .insight-row b,
+html[data-theme="dark"] .debt-card-sheet h2{color:#cbd5cd!important;text-shadow:none!important}
+html[data-theme="dark"] .brand small,
+html[data-theme="dark"] .date,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] .itemmain small,
+html[data-theme="dark"] .stat small,
+html[data-theme="dark"] .settings-title p,
+html[data-theme="dark"] .settings-row small,
+html[data-theme="dark"] .settings-note,
+html[data-theme="dark"] .dashboard-card .cardhead p,
+html[data-theme="dark"] .month-metric span,
+html[data-theme="dark"] .page-context span,
+html[data-theme="dark"] .ai-disclaimer{color:#91a096!important}
+html[data-theme="dark"] .nav button,
+html[data-theme="dark"] .mobilebar button{color:#a7b5aa!important}
+html[data-theme="dark"] .nav button.active,
+html[data-theme="dark"] .mobilebar button.active{background:#2b3c32!important;color:#c1d0c2!important}
+html[data-theme="dark"] .nav button:hover,
+html[data-theme="dark"] .mobilebar button:hover{background:#29372f!important}
+html[data-theme="dark"] .table th,
+html[data-theme="dark"] .table td,
+html[data-theme="dark"] .overview-row,
+html[data-theme="dark"] .dashboard-month{border-color:#344139!important}
+html[data-theme="dark"] .table th{background:#25312b!important;color:#91a096!important}
+html[data-theme="dark"] .table td{background:transparent!important;color:#c0cbc2!important}
+html[data-theme="dark"] .table tr:hover td{background:#29372f!important}
+html[data-theme="dark"] .bar{background:#344139!important}
+html[data-theme="dark"] .bar i{background:#718b78!important}
+html[data-theme="dark"] .donut:before{background:#1d2723!important}
+html[data-theme="dark"] .privacy-status{background:#26382e!important}
+html[data-theme="dark"] .privacy-status b{color:#b9c9bb!important}
+html[data-theme="dark"] .mobilebar{background:#1b2520f5!important}
+html[data-theme="dark"] .ai-disclaimer{background:#202b25!important}
+html[data-theme="dark"] .logo{box-shadow:0 4px 14px #0004!important}
+html[data-theme="dark"] .debt-row:hover,
+html[data-theme="dark"] .nav button:hover,
+html[data-theme="dark"] .mobilebar button:hover{background:#29372f!important}
+html[data-theme="dark"] .debt-card-layer{background:#080e0bc9!important}
+html[data-theme="dark"] .debt-card-sheet .btn{color:#cbd5cd!important}
+html[data-theme="dark"] .debt-card-sheet .primary{background:#465f50!important}
+html[data-theme="dark"] .entry-layer,
+html[data-theme="dark"] .info-layer,
+html[data-theme="dark"] .feedback-layer{background:#080e0bd9!important}
+html[data-theme="dark"] .entry-card,
+html[data-theme="dark"] .info-sheet,
+html[data-theme="dark"] .feedback-sheet,
+html[data-theme="dark"] .action-confirm-card{background:#1d2723!important;color:#cbd5cd!important;border-color:#344139!important}
+html[data-theme="dark"] .entry-card-profile h2,
+html[data-theme="dark"] .entry-brand b,
+html[data-theme="dark"] .entry-consent-card b{color:#cbd5cd!important}
+html[data-theme="dark"] .settings-link-copy b,
+html[data-theme="dark"] .settings-link{color:#cbd5cd!important}
+html[data-theme="dark"] .settings-link-symbol{background:#2b3c32!important;color:#b9c9bb!important}
+html[data-theme="dark"] #page-operations .tablewrap,
+html[data-theme="dark"] #page-operations .table,
+html[data-theme="dark"] #page-operations .table thead,
+html[data-theme="dark"] #page-operations .table tbody,
+html[data-theme="dark"] #page-operations .table tr{background:#1d2723!important;color:#cbd5cd!important}
+html[data-theme="dark"] #page-more .more-link{background:#1d2723!important;color:#cbd5cd!important;border-color:#344139!important}
+html[data-theme="dark"] #page-more .more-link b{color:#cbd5cd!important}
+html[data-theme="dark"] #page-more .more-link p,
+html[data-theme="dark"] #page-more .more-link .hint{color:#91a096!important}
+</style>
+</head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
 <div><div class="navlabel">ПЛАНИРОВАНИЕ</div><nav class="nav"><button data-page="planning"><span>▦</span>Бюджеты и планы</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="goals"><span>◎</span>Финансовые цели</button><button data-page="bills"><span>◷</span>Обязательные платежи</button></nav></div>
