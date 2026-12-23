@@ -1373,6 +1373,10 @@ html[data-theme=light] .entry-consent-card small{color:#65756a}
 html[data-theme=light] .pulse-auth-requirements.ready{background:#edf4ec;color:#48634e}
 .pulse-auth-card button:disabled{opacity:.48;filter:saturate(.55);cursor:not-allowed}
 .pulse-auth-error{white-space:normal;overflow-wrap:anywhere}
+html[data-theme=dark] .toast{background:#263c32;color:#e1e9e3}
+html[data-theme=dark] .toast[data-type=error]{background:#4b302e;color:#eadbd6}
+html[data-theme=light] .toast{background:#294b3d;color:#edf2ed}
+html[data-theme=light] .toast[data-type=error]{background:#7b3934;color:#f2e5e2}
 
 .entry-newsletter-block{gap:6px}
 </style>
@@ -1539,7 +1543,7 @@ async function onTelegramAuth(user){
   const {data,error}=await pulseClient.auth.verifyOtp({token_hash:result.hashed_token,type:'magiclink'});
   if(error||!data?.session)throw error||new Error('Не удалось создать сессию.');
   await handlePulseSession(data.session);
- }catch(e){console.error('Telegram widget login failed',e);if(status)status.textContent=e.message||'Ошибка авторизации.';pulseAuthMessage(e.message||'Не удалось войти через Telegram.')}
+ }catch(e){console.error('Telegram widget login failed',e);const message=pulseFriendlyAuthError(e,'Не удалось войти через Telegram.');if(status)status.textContent=message;pulseAuthMessage(message)}
 }
 async function pulseTelegramAuthRequest(action,code){
  const initData=pulseTelegramInitData();
