@@ -1110,6 +1110,10 @@ html[data-theme=light] #toast[data-type=success]{background:linear-gradient(145d
 
 #toast{gap:12px;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
 #toast.toast-visible{pointer-events:auto}
+#toast{animation:none!important}
+#toast.toast-visible{animation:pulseToastEnter .46s cubic-bezier(.2,.8,.2,1) both!important}
+#toast.pulse-toast-dragging{transition:none!important;animation:none!important;cursor:grabbing}
+#toast.toast-hiding{animation:none!important;transition:opacity .22s ease,transform .22s cubic-bezier(.4,0,.2,1)!important}
 #toast .pulse-toast-message{min-width:0;flex:1}
 #toast.toast-hiding{opacity:0;transform:translate(-50%,18px) scale(.96);pointer-events:none}
 @media(prefers-reduced-motion:reduce){#toast,#toast.toast-visible{animation:none!important;transition:none!important;filter:none!important}}
@@ -1451,13 +1455,22 @@ let modalHandler=null,currentPage='home';
 const $=id=>document.getElementById(id),num=n=>Number(n)||0,currencyCode=c=>/^(RUB|EUR|USD|GBP|KZT|TRY)$/.test(c||'')?c:'RUB',fmt=(n,c)=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:currencyCode(c||db?.settings?.currency),maximumFractionDigits:2}).format(num(n)),accountFmt=a=>fmt(a?.balance,a?.currency),currencyTotals=(items,subtract=0)=>{let totals={};items.forEach(x=>{let cur=currencyCode(x.currency);totals[cur]=(totals[cur]||0)+num(x.balance)});let base=currencyCode(db?.settings?.currency);if(subtract)totals[base]=(totals[base]||0)-num(subtract);return Object.entries(totals).filter(([,v])=>v!==0).map(([cur,val])=>fmt(val,cur)).join(' · ')||fmt(0)},sum=a=>a.reduce((s,x)=>s+num(x.amount??x.balance??x.remaining),0),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ym=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')},monthTx=()=>db.tx.filter(x=>ym(x.date)===ym(new Date())),account=id=>db.accounts.find(x=>x.id==id),reserved=()=>sum(db.bills.filter(x=>x.active!==false))+sum(db.goals.map(x=>({amount:x.monthly||0}))),allBalance=()=>sum(db.accounts),free=()=>allBalance()-reserved();
 let pulseToastTimer=null,pulseToastHideTimer=null,pulseToastDrag=null;
-function dismissToast(){
+function dismissToast(dx=0,dy=18){
  const el=$('toast');if(!el)return;
  if(pulseToastTimer){clearTimeout(pulseToastTimer);pulseToastTimer=null}
- el.classList.remove('toast-visible','pulse-toast-dragging');el.classList.add('toast-hiding');
- el.style.transform='';el.style.opacity='';
- if(pulseToastHideTimer)clearTimeout(pulseToastHideTimer);
- pulseToastHideTimer=setTimeout(()=>{if(!el.classList.contains('toast-visible'))el.style.display='none';el.classList.remove('toast-hiding');pulseToastHideTimer=null},240);
+ if(pulseToastHideTimer){clearTimeout(pulseToastHideTimer);pulseToastHideTimer=null}
+ el.classList.remove('toast-visible','pulse-toast-dragging');
+ el.classList.add('toast-hiding');
+ const exitX=Math.abs(dx)>Math.abs(dy)?(dx<0?-1:1)*Math.max(150,Math.abs(dx)+70):dx;
+ const exitY=Math.abs(dy)>=Math.abs(dx)?(dy<0?-1:1)*Math.max(90,Math.abs(dy)+45):dy;
+ el.style.transform='translate(calc(-50% + '+exitX+'px), '+exitY+'px) scale(.94)';
+ el.style.opacity='0';
+ pulseToastHideTimer=setTimeout(()=>{
+  if(!el.classList.contains('toast-visible'))el.style.display='none';
+  el.classList.remove('toast-hiding');
+  el.style.transform='';el.style.opacity='';
+  pulseToastHideTimer=null;
+ },230);
 }
 function pulseToastPointerDown(e){
  const el=$('toast');if(!el||!el.classList.contains('toast-visible')||e.button!==0)return;
@@ -1479,7 +1492,7 @@ function pulseToastPointerEnd(e){
  const shouldDismiss=Math.abs(d.dx)>75||d.dy>55||d.dy< -65;
  el.classList.remove('pulse-toast-dragging');
  el.style.transform='';el.style.opacity='';
- if(shouldDismiss){dismissToast();return}
+ if(shouldDismiss){dismissToast(d.dx,d.dy);return}
  if(pulseToastTimer)clearTimeout(pulseToastTimer);
  pulseToastTimer=setTimeout(()=>{dismissToast();pulseToastTimer=null},el.dataset.type==='error'?5600:4200);
 }
