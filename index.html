@@ -772,304 +772,7 @@ html[data-theme=light] .entry-consent-card a,html[data-theme=light] .entry-priva
 .splash-mark,.entry-brand-mark{display:grid;place-items:center}
 .splash-mark svg{width:39px;height:39px;display:block}
 .entry-brand-mark svg{width:29px;height:29px;display:block}
-.mic-icon{display:inline-block;width:19px;height:19px;flex:0 0 19px;vertical-align:middle;stroke:currentColor}.assistant-avatar .mic-icon{width:24px;height:24px;flex-basis:24px}.assistant-compose-row .ai-icon-btn{display:inline-flex;align-items:center;justify-content:center}.assistant-avatar{display:flex;align-items:center;justify-content:center}.debt-row{cursor:pointer;border-radius:10px;padding-left:9px;padding-right:9px;margin:2px -9px;transition:background .16s,transform .16s}.debt-row:hover{background:#f5f8f5}.debt-row:focus-visible{outline:2px solid #6b9b84;outline-offset:2px}.debt-card-layer{position:fixed;inset:0;z-index:45;background:#14251f88;display:none;align-items:flex-end;justify-content:center;padding:14px}.debt-card-layer.open{display:flex}.debt-card-sheet{width:min(520px,100%);max-height:min(88dvh,760px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#172b3a);border:1px solid var(--line,#e6ebef);border-radius:22px;padding:20px;box-shadow:0 20px 70px #10251c35;animation:debtCardIn .2s ease-out}.debt-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.debt-card-top h2{font-size:19px;margin:0;overflow-wrap:anywhere}.debt-card-kind{font-size:11px;color:var(--muted);margin:6px 0 18px}.debt-card-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.debt-card-metric{background:#f3f6f3;border:1px solid #e8eee8;border-radius:13px;padding:13px}.debt-card-metric span{display:block;color:#758391;font-size:10px;margin-bottom:6px}.debt-card-metric b{font-size:18px;letter-spacing:-.03em}.debt-card-note{margin-top:17px}.debt-card-note label{display:block;font-size:12px;font-weight:650;margin-bottom:7px}.debt-card-note textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}.debt-card-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.debt-card-actions .btn{min-height:42px}@keyframes debtCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:600px){.debt-card-layer{align-items:center}}@media(prefers-reduced-motion:reduce){.debt-card-sheet,.debt-row{animation:none;transition:none}}
-/* Dark theme audit — dashboard icon contrast and consistent dark surfaces */
-html[data-theme="dark"] .dashboard-actions .action-tile{
-  background:#26332d!important;
-  border:1px solid #3b4a40!important;
-  color:#cbd6cc!important;
-}
-html[data-theme="dark"] .dashboard-actions .action-tile:hover,
-html[data-theme="dark"] .dashboard-actions .action-tile:active{
-  background:#2d3b33!important;
-  border-color:#536653!important;
-}
-html[data-theme="dark"] .dashboard-actions .action-symbol{
-  background:#35463a!important;
-  color:#b9c9b5!important;
-}
-html[data-theme="dark"] .overview-icon.debt-icon{background:#3a302d!important;color:#c69a8b!important}
-html[data-theme="dark"] .overview-icon.goal-icon{background:#303b30!important;color:#a8bd9d!important}
-html[data-theme="dark"] .overview-icon.bill-icon{background:#30383b!important;color:#a6bac0!important}
-html[data-theme="dark"] .overview-row>button{color:#aab8ae!important}
-html[data-theme="dark"] .mobile-brand .brand-copy b,
-html[data-theme="dark"] .brand b{color:#d7ded9!important;text-shadow:none!important}
-html[data-theme="dark"] .mobile-brand .brand-copy small,
-html[data-theme="dark"] .brand small{color:#a7b49f!important}
-
-/* Shared dark tokens for every screen, modal and interactive surface */
-html[data-theme="dark"] .page-context,
-html[data-theme="dark"] .page-context b,
-html[data-theme="dark"] .settings-title h2,
-html[data-theme="dark"] .settings-row b,
-html[data-theme="dark"] .settings-icon,
-html[data-theme="dark"] .analytics-head h2,
-html[data-theme="dark"] .analytics-card h2,
-html[data-theme="dark"] .analytics-insights b,
-html[data-theme="dark"] .category-label b,
-html[data-theme="dark"] .category-line>strong,
-html[data-theme="dark"] .insight-row b,
-html[data-theme="dark"] .debt-card-top h2,
-html[data-theme="dark"] .debt-card-note label,
-html[data-theme="dark"] .info-head h2,
-html[data-theme="dark"] .feedback-sheet h2,
-html[data-theme="dark"] .modal h2{color:#d7ded9!important}
-html[data-theme="dark"] .page-context span,
-html[data-theme="dark"] .settings-title p,
-html[data-theme="dark"] .settings-row small,
-html[data-theme="dark"] .settings-note,
-html[data-theme="dark"] .analytics-head p,
-html[data-theme="dark"] .analytics-toolbar,
-html[data-theme="dark"] .chart-legend,
-html[data-theme="dark"] .analytics-insights,
-html[data-theme="dark"] .category-label span,
-html[data-theme="dark"] .hint,
-html[data-theme="dark"] .debt-card-kind,
-html[data-theme="dark"] .debt-card-metric span,
-html[data-theme="dark"] .debt-card-note .hint,
-html[data-theme="dark"] .info-content,
-html[data-theme="dark"] .feedback-sheet label{color:#929f98!important}
-html[data-theme="dark"] .analytics-card,
-html[data-theme="dark"] .settings-card,
-html[data-theme="dark"] .info-sheet,
-html[data-theme="dark"] .feedback-sheet,
-html[data-theme="dark"] .entry-card,
-html[data-theme="dark"] .tutorial-card,
-html[data-theme="dark"] .action-confirm-card,
-html[data-theme="dark"] .debt-card-sheet{
-  background:#1c2421!important;color:#d7ded9!important;border-color:#344139!important;
-}
-html[data-theme="dark"] .analytics-toolbar select,
-html[data-theme="dark"] .settings-row select,
-html[data-theme="dark"] .info-content,
-html[data-theme="dark"] .feedback-sheet textarea,
-html[data-theme="dark"] .feedback-sheet select,
-html[data-theme="dark"] .debt-card-note textarea,
-html[data-theme="dark"] .entry-card input,
-html[data-theme="dark"] .entry-card select,
-html[data-theme="dark"] .entry-card textarea{
-  background:#202a25!important;color:#d7ded9!important;border-color:#3a4940!important;
-}
-html[data-theme="dark"] input::placeholder,
-html[data-theme="dark"] textarea::placeholder{color:#78877e!important;opacity:1}
-html[data-theme="dark"] .overview-row,
-html[data-theme="dark"] .settings-row,
-html[data-theme="dark"] .settings-link,
-html[data-theme="dark"] .settings-doc-group,
-html[data-theme="dark"] .settings-version-line,
-html[data-theme="dark"] .analytics-card,
-html[data-theme="dark"] .category-line,
-html[data-theme="dark"] .insight-row{border-color:#303d35!important}
-html[data-theme="dark"] .bar,
-html[data-theme="dark"] .progress-track,
-html[data-theme="dark"] .category-bar,
-html[data-theme="dark"] .chart-track{background:#303b34!important}
-html[data-theme="dark"] .privacy-status,
-html[data-theme="dark"] .settings-status,
-html[data-theme="dark"] .empty,
-html[data-theme="dark"] .analytics-empty{background:#26332c!important;color:#aebbb0!important;border-color:#3a493e!important}
-html[data-theme="dark"] .more-link,
-html[data-theme="dark"] .settings-link{background:transparent!important}
-html[data-theme="dark"] .info-layer,
-html[data-theme="dark"] .feedback-layer,
-html[data-theme="dark"] .entry-layer,
-html[data-theme="dark"] .action-confirm-layer{background:#090f0dcc!important}
-html[data-theme="dark"] .info-head,
-html[data-theme="dark"] .feedback-head{background:#1c2421!important;border-color:#303d35!important}
-html[data-theme="dark"] .entry-feature,
-html[data-theme="dark"] .entry-local-note,
-html[data-theme="dark"] .entry-consent-card,
-html[data-theme="dark"] .tour-demo{background:#232e27!important;border-color:#3b4a40!important}
-html[data-theme="dark"] .entry-feature b,
-html[data-theme="dark"] .entry-local-note b,
-html[data-theme="dark"] .entry-consent-card b,
-html[data-theme="dark"] .tour-demo-row b{color:#d4ded5!important}
-html[data-theme="dark"] .entry-feature span,
-html[data-theme="dark"] .entry-local-note small,
-html[data-theme="dark"] .entry-consent-card small,
-html[data-theme="dark"] .entry-footnote{color:#9ba99e!important}
-html[data-theme="dark"] .entry-card-profile h2,
-html[data-theme="dark"] .entry-brand b{color:#d7ded9!important}
-html[data-theme="dark"] .entry-brand span,
-html[data-theme="dark"] .entry-kicker{color:#a6b59f!important}
-html[data-theme="dark"] .switch span{background:#39463d!important}
-html[data-theme="dark"] .switch input:checked+span{background:#6f8974!important}
-html[data-theme="dark"] .settings-link-symbol{background:#2b3930!important;color:#b9c9b5!important}
-html[data-theme="dark"] .settings-link-copy b{color:#d7ded9!important}
-html[data-theme="dark"] .settings-link-copy small,
-html[data-theme="dark"] .settings-link-caption,
-html[data-theme="dark"] .settings-link-arrow,
-html[data-theme="dark"] .settings-version-line{color:#929f98!important}
-html[data-theme="dark"] .chart-grid line,
-html[data-theme="dark"] .chart-grid path{stroke:#354239!important}
-html[data-theme="dark"] .debt-card-metric{background:#26332c!important;border-color:#39483e!important}
-html[data-theme="dark"] .debt-card-metric b{color:#d7ded9!important}
-html[data-theme="dark"] .btn.outline,
-html[data-theme="dark"] .import-label{background:#26332c!important;color:#cbd6cc!important;border-color:#3c4a40!important}
-html[data-theme="dark"] .btn.soft{background:#303e35!important;color:#c3d0c7!important}
-html[data-theme="dark"] .danger{color:#c58d85!important}
-html[data-theme="dark"] .action-confirm-card p{color:#a1aea5!important}
-html[data-theme="dark"] .legal-warning{background:#3a3027!important;color:#d0b99a!important;border-color:#5a4936!important}
-html[data-theme="dark"] .legal-fill{color:#c8a77d!important}
-html[data-theme="dark"] .tablewrap{background:#1c2421!important;border-color:#344139!important}
-@media(prefers-reduced-motion:reduce){
-  html[data-theme="dark"] *,html[data-theme="dark"] *::before,html[data-theme="dark"] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-
-/* Settings icon pass: replace pale/white glyphs with muted warm-green contrast */
-html[data-theme="dark"] #page-settings .settings-icon{
-  background:#303d33!important;
-  color:#b8c9ad!important;
-  border:1px solid #405044!important;
-  box-shadow:none!important;
-}
-html[data-theme="dark"] #page-settings .settings-danger .settings-icon{
-  background:#3b302d!important;
-  color:#c99a8c!important;
-  border-color:#59413b!important;
-}
-html[data-theme="dark"] #page-settings .settings-link-symbol{
-  background:#303d33!important;
-  color:#b8c9ad!important;
-  border:1px solid #405044!important;
-}
-html[data-theme="dark"] #page-settings .settings-link-arrow{
-  color:#9baa91!important;
-}
-html[data-theme="dark"] #page-settings .settings-link:hover .settings-link-symbol{
-  background:#39483b!important;
-  color:#c7d4b9!important;
-}
-html[data-theme="dark"] #page-settings .settings-title .settings-icon,
-html[data-theme="dark"] #page-settings .settings-link-group .settings-link-symbol{
-  -webkit-text-fill-color:currentColor!important;
-}
-
-
-/* Subtle dark-theme lift: slightly brighter surfaces and clearer, still-soft contrast */
-html[data-theme="dark"]{
-  --bg:#191f1c!important;
-  --surface:#222a26!important;
-  --ink:#dce4dc!important;
-  --muted:#a0aaa2!important;
-  --line:#39463e!important;
-  --green:#6d8978!important;
-  --green2:#819b89!important;
-  --mint:#303d34!important;
-  --shadow:0 4px 18px #00000024!important;
-}
-html[data-theme="dark"] body,
-html[data-theme="dark"] .app,
-html[data-theme="dark"] .main{background:#191f1c!important;color:#dce4dc!important}
-html[data-theme="dark"] .side,
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .dashboard-card,
-html[data-theme="dark"] .modal,
-html[data-theme="dark"] .assistant-panel,
-html[data-theme="dark"] .assistant-head,
-html[data-theme="dark"] .assistant-compose,
-html[data-theme="dark"] .analytics-card,
-html[data-theme="dark"] .settings-card,
-html[data-theme="dark"] .info-sheet,
-html[data-theme="dark"] .feedback-sheet,
-html[data-theme="dark"] .entry-card,
-html[data-theme="dark"] .tutorial-card,
-html[data-theme="dark"] .action-confirm-card,
-html[data-theme="dark"] .debt-card-sheet{
-  background:#222a26!important;
-  color:#dce4dc!important;
-  border-color:#39463e!important;
-}
-html[data-theme="dark"] .stat,
-html[data-theme="dark"] .debt-card-metric,
-html[data-theme="dark"] .analytics-insights,
-html[data-theme="dark"] .privacy-status,
-html[data-theme="dark"] .settings-link-symbol,
-html[data-theme="dark"] .settings-icon{
-  background:#2b352e!important;
-  border-color:#414f44!important;
-}
-html[data-theme="dark"] .toolbar input,
-html[data-theme="dark"] .toolbar select,
-html[data-theme="dark"] .field input,
-html[data-theme="dark"] .field select,
-html[data-theme="dark"] .field textarea,
-html[data-theme="dark"] .assistant-compose textarea,
-html[data-theme="dark"] .analytics-toolbar select,
-html[data-theme="dark"] .settings-row select,
-html[data-theme="dark"] .feedback-sheet textarea,
-html[data-theme="dark"] .feedback-sheet select,
-html[data-theme="dark"] .debt-card-note textarea{
-  background:#252f29!important;
-  color:#dce4dc!important;
-  border-color:#435147!important;
-}
-html[data-theme="dark"] .page-context span,
-html[data-theme="dark"] .settings-title p,
-html[data-theme="dark"] .settings-row small,
-html[data-theme="dark"] .settings-note,
-html[data-theme="dark"] .analytics-head p,
-html[data-theme="dark"] .analytics-toolbar,
-html[data-theme="dark"] .chart-legend,
-html[data-theme="dark"] .analytics-insights,
-html[data-theme="dark"] .category-label span,
-html[data-theme="dark"] .hint,
-html[data-theme="dark"] .debt-card-kind,
-html[data-theme="dark"] .debt-card-metric span,
-html[data-theme="dark"] .info-content,
-html[data-theme="dark"] .feedback-sheet label,
-html[data-theme="dark"] .itemmain small,
-html[data-theme="dark"] .stat small{color:#a0aaa2!important}
-html[data-theme="dark"] .top h1,
-html[data-theme="dark"] .dashboard-greeting h2,
-html[data-theme="dark"] .page-context b,
-html[data-theme="dark"] .card h2,
-html[data-theme="dark"] .cardhead h2,
-html[data-theme="dark"] .dashboard-card h3,
-html[data-theme="dark"] .month-metric b,
-html[data-theme="dark"] .stat b,
-html[data-theme="dark"] .itemmain b,
-html[data-theme="dark"] .value,
-html[data-theme="dark"] .settings-title h2,
-html[data-theme="dark"] .settings-row b,
-html[data-theme="dark"] .analytics-head h2,
-html[data-theme="dark"] .debt-card-top h2{color:#dce4dc!important}
-html[data-theme="dark"] .dashboard-actions .action-tile,
-html[data-theme="dark"] .ai-starters button,
-html[data-theme="dark"] .ai-icon-btn,
-html[data-theme="dark"] .btn.outline,
-html[data-theme="dark"] .import-label,
-html[data-theme="dark"] .btn.soft{
-  background:#303b33!important;
-  color:#cbd7cc!important;
-  border-color:#465449!important;
-}
-html[data-theme="dark"] .dashboard-actions .action-symbol{
-  background:#3a493d!important;
-  color:#c3d2bc!important;
-}
-html[data-theme="dark"] .dashboard-balance,
-html[data-theme="dark"] .hero{background:#2d4238!important}
-html[data-theme="dark"] .mobilebar{background:#222a26f5!important;border-color:#39463e!important}
-html[data-theme="dark"] .overview-row,
-html[data-theme="dark"] .settings-row,
-html[data-theme="dark"] .settings-link,
-html[data-theme="dark"] .settings-doc-group,
-html[data-theme="dark"] .settings-version-line,
-html[data-theme="dark"] .analytics-card,
-html[data-theme="dark"] .category-line,
-html[data-theme="dark"] .insight-row,
-html[data-theme="dark"] .table th,
-html[data-theme="dark"] .table td{border-color:#39463e!important}
-html[data-theme="dark"] .bar,
-html[data-theme="dark"] .progress-track,
-html[data-theme="dark"] .category-bar,
-html[data-theme="dark"] .chart-track{background:#39463e!important}
-html[data-theme="dark"] input::placeholder,
-html[data-theme="dark"] textarea::placeholder{color:#87948a!important}
-
-
+.mic-icon{display:inline-block;width:19px;height:19px;flex:0 0 19px;vertical-align:middle;stroke:currentColor}.assistant-avatar .mic-icon{width:24px;height:24px;flex-basis:24px}.assistant-compose-row .ai-icon-btn{display:inline-flex;align-items:center;justify-content:center}.assistant-avatar{display:flex;align-items:center;justify-content:center}
 
 /* Pulse signature gradients — balance, goals and debt progress */
 .dashboard-balance{
@@ -1092,199 +795,17 @@ html[data-theme="dark"] .debt-progress-track{background:#343e36!important}.debt-
 @media(max-width:520px){.goal-progress-card{padding:12px;gap:8px}.goal-progress-actions{gap:4px}.goal-progress-actions .btn{padding:8px 9px;font-size:10px}.debt-progress{max-width:190px}}
 @media(prefers-reduced-motion:reduce){.goal-progress-fill{transition:none}}
 
-</style>
-<style id="pulse-dark-no-white">
-html[data-theme="dark"]{
-  color-scheme:dark!important;
-  --bg:#141b19!important;--surface:#1d2723!important;--ink:#cbd5cd!important;
-  --muted:#8d9b91!important;--line:#344139!important;--green:#536f5e!important;
-  --green2:#718b78!important;--mint:#293a30!important;--red:#b77e73!important;
-  --shadow:0 4px 18px #0005!important;
-}
-html[data-theme="dark"] body,
-html[data-theme="dark"] .app,
-html[data-theme="dark"] .main{background:#141b19!important;color:#cbd5cd!important}
-html[data-theme="dark"] .side,
-html[data-theme="dark"] .mobilebar,
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .dashboard-card,
-html[data-theme="dark"] .stat,
-html[data-theme="dark"] .modal,
-html[data-theme="dark"] .assistant-panel,
-html[data-theme="dark"] .assistant-head,
-html[data-theme="dark"] .assistant-compose,
-html[data-theme="dark"] .debt-card-sheet,
-html[data-theme="dark"] .more-link,
-html[data-theme="dark"] .settings-info-card,
-html[data-theme="dark"] .settings-link{
-  background:#1d2723!important;color:#cbd5cd!important;border-color:#344139!important;
-}
-html[data-theme="dark"] .top,
-html[data-theme="dark"] .dashboard-month,
-html[data-theme="dark"] .item,
-html[data-theme="dark"] .settings-row,
-html[data-theme="dark"] .category-line,
-html[data-theme="dark"] .insight-row{border-color:#344139!important}
-html[data-theme="dark"] .hero,
-html[data-theme="dark"] .dashboard-balance{background:#293d33!important;color:#cbd5cd!important}
-html[data-theme="dark"] .hero *,
-html[data-theme="dark"] .dashboard-balance *{color:#cbd5cd!important}
-html[data-theme="dark"] .hero small,
-html[data-theme="dark"] .balance-label,
-html[data-theme="dark"] .balance-details span,
-html[data-theme="dark"] .balance-main p{color:#a7b7aa!important}
-html[data-theme="dark"] .primary,
-html[data-theme="dark"] .assistant-fab,
-html[data-theme="dark"] .ai-msg.user,
-html[data-theme="dark"] .toast,
-html[data-theme="dark"] .logo{
-  background:#465f50!important;color:#cbd5cd!important;border-color:#536b59!important;
-}
-html[data-theme="dark"] .soft,
-html[data-theme="dark"] .ai-msg-action,
-html[data-theme="dark"] .assistant-avatar,
-html[data-theme="dark"] .ai-starters button{background:#2b3c32!important;color:#b9c9bb!important;border-color:#405044!important}
-html[data-theme="dark"] .outline,
-html[data-theme="dark"] .ai-welcome,
-html[data-theme="dark"] .ai-msg.bot,
-html[data-theme="dark"] .assistant-answer,
-html[data-theme="dark"] .assistant-messages{background:#222e28!important;color:#c5d0c7!important;border-color:#3a4940!important}
-html[data-theme="dark"] .toolbar input,
-html[data-theme="dark"] .toolbar select,
-html[data-theme="dark"] .field input,
-html[data-theme="dark"] .field select,
-html[data-theme="dark"] .field textarea,
-html[data-theme="dark"] .assistant-compose textarea,
-html[data-theme="dark"] .ai-icon-btn,
-html[data-theme="dark"] .analytics-toolbar select,
-html[data-theme="dark"] .settings-row select{
-  background:#202b25!important;color:#cbd5cd!important;border-color:#3a4940!important;
-}
-html[data-theme="dark"] .brand b,
-html[data-theme="dark"] .top h1,
-html[data-theme="dark"] .dashboard-greeting h2,
-html[data-theme="dark"] .dashboard-section-head h3,
-html[data-theme="dark"] .dashboard-card h3,
-html[data-theme="dark"] .month-metric b,
-html[data-theme="dark"] .overview-copy b,
-html[data-theme="dark"] .card h2,
-html[data-theme="dark"] .cardhead h2,
-html[data-theme="dark"] .itemmain b,
-html[data-theme="dark"] .value,
-html[data-theme="dark"] .settings-title h2,
-html[data-theme="dark"] .settings-row b,
-html[data-theme="dark"] .category-label b,
-html[data-theme="dark"] .category-line>strong,
-html[data-theme="dark"] .insight-row b,
-html[data-theme="dark"] .debt-card-sheet h2{color:#cbd5cd!important;text-shadow:none!important}
-html[data-theme="dark"] .brand small,
-html[data-theme="dark"] .date,
-html[data-theme="dark"] .muted,
-html[data-theme="dark"] .hint,
-html[data-theme="dark"] .itemmain small,
-html[data-theme="dark"] .stat small,
-html[data-theme="dark"] .settings-title p,
-html[data-theme="dark"] .settings-row small,
-html[data-theme="dark"] .settings-note,
-html[data-theme="dark"] .dashboard-card .cardhead p,
-html[data-theme="dark"] .month-metric span,
-html[data-theme="dark"] .page-context span,
-html[data-theme="dark"] .ai-disclaimer{color:#91a096!important}
-html[data-theme="dark"] .nav button,
-html[data-theme="dark"] .mobilebar button{color:#a7b5aa!important}
-html[data-theme="dark"] .nav button.active,
-html[data-theme="dark"] .mobilebar button.active{background:#2b3c32!important;color:#c1d0c2!important}
-html[data-theme="dark"] .nav button:hover,
-html[data-theme="dark"] .mobilebar button:hover{background:#29372f!important}
-html[data-theme="dark"] .table th,
-html[data-theme="dark"] .table td,
-html[data-theme="dark"] .overview-row,
-html[data-theme="dark"] .dashboard-month{border-color:#344139!important}
-html[data-theme="dark"] .table th{background:#25312b!important;color:#91a096!important}
-html[data-theme="dark"] .table td{background:transparent!important;color:#c0cbc2!important}
-html[data-theme="dark"] .table tr:hover td{background:#29372f!important}
-html[data-theme="dark"] .bar{background:#344139!important}
-html[data-theme="dark"] .bar i{background:#718b78!important}
-html[data-theme="dark"] .donut:before{background:#1d2723!important}
-html[data-theme="dark"] .privacy-status{background:#26382e!important}
-html[data-theme="dark"] .privacy-status b{color:#b9c9bb!important}
-html[data-theme="dark"] .mobilebar{background:#1b2520f5!important}
-html[data-theme="dark"] .ai-disclaimer{background:#202b25!important}
-html[data-theme="dark"] .logo{box-shadow:0 4px 14px #0004!important}
-html[data-theme="dark"] .debt-row:hover,
-html[data-theme="dark"] .nav button:hover,
-html[data-theme="dark"] .mobilebar button:hover{background:#29372f!important}
-html[data-theme="dark"] .debt-card-layer{background:#080e0bc9!important}
-html[data-theme="dark"] .debt-card-sheet .btn{color:#cbd5cd!important}
-html[data-theme="dark"] .debt-card-sheet .primary{background:#465f50!important}
-html[data-theme="dark"] .debt-card-sheet .debt-card-metric{background:#26332c!important;border-color:#39483e!important;color:#cbd5cd!important}
-html[data-theme="dark"] .debt-card-sheet .debt-card-metric span,
-html[data-theme="dark"] .debt-card-sheet .debt-card-kind,
-html[data-theme="dark"] .debt-card-sheet .hint{color:#9eada2!important}
-html[data-theme="dark"] .debt-card-sheet .debt-card-note label,
-html[data-theme="dark"] .debt-card-sheet .debt-card-top h2,
-html[data-theme="dark"] .debt-card-sheet .debt-card-metric b{color:#cbd5cd!important}
-html[data-theme="dark"] .debt-card-sheet textarea{background:#202b25!important;color:#cbd5cd!important;border-color:#3a4940!important}
-html[data-theme="dark"] .debt-card-sheet textarea::placeholder{color:#829187!important}
-html[data-theme="dark"] .debt-card-sheet .ai-icon-btn{background:#29372f!important;color:#b9c7bc!important;border-color:#3a4940!important}
-html[data-theme="dark"] .entry-layer,
-html[data-theme="dark"] .info-layer,
-html[data-theme="dark"] .feedback-layer{background:#080e0bd9!important}
-html[data-theme="dark"] .entry-card,
-html[data-theme="dark"] .info-sheet,
-html[data-theme="dark"] .feedback-sheet,
-html[data-theme="dark"] .action-confirm-card{background:#1d2723!important;color:#cbd5cd!important;border-color:#344139!important}
-html[data-theme="dark"] .entry-card-profile h2,
-html[data-theme="dark"] .entry-brand b,
-html[data-theme="dark"] .entry-consent-card b{color:#cbd5cd!important}
-html[data-theme="dark"] .settings-link-copy b,
-html[data-theme="dark"] .settings-link{color:#cbd5cd!important}
-html[data-theme="dark"] .settings-link-symbol{background:#2b3c32!important;color:#b9c9bb!important}
-html[data-theme="dark"] #page-operations .tablewrap,
-html[data-theme="dark"] #page-operations .table,
-html[data-theme="dark"] #page-operations .table thead,
-html[data-theme="dark"] #page-operations .table tbody,
-html[data-theme="dark"] #page-operations .table tr{background:#1d2723!important;color:#cbd5cd!important}
-html[data-theme="dark"] #page-more .more-link{background:#1d2723!important;color:#cbd5cd!important;border-color:#344139!important}
-html[data-theme="dark"] #page-more .more-link b{color:#cbd5cd!important}
-html[data-theme="dark"] #page-more .more-link p,
-html[data-theme="dark"] #page-more .more-link .hint{color:#91a096!important}
-</style>
-<style id="closed-debt-status">
-.debt-closed-status{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:5px 9px;border-radius:7px;background:#e8efe8;color:#526b57;font-size:10px;font-weight:700;letter-spacing:.01em}
-html[data-theme="dark"] .debt-closed-status{background:#304237;color:#b8cdbb}
-</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2040%2040'%3E%3Crect%20width%3D'40'%20height%3D'40'%20rx%3D'11'%20fill%3D'%23526e5d'%2F%3E%3Cpath%20d%3D'M5%2021h7l4-10%207%2019%205-13%203%204h4'%20fill%3D'none'%20stroke%3D'%23e7dfc9'%20stroke-width%3D'2.7'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2040%2040'%3E%3Crect%20width%3D'40'%20height%3D'40'%20rx%3D'11'%20fill%3D'%23526e5d'%2F%3E%3Cpath%20d%3D'M5%2021h7l4-10%207%2019%205-13%203%204h4'%20fill%3D'none'%20stroke%3D'%23e7dfc9'%20stroke-width%3D'2.7'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"><style id="unified-pulse-brand-mark">
-/* One consistent Pulse brand mark across splash, app headers and installed-app icons */
-.logo,.mobile-brand .logo{
-  background:linear-gradient(145deg,#526e5d 0%,#263c32 100%)!important;
-  color:#e7dfc9!important;
-  border:1px solid rgba(231,223,201,.24)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 14px rgba(0,0,0,.18)!important;
-}
-.logo svg,.mobile-brand .logo svg{
-  width:29px!important;height:29px!important;display:block;
-}
-.mobile-brand .logo svg{width:25px!important;height:25px!important}
-html[data-theme="dark"] .logo,html[data-theme="dark"] .mobile-brand .logo,
-html[data-theme="light"] .logo,html[data-theme="light"] .mobile-brand .logo{
-  background:linear-gradient(145deg,#526e5d 0%,#263c32 100%)!important;
-  color:#e7dfc9!important;
-}
-<style id="registration-brand-mark-match">
-/* Keep the registration brand mark identical to the loading-screen mark */
-.entry-brand-mark{
-  background:linear-gradient(145deg,#526e5d 0%,#263c32 100%)!important;
-  color:#e7dfc9!important;
-  border:1px solid rgba(231,223,201,.24)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 14px rgba(0,0,0,.18)!important;
-}
-.entry-brand-mark svg{width:29px!important;height:29px!important;display:block}
-html[data-theme="light"] .entry-brand-mark{
-  background:linear-gradient(145deg,#526e5d 0%,#263c32 100%)!important;
-  color:#e7dfc9!important;
-  border-color:rgba(231,223,201,.24)!important;
-}
-</style></style></head><body>
+
+/* Compact consent controls */
+.entry-consent-stack{gap:6px;margin:10px 0}
+.entry-consent-card{align-items:center;gap:9px;padding:8px 10px;border-radius:10px}
+.entry-consent-card input[type=checkbox]{width:17px;height:17px;flex-basis:17px;margin:0}
+.entry-consent-card span{gap:2px}
+.entry-consent-card b{font-size:10px;line-height:1.3}
+.entry-consent-card small{font-size:9px;line-height:1.3}
+.entry-required>i{display:none}
+.entry-newsletter-block{gap:6px}
+</style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
 <div><div class="navlabel">ПЛАНИРОВАНИЕ</div><nav class="nav"><button data-page="planning"><span>▦</span>Бюджеты и планы</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="goals"><span>◎</span>Финансовые цели</button><button data-page="bills"><span>◷</span>Обязательные платежи</button></nav></div>
@@ -1324,15 +845,14 @@ html[data-theme="light"] .entry-brand-mark{
 <div class="card analytics-card"><div class="analytics-head"><div><h2>Финансовый итог</h2><p>Краткая сводка за период</p></div></div><div id="insights" class="analytics-insights"></div></div>
 </div></section>
 <section class="page" id="page-planning"><div class="page-context"><b>Планируй заранее</b><span>Лимиты и обязательные расходы помогают держать месяц под контролем.</span></div><div class="grid2"><div class="card"><div class="cardhead"><h2>Лимиты расходов</h2><button class="btn soft" onclick="addBudget()">＋ Лимит</button></div><div id="budgetList"></div></div><div class="card"><h2>План месяца</h2><div id="monthPlan"></div></div></div></section>
-<section class="page" id="page-debts"><div class="page-context"><b>Контроль обязательств</b><span>Следи за остатками и отмечай погашения по каждому кредитору.</span></div><div class="stats"><div class="stat"><small>Осталось выплатить</small><b id="debtRemain">0 ₽</b></div><div class="stat"><small>Погашено</small><b id="debtPaid">0 ₽</b></div><div class="stat"><small>Активных долгов</small><b id="debtCount">0</b></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Текущие обязательства</h2><button class="btn soft" onclick="addDebt()">＋ Добавить долг</button></div><div id="debtList"></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Закрытые долги</h2><span class="hint" id="closedDebtCount">0</span></div><div id="closedDebtList"></div></div></section>
+<section class="page" id="page-debts"><div class="page-context"><b>Контроль обязательств</b><span>Следи за остатками и отмечай погашения по каждому кредитору.</span></div><div class="stats"><div class="stat"><small>Осталось выплатить</small><b id="debtRemain">0 ₽</b></div><div class="stat"><small>Погашено</small><b id="debtPaid">0 ₽</b></div><div class="stat"><small>Кредиторов</small><b id="debtCount">0</b></div></div><div class="card" style="margin-top:15px"><div class="cardhead"><h2>Обязательства</h2><button class="btn soft" onclick="addDebt()">＋ Добавить долг</button></div><div id="debtList"></div></div></section>
 <section class="page" id="page-goals"><div class="page-context"><b>Накопления с понятным прогрессом</b><span>Фиксируй цель, пополняй её и отслеживай путь к результату.</span></div><div class="card"><div class="cardhead"><h2>К чему идём</h2><button class="btn soft" onclick="addGoal()">＋ Новая цель</button></div><div id="goalList"></div></div></section>
 <section class="page" id="page-bills"><div class="page-context"><b>Регулярные платежи</b><span>Собери повторяющиеся расходы и даты в одном списке.</span></div><div class="card"><div class="cardhead"><h2>Регулярные расходы</h2><button class="btn soft" onclick="addBill()">＋ Добавить платёж</button></div><div id="billList"></div></div></section>
 <section class="page" id="page-settings">
 <div class="page-context"><b>Настройки Пульса</b><span>Настрой приложение под себя, управляй данными и контролируй их хранение.</span></div>
 <div class="settings-grid">
-<div class="card settings-card"><div class="settings-title"><span class="settings-icon">◉</span><div><h2>Профиль</h2><p>Как приложение обращается к тебе</p></div></div><div class="field"><label for="profileName">Имя или обращение</label><input id="profileName" maxlength="32" placeholder="Например, Алексей"></div><div class="settings-row"><div><b>Аккаунт</b><small id="authAccountEmail">Не подключён</small></div><span class="settings-status">Защищён</span></div><button class="btn primary settings-save" onclick="saveProfile()">Сохранить профиль</button><button class="btn outline settings-save" style="margin-top:8px" onclick="confirmAction('logout')">Выйти из аккаунта</button><p class="settings-note">Финансовые данные сохраняются в твоём аккаунте и останутся там после выхода.</p></div>
+<div class="card settings-card"><div class="settings-title"><span class="settings-icon">◉</span><div><h2>Профиль</h2><p>Как приложение обращается к тебе</p></div></div><div class="field"><label for="profileName">Имя или обращение</label><input id="profileName" maxlength="32" placeholder="Например, Алексей"></div><button class="btn primary settings-save" onclick="saveProfile()">Сохранить профиль</button><button class="btn outline settings-save" style="margin-top:8px" onclick="confirmAction('logout')">Выйти из профиля</button><p class="settings-note">Выход завершит локальный профиль, но не удалит финансовые записи на этом устройстве.</p></div>
 <div class="card settings-card"><div class="settings-title"><span class="settings-icon">◐</span><div><h2>Внешний вид</h2><p>Настрой визуальное оформление</p></div></div><div class="settings-row"><div><b>Цветовая тема</b><small>Светлая или тёмная поверхность</small></div><select id="themeSetting" onchange="setSetting('theme',this.value)"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div><div class="settings-row"><div><b>Компактный режим</b><small>Меньше отступов и более плотные списки</small></div><label class="switch"><input id="compactSetting" type="checkbox" onchange="setSetting('compact',this.checked)"><span></span></label></div><div class="settings-row"><div><b>Скрывать суммы</b><small>Размывать балансы и суммы на экране</small></div><label class="switch"><input id="hideAmountsSetting" type="checkbox" onchange="setSetting('hideAmounts',this.checked)"><span></span></label></div><div class="settings-row"><div><b>Уменьшить анимацию</b><small>Отключить плавные переходы интерфейса</small></div><label class="switch"><input id="reduceMotionSetting" type="checkbox" onchange="setSetting('reduceMotion',this.checked)"><span></span></label></div></div>
-<div class="card settings-card"><div class="settings-title"><span class="settings-icon">◫</span><div><h2>Категории расходов</h2><p>Выбирай готовые категории или добавляй свои</p></div></div><div id="expenseCategoryList"></div><button class="btn primary settings-save" onclick="addExpenseCategory()">＋ Создать категорию</button><p class="settings-note">Удаление пользовательской категории не удаляет операции, которые уже были к ней привязаны.</p></div>
 <div class="card settings-card"><div class="settings-title"><span class="settings-icon">⌁</span><div><h2>Помощник</h2><p>Параметры голосового общения</p></div></div><div class="settings-row"><div><b>Озвучивать ответы</b><small>Читать ответы вслух после отправки голосового запроса</small></div><label class="switch"><input id="voiceSetting" type="checkbox" onchange="setSetting('voiceReplies',this.checked)"><span></span></label></div><div class="settings-row"><div><b>Голос помощника</b><small>Спокойный женский голос с профессиональной подачей</small></div><select id="assistantVoiceSetting" onchange="setSetting('assistantVoice',this.value)" aria-label="Голос помощника"><option value="auto">Автоматически — женский</option></select></div><p class="settings-note">Голосовой ввод и озвучивание зависят от поддержки браузера и разрешения на микрофон.</p></div>
 <div class="card settings-card"><div class="settings-title"><span class="settings-icon">▤</span><div><h2>Данные и резервные копии</h2><p>Перенос и сохранность финансовой истории</p></div></div><div class="settings-actions"><button class="btn primary" onclick="exportData()">↓ Экспортировать данные</button><label class="btn outline import-label">↑ Импортировать копию<input id="importFile" type="file" accept="application/json" hidden></label></div><div class="settings-storage"><div><span>Записей об операциях</span><b id="settingsTxCount">0</b></div><div><span>Счетов</span><b id="settingsAccountCount">0</b></div><div><span>Размер данных</span><b id="settingsDataSize">—</b></div></div><p class="settings-note">Резервная копия содержит счета, операции, бюджеты, долги, цели, платежи и настройки.</p></div>
 <div class="card settings-card"><div class="settings-title"><span class="settings-icon">⌑</span><div><h2>Конфиденциальность</h2><p>Где хранятся твои финансовые данные</p></div></div><div class="privacy-status"><span class="privacy-dot"></span><div><b>Локальное хранение</b><small>Данные сохраняются в памяти браузера на этом устройстве.</small></div></div><p class="settings-note">Сейчас нет облачной синхронизации, банковских подключений или шифрования данных приложения. Не используй общий или чужой браузер для хранения чувствительной информации.</p></div>
@@ -1340,44 +860,9 @@ html[data-theme="light"] .entry-brand-mark{
 </div></section><section class="page" id="page-more"><div class="more-links"><button class="more-link" onclick="go('planning')"><b>Бюджеты и планы</b><p class="hint">Лимиты и план месяца</p></button><button class="more-link" onclick="go('analytics')"><b>Аналитика</b><p class="hint">Динамика доходов и расходов</p></button><button class="more-link" onclick="go('goals')"><b>Финансовые цели</b><p class="hint">Накопления и прогресс</p></button><button class="more-link" onclick="go('bills')"><b>Обязательные платежи</b><p class="hint">Регулярные расходы и даты</p></button><button class="more-link" onclick="go('settings')"><b>Настройки</b><p class="hint">Резервная копия и данные</p><span class="more-arrow">›</span></button><button class="more-link" onclick="openInfo('about')"><b>О приложении</b><p class="hint">Версия, возможности и документы</p><span class="more-arrow">›</span></button><button class="more-link" onclick="openFeedback()"><b>Обратная связь</b><p class="hint">Сообщить об ошибке или предложить идею</p><span class="more-arrow">›</span></button></div></section>
 <section class="page page-chat" id="page-assistant"><section class="assistant-panel" id="assistantPanel" aria-label="Финансовый помощник"><header class="assistant-head"><div class="assistant-avatar"><svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.75" width="6" height="11.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.25M8.5 21.25h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="assistant-head-copy"><b>Помощник</b><small>Голосом или сообщением — о твоих финансах</small></div><button class="ai-icon-btn" onclick="clearAIChat()" aria-label="Новый диалог">↻</button><button class="ai-icon-btn" onclick="currentPage==='assistant'?go('home'):toggleAssistant()" aria-label="Закрыть">×</button></header><div class="assistant-messages" id="aiMessages"><div class="ai-welcome"><b>Давай спокойно разберёмся с деньгами.</b>Спроси про остаток, расходы, долги, цели или платежи. Я покажу расчёт по данным Пульса.</div><div class="ai-starters"><button onclick="aiQuick('Сколько у меня сейчас свободных денег?')">Сколько свободно?</button><button onclick="aiQuick('Разбери мои расходы за месяц')">Куда уходят деньги?</button><button onclick="aiQuick('Помоги разобраться с долгами')">Что с долгами?</button><button onclick="aiQuick('Какие платежи скоро предстоят?')">Ближайшие платежи</button></div></div><div class="assistant-compose"><textarea id="aiQuestion" rows="1" placeholder="Напиши вопрос о своих финансах…"></textarea><div class="assistant-compose-row"><button class="ai-icon-btn" id="aiMic" onclick="assistantVoice()" aria-label="Голосовой ввод"><svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.75" width="6" height="11.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.25M8.5 21.25h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="hint">Enter — отправить</span><button class="btn primary" onclick="askAssistant()">Отправить</button></div><div class="ai-voice-status" id="aiVoiceStatus" aria-live="polite">Готова помочь. Можно написать или нажать на микрофон.</div></div><div class="ai-disclaimer">Ответы рассчитаны по данным, сохранённым в этом браузере. Это локальный помощник, не подключённая языковая модель. Операции выполняются только после твоего подтверждения.</div></section></section></main><nav class="mobilebar"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="assistant"><span>◉</span>Чат</button><button data-page="more"><span>•••</span>Ещё</button></nav></div>
 <button class="assistant-fab" id="assistantFab" aria-label="Начать голосовой разговор"><svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.75" width="6" height="11.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.25M8.5 21.25h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="modalbg" id="modal"><form class="modal" id="modalForm"><h2 id="modalTitle"></h2><div id="modalFields"></div><div class="modalfoot"><button type="button" class="btn outline" onclick="closeModal()">Отмена</button><button class="btn primary">Сохранить</button></div></form></div><div class="entry-splash" id="entrySplash"><div class="splash-mark" role="img" aria-label="Знак Пульса"><svg viewBox='0 0 40 40' aria-hidden='true'><path d='M5 21h7l4-10 7 19 5-13 3 4h4' fill='none' stroke='currentColor' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></svg></div><b>Пульс</b><span>небанк</span></div><div class="entry-layer" id="entryLayer"></div><div class="info-layer" id="infoLayer"><div class="info-sheet"><div class="info-head"><b id="infoTitle">О приложении</b><button class="ai-icon-btn" onclick="closeInfo()">×</button></div><div class="info-content" id="infoContent"></div></div></div><div class="feedback-layer" id="feedbackLayer"><div class="feedback-sheet"><div class="info-head"><b>Обратная связь</b><button class="ai-icon-btn" onclick="closeFeedback()">×</button></div><p class="settings-note">Сообщение не отправляется автоматически. Скопируй его и передай разработчику.</p><div class="field"><label for="feedbackType">Тема</label><select id="feedbackType"><option>Ошибка</option><option>Предложение</option><option>Вопрос</option><option>Другое</option></select></div><div class="field"><label for="feedbackText">Сообщение</label><textarea id="feedbackText" rows="5" maxlength="3000" placeholder="Опиши ситуацию или идею"></textarea></div><div class="settings-actions"><button class="btn primary" onclick="copyFeedback()">Скопировать обращение</button></div></div></div><div class="action-confirm" id="actionConfirm" aria-hidden="true"><div class="action-confirm-card" role="dialog" aria-modal="true" aria-labelledby="actionConfirmTitle"><div class="action-confirm-mark" id="actionConfirmMark">!</div><h2 id="actionConfirmTitle">Подтвердить действие</h2><p id="actionConfirmText"></p><div class="action-confirm-actions"><button class="btn outline" onclick="closeActionConfirm()">Отмена</button><button class="btn danger" id="actionConfirmAccept">Продолжить</button></div></div></div><div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-.pulse-auth-card{max-width:430px;width:min(100%,430px);padding:30px 28px 25px}.pulse-auth-card #pulseAuthTitle{margin-top:5px}.pulse-auth-card .entry-lead{max-width:340px;line-height:1.55}.pulse-auth-provider,.pulse-auth-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin:8px 0}.pulse-auth-provider{background:var(--surface);color:var(--ink);border-color:var(--line)}.pulse-auth-card #telegramCodeArea{display:grid;gap:9px;margin-top:12px}.pulse-auth-card #telegramCodeArea[hidden]{display:none}.pulse-auth-card #telegramLoginCode{text-align:center;font-size:19px;font-weight:700;letter-spacing:.34em;font-variant-numeric:tabular-nums;padding-left:calc(12px + .34em)}.pulse-auth-card #telegramVerifyButton{margin:2px 0 0;min-height:48px}.pulse-auth-resend{display:block;width:max-content;max-width:100%;margin:2px auto 0;padding:5px 8px;border:0!important;outline:0;background:transparent!important;box-shadow:none!important;color:var(--muted);font-family:inherit;font-size:11px;font-weight:500;line-height:1.4;cursor:pointer;min-height:28px}.pulse-auth-resend:not(:disabled){color:var(--accent);cursor:pointer}.pulse-auth-resend:disabled{opacity:.55;cursor:default}.pulse-auth-card #telegramLoginStatus{margin:4px 0 0!important;text-align:center;min-height:14px}.pulse-auth-card #telegramLoginButton[hidden]{display:none}.pulse-google-mark,.pulse-yandex-mark{font-size:17px;font-weight:800}.pulse-google-mark{color:#4285f4}.pulse-yandex-mark{color:#e33b35}.pulse-auth-separator{display:flex;align-items:center;gap:10px;margin:17px 0;color:var(--muted);font-size:11px}.pulse-auth-separator:before,.pulse-auth-separator:after{content:'';height:1px;background:var(--line);flex:1}.pulse-auth-error{display:none;margin:10px 0;padding:10px 12px;border-radius:9px;background:#f8e9e7;color:#9c4d46;font-size:11px;line-height:1.5}.pulse-auth-error.show{display:block}.pulse-auth-error.success{background:#e8f0e9;color:#486b51}.pulse-auth-back{width:100%;margin-top:8px}.pulse-auth-telegram{background:#229ed9!important;color:#fff!important;border-color:#229ed9!important}.pulse-auth-submit:disabled{opacity:.6;cursor:wait}.pulse-auth-card .entry-footnote{margin-top:13px}
-html[data-theme=dark] .pulse-auth-error{background:#3a2928;color:#c99a91}html[data-theme=dark] .pulse-auth-error.success{background:#29382f;color:#a8bea9}
-
-.entry-consent-stack{display:grid;gap:9px;margin:14px 0 12px}
-.entry-consent-card{cursor:pointer;transition:border-color .18s,background .18s}
-.entry-consent-card:has(input:checked){border-color:#718d72;background:#26352c}
-.entry-consent-card input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:#91ad91;cursor:pointer;flex:0 0 19px;width:19px;height:19px;margin:1px 0 0}
-.entry-consent-card span{flex:1}
-.entry-consent-card i{font-style:normal;font-size:8px;letter-spacing:.04em;color:#c9d6bd;white-space:nowrap;margin-left:auto}
-.entry-newsletter-block{display:grid;gap:8px}
-.entry-email-field[hidden]{display:none}
-.entry-email-field input{width:100%}
-.entry-consent-stack .entry-consent-card a{color:#d8c49a;text-decoration:underline;text-underline-offset:2px}
-html[data-theme=light] .entry-consent-card{background:#f7f9f5;border-color:#e0e8df}
-html[data-theme=light] .entry-consent-card:has(input:checked){background:#edf4ec;border-color:#789579}
-html[data-theme=light] .entry-consent-card b{color:#30463a}
-html[data-theme=light] .entry-consent-card small{color:#65756a}
-
-/* Compact consent controls */
-.entry-consent-stack{gap:6px;margin:10px 0}
-.entry-consent-card{align-items:center;gap:9px;padding:8px 10px;border-radius:10px}
-.entry-consent-card input[type=checkbox]{width:17px;height:17px;flex-basis:17px;margin:0}
-.entry-consent-card span{gap:2px}
-.entry-consent-card b{font-size:10px;line-height:1.3}
-.entry-consent-card small{font-size:9px;line-height:1.3}
-.entry-required>i{display:none}
-.entry-newsletter-block{gap:6px}
-</style>
 <script>
-const PULSE_SUPABASE_URL='https://btwenvvcnzgfuwymoxun.supabase.co';
-const PULSE_SUPABASE_KEY='sb_publishable_bAqsO-GetoG2yl6f6nvRhg_0NpMcFWX';
-const pulseClient=window.supabase.createClient(PULSE_SUPABASE_URL,PULSE_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const KEY='pulse-preview-v2';
 const defaults={settings:{profileName:'',theme:'dark',compact:false,voiceReplies:false,hideAmounts:false,reduceMotion:false},accounts:[{id:1,name:'Наличные',type:'cash',balance:0},{id:2,name:'Основная карта',type:'card',balance:0}],tx:[],budgets:[],debts:[],goals:[],bills:[]};
-const defaultExpenseCategories=['Продукты','Кафе и рестораны','Доставка еды','Жильё','Коммунальные услуги','Аренда','Транспорт','Такси','Общественный транспорт','Автомобиль','Топливо','Здоровье','Аптека','Спорт и фитнес','Связь','Интернет','Подписки','Одежда и обувь','Красота и уход','Дом и быт','Техника','Образование','Развлечения','Кино и мероприятия','Путешествия','Подарки','Животные','Дети','Налоги и сборы','Банковские комиссии','Накопления','Погашение долга','Другое'];
-function getExpenseCategories(){let categories=[...new Set([...defaultExpenseCategories,...(Array.isArray(db.expenseCategories)?db.expenseCategories:[])])],usage={};(db.tx||[]).filter(x=>x.type==='expense').forEach(x=>{let name=String(x.category||'').trim();if(name)usage[name]=(usage[name]||0)+1});return categories.map((name,index)=>({name,index,count:usage[name]||0})).sort((a,b)=>b.count-a.count||a.index-b.index).map(x=>x.name)}
 function validDB(v){return !!v&&typeof v==='object'&&['accounts','tx','budgets','debts','goals','bills'].every(k=>Array.isArray(v[k]))&&v.accounts.every(a=>a&&Number.isFinite(Number(a.id))&&typeof a.name==='string'&&Number.isFinite(Number(a.balance)))&&v.tx.every(t=>t&&Number.isFinite(Number(t.id))&&['income','expense','transfer'].includes(t.type)&&Number.isFinite(Number(t.amount))&&Number(t.amount)>0)}
 let db;try{let stored=JSON.parse(localStorage.getItem(KEY)||'null');db=stored&&validDB({...defaults,...stored})?{...defaults,...stored}:{...defaults,accounts:defaults.accounts.map(a=>({...a}))}}catch(e){db={...defaults,settings:{...defaults.settings},accounts:defaults.accounts.map(a=>({...a}))}}
 let modalHandler=null,currentPage='home';
@@ -1393,7 +878,7 @@ function closeModal(){$('modal').classList.remove('open')}
 $('modalForm').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));let ok=modalHandler?modalHandler(v):true;if(ok===false)return;closeModal();render()};
 function txName(x){return x.note||x.category||'Операция'}
 function txRow(x){return '<div class="item"><div class="itemmain"><b>'+esc(txName(x))+'</b><small>'+esc(x.category||'')+' · '+new Date(x.date).toLocaleDateString('ru-RU')+(x.type==='transfer'?' · перевод на '+esc(account(x.toAccount)?.name||'счёт'):'')+'</small></div><div class="value">'+(x.type==='income'?'+':x.type==='expense'?'−':'↔ ')+fmt(x.amount)+'</div></div>'}
-function render(){renderSettings();let t=monthTx(),inc=sum(t.filter(x=>x.type==='income')),out=sum(t.filter(x=>x.type==='expense'));$('available').textContent=fmt(free());$('totalBalance').textContent=fmt(allBalance());$('homeIncome').textContent=fmt(inc);$('homeExpense').textContent=fmt(out);$('reserved').textContent=fmt(reserved());$('totalDebt').textContent=fmt(sum(db.debts.filter(x=>num(x.remaining)>0).map(x=>({amount:x.remaining}))));$('goalTotal').textContent=fmt(sum(db.goals.map(x=>({amount:Math.max(0,x.target-x.saved)}))));$('billTotal').textContent=fmt(reserved());$('recentTx').innerHTML=db.tx.length?db.tx.slice().sort((a,b)=>b.id-a.id).slice(0,5).map(txRow).join(''):'<div class="empty">Операций пока нет.</div>';$('homeAccounts').innerHTML=db.accounts.map(a=>'<div class="item"><div class="itemmain"><b>'+esc(a.name)+'</b><small>'+esc(a.type)+'</small></div><div class="value">'+fmt(a.balance)+'</div></div>').join('');$('homeDebts').innerHTML=db.debts.filter(x=>num(x.remaining)>0).length?db.debts.filter(x=>num(x.remaining)>0).slice(0,4).map(x=>debtRow(x,false)).join(''):'<div class="empty">Текущих долгов нет.</div>';$('upcoming').innerHTML=db.bills.filter(b=>b.active!==false).slice(0,3).map(b=>'<div class="item"><div class="itemmain"><b>'+esc(b.name)+'</b><small>До '+esc(b.day||'—')+' числа</small></div><div class="value">'+fmt(b.amount)+'</div></div>').join('');renderOperations();renderAccounts();renderAnalytics();renderPlanning();renderDebts();renderGoals();renderBills();save()}
+function render(){renderSettings();let t=monthTx(),inc=sum(t.filter(x=>x.type==='income')),out=sum(t.filter(x=>x.type==='expense'));$('available').textContent=fmt(free());$('totalBalance').textContent=fmt(allBalance());$('homeIncome').textContent=fmt(inc);$('homeExpense').textContent=fmt(out);$('reserved').textContent=fmt(reserved());$('totalDebt').textContent=fmt(sum(db.debts.map(x=>({amount:x.remaining}))));$('goalTotal').textContent=fmt(sum(db.goals.map(x=>({amount:Math.max(0,x.target-x.saved)}))));$('billTotal').textContent=fmt(reserved());$('recentTx').innerHTML=db.tx.length?db.tx.slice().sort((a,b)=>b.id-a.id).slice(0,5).map(txRow).join(''):'<div class="empty">Операций пока нет.</div>';$('homeAccounts').innerHTML=db.accounts.map(a=>'<div class="item"><div class="itemmain"><b>'+esc(a.name)+'</b><small>'+esc(a.type)+'</small></div><div class="value">'+fmt(a.balance)+'</div></div>').join('');$('homeDebts').innerHTML=db.debts.length?db.debts.slice(0,4).map(debtRow).join(''):'<div class="empty">Долгов пока нет.</div>';$('upcoming').innerHTML=db.bills.filter(b=>b.active!==false).slice(0,3).map(b=>'<div class="item"><div class="itemmain"><b>'+esc(b.name)+'</b><small>До '+esc(b.day||'—')+' числа</small></div><div class="value">'+fmt(b.amount)+'</div></div>').join('');renderOperations();renderAccounts();renderAnalytics();renderPlanning();renderDebts();renderGoals();renderBills();save()}
 function renderOperations(){let q=$('txSearch').value.toLowerCase(),f=$('txFilter').value;let a=db.tx.slice().sort((x,y)=>y.id-x.id).filter(x=>(f==='all'||x.type===f)&&(txName(x)+' '+x.category).toLowerCase().includes(q));$('txTable').innerHTML=a.length?a.map(x=>'<tr><td>'+esc(txName(x))+'</td><td>'+esc(x.category||'—')+'</td><td>'+esc(account(x.account)?.name||'—')+'</td><td>'+new Date(x.date).toLocaleDateString('ru-RU')+'</td><td>'+fmt(x.amount)+'</td><td><button class="btn outline" onclick="deleteTx('+x.id+')">Удалить</button></td></tr>').join(''):'<tr><td colspan="6" class="empty">Операций нет</td></tr>'}
 function renderAccounts(){$('accountsSum').textContent=fmt(allBalance());$('accountsFree').textContent=fmt(free());$('accountsCount').textContent=db.accounts.length;$('accountList').innerHTML=db.accounts.map(a=>'<div class="item"><div class="itemmain"><b>'+esc(a.name)+'</b><small>'+esc(a.type)+'</small></div><div class="value">'+fmt(a.balance)+' <button class="btn outline" onclick="editAccount('+a.id+')">Изменить</button></div></div>').join('')}
 function renderAnalytics(){
@@ -1416,16 +901,16 @@ $('incomeCategories').innerHTML=ia.length?ia.map(([k,v])=>'<div class="category-
 }
 
 function renderPlanning(){let spentBy={};monthTx().filter(x=>x.type==='expense').forEach(x=>spentBy[x.category||'Другое']=(spentBy[x.category||'Другое']||0)+num(x.amount));$('budgetList').innerHTML=db.budgets.length?db.budgets.map(b=>{let spent=spentBy[b.category]||0,pct=b.limit?Math.min(100,spent/b.limit*100):0;return '<div class="item"><div class="itemmain"><b>'+esc(b.category)+'</b><small>Потрачено '+fmt(spent)+' из '+fmt(b.limit)+' · осталось '+fmt(b.limit-spent)+'</small><div class="bar"><i style="width:'+pct+'%;background:'+(spent>b.limit?'#b65e55':'#7fa18f')+'"></i></div></div><button class="btn outline" onclick="removeItem(\'budgets\','+b.id+')">Удалить</button></div>'}).join(''):'<div class="empty">Лимиты не заданы.</div>';$('monthPlan').innerHTML='<div class="item"><div class="itemmain"><b>Обязательные платежи</b></div><div class="value">'+fmt(sum(db.bills.filter(x=>x.active!==false)))+'</div></div><div class="item"><div class="itemmain"><b>Взносы в цели</b></div><div class="value">'+fmt(sum(db.goals.map(x=>({amount:x.monthly||0}))))+'</div></div><div class="item"><div class="itemmain"><b>Свободно</b></div><div class="value">'+fmt(free())+'</div></div>'}
-function debtRow(d,closed=false){let paid=Math.max(0,num(d.paid)),remaining=Math.max(0,num(d.remaining)),total=paid+remaining,pct=total?Math.min(100,Math.round(paid/total*100)):(closed?100:0);return '<div class="item debt-row" role="button" tabindex="0" onclick="openDebtCard('+d.id+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openDebtCard('+d.id+')}" aria-label="Открыть карточку '+(closed?'закрытого ':'')+'долга '+esc(d.name)+'"><div class="itemmain"><b>'+esc(d.name)+'</b><small>'+esc(d.kind||'Долг')+(d.comment?' · Есть заметка':'')+'</small><div class="debt-progress"><div class="debt-progress-track"><i class="debt-progress-fill" style="width:'+pct+'%"></i></div><div class="debt-progress-label"><span>Погашено '+pct+'%</span><span>'+fmt(paid)+' из '+fmt(total)+'</span></div></div></div>'+(closed?'<span class="debt-closed-status">Закрыт</span>':'<div class="value">'+fmt(d.remaining)+'<div><button class="btn soft" onclick="event.stopPropagation();payDebt('+d.id+')">Погасить</button> <button class="btn outline" onclick="event.stopPropagation();removeItem(\'debts\','+d.id+')">×</button></div></div>')+'</div>'}
-let activeDebtCardId=null;function openDebtCard(id){let d=db.debts.find(x=>x.id===id);if(!d)return;activeDebtCardId=id;$('debtCardTitle').textContent=d.name;$('debtCardKind').textContent=d.kind||'Долг';$('debtCardRemaining').textContent=fmt(d.remaining);$('debtCardPaid').textContent=fmt(d.paid||0);$('debtCardComment').value=d.comment||'';$('debtCardPayButton').style.display=num(d.remaining)>0?'':'none';$('debtCardLayer').classList.add('open');$('debtCardLayer').setAttribute('aria-hidden','false')}function closeDebtCard(){activeDebtCardId=null;$('debtCardLayer').classList.remove('open');$('debtCardLayer').setAttribute('aria-hidden','true')}function saveDebtComment(){let d=db.debts.find(x=>x.id===activeDebtCardId);if(!d)return;d.comment=$('debtCardComment').value.trim();save();renderDebts();$('homeDebts').innerHTML=db.debts.filter(x=>num(x.remaining)>0).length?db.debts.filter(x=>num(x.remaining)>0).slice(0,4).map(x=>debtRow(x,false)).join(''):'<div class="empty">Текущих долгов нет.</div>';closeDebtCard();toast('Заметка сохранена')}function payDebtFromCard(){let id=activeDebtCardId;if(!id)return;closeDebtCard();payDebt(id)}function renderDebts(){let active=db.debts.filter(x=>num(x.remaining)>0),closed=db.debts.filter(x=>num(x.remaining)<=0);$('debtRemain').textContent=fmt(sum(active.map(x=>({amount:x.remaining}))));$('debtPaid').textContent=fmt(sum(db.debts.map(x=>({amount:x.paid||0}))));$('debtCount').textContent=active.length;$('debtList').innerHTML=active.length?active.map(x=>debtRow(x,false)).join(''):'<div class="empty">Текущих долгов нет.</div>';$('closedDebtCount').textContent=closed.length+' '+(closed.length===1?'долг':closed.length>=2&&closed.length<=4?'долга':'долгов');$('closedDebtList').innerHTML=closed.length?closed.map(x=>debtRow(x,true)).join(''):'<div class="empty">Закрытые долги появятся здесь после полного погашения.</div>'}
+function debtRow(d){let paid=Math.max(0,num(d.paid)),remaining=Math.max(0,num(d.remaining)),total=paid+remaining,pct=total?Math.min(100,Math.round(paid/total*100)):0;return '<div class="item"><div class="itemmain"><b>'+esc(d.name)+'</b><small>'+esc(d.kind||'Долг')+'</small><div class="debt-progress"><div class="debt-progress-track"><i class="debt-progress-fill" style="width:'+pct+'%"></i></div><div class="debt-progress-label"><span>Погашено '+pct+'%</span><span>'+fmt(paid)+' из '+fmt(total)+'</span></div></div></div><div class="value">'+fmt(d.remaining)+'<div><button class="btn soft" onclick="payDebt('+d.id+')">Погасить</button> <button class="btn outline" onclick="removeItem(\'debts\','+d.id+')">×</button></div></div></div>'}
+function renderDebts(){$('debtRemain').textContent=fmt(sum(db.debts.map(x=>({amount:x.remaining}))));$('debtPaid').textContent=fmt(sum(db.debts.map(x=>({amount:x.paid||0}))));$('debtCount').textContent=db.debts.length;$('debtList').innerHTML=db.debts.length?db.debts.map(debtRow).join(''):'<div class="empty">Долгов пока нет.</div>'}
 function renderGoals(){$('goalList').innerHTML=db.goals.length?db.goals.map(g=>{let target=Math.max(0,num(g.target)),saved=Math.max(0,num(g.saved)),pct=target?Math.min(100,Math.round(saved/target*100)):0;return '<div class="goal-progress-card"><div class="goal-progress-main"><div class="goal-progress-top"><b>'+esc(g.name)+'</b><span class="goal-progress-percent">'+pct+'%</span></div><div class="goal-progress-meta">'+fmt(saved)+' из '+fmt(target)+' · план '+fmt(g.monthly||0)+'/мес.</div><div class="goal-progress-track"><i class="goal-progress-fill" style="width:'+pct+'%"></i></div></div><div class="goal-progress-actions"><button class="btn soft" onclick="contribute('+g.id+')">Внести</button><button class="btn outline" aria-label="Удалить цель '+esc(g.name)+'" onclick="removeItem(\'goals\','+g.id+')">×</button></div></div>'}).join(''):'<div class="empty">Целей пока нет.</div>'}
 function renderBills(){$('billList').innerHTML=db.bills.length?db.bills.map(b=>'<div class="item"><div class="itemmain"><b>'+esc(b.name)+'</b><small>Ежемесячно · '+(b.active===false?'выключен':'активен')+'</small></div><div class="value">'+fmt(b.amount)+'<div><button class="btn soft" onclick="toggleBill('+b.id+')">'+(b.active===false?'Включить':'Отключить')+'</button><button class="btn outline" onclick="removeItem(\'bills\','+b.id+')">×</button></div></div></div>').join(''):'<div class="empty">Платежей пока нет.</div>'}
-function openTx(type){if(!db.accounts.length){toast('Сначала создай счёт');return}let opts=db.accounts.map(a=>({value:a.id,label:a.name}));let fields=[{name:'amount',label:'Сумма, ₽',type:'number',min:0.01,step:'0.01'},{name:'category',label:'Категория',options:(type==='income'?['Зарплата','Подработка','Подарок','Возврат','Другое']:type==='transfer'?['Перевод между своими счетами']:getExpenseCategories()).map(x=>({value:x,label:x}))},{name:'note',label:'Комментарий',required:false},{name:'account',label:type==='transfer'?'Откуда':'Счёт',options:opts}];if(type==='transfer')fields.push({name:'toAccount',label:'Куда',options:opts});fields.push({name:'date',label:'Дата',type:'date'});openModal(type==='income'?'Новый доход':type==='transfer'?'Перевод между счетами':'Новый расход',fields,v=>{let n=num(v.amount),a=account(v.account),to=type==='transfer'?account(v.toAccount):null,debt=type==='expense'&&v.category==='Погашение долга'?db.debts.find(x=>String(x.id)===String(v.debtId)&&num(x.remaining)>0):null;if(!a||n<=0){toast('Проверь сумму и счёт');return false}if(type==='transfer'&&(!to||to.id===a.id)){toast('Выбери другой счёт для перевода');return false}if(type==='expense'&&v.category==='Погашение долга'){if(!debt){toast('Выбери долг для погашения');return false}if(n>num(debt.remaining)){toast('Сумма превышает остаток выбранного долга');return false}debt.remaining=Math.max(0,Math.round((num(debt.remaining)-n)*100)/100);debt.paid=(debt.paid||0)+n}if(type==='transfer'){a.balance-=n;to.balance+=n}else a.balance+=type==='income'?n:-n;db.tx.push({id:Date.now(),type,amount:n,category:v.category,note:type==='expense'&&v.category==='Погашение долга'?debt.name:v.note,date:v.date?new Date(v.date+'T12:00:00').toISOString():new Date().toISOString(),account:a.id,toAccount:to?.id||null,...(debt?{linkedType:'debt',linkedId:debt.id}:{})});toast(type==='transfer'?'Перевод выполнен':'Операция добавлена')});if(type==='expense'){let categorySelect=$('modalFields').querySelector('select[name="category"]');let updateDebtField=()=>{let existing=$('modalFields').querySelector('[data-debt-selector]');if(existing)existing.remove();if(categorySelect.value!=='Погашение долга')return;let wrap=document.createElement('div');wrap.className='field';wrap.dataset.debtSelector='1';let label=document.createElement('label');label.textContent='Какой долг погашаешь?';label.htmlFor='txDebtId';let select=document.createElement('select');select.name='debtId';select.id='txDebtId';select.required=true;let active=db.debts.filter(d=>num(d.remaining)>0);if(active.length){active.forEach(d=>{let option=document.createElement('option');option.value=d.id;option.textContent=d.name+' · осталось '+fmt(d.remaining);select.appendChild(option)})}else{let option=document.createElement('option');option.value='';option.textContent='Нет активных долгов';select.appendChild(option);select.disabled=true}wrap.append(label,select);categorySelect.parentElement.insertAdjacentElement('afterend',wrap)};categorySelect.addEventListener('change',updateDebtField);updateDebtField()}}
+function openTx(type){if(!db.accounts.length){toast('Сначала создай счёт');return}let opts=db.accounts.map(a=>({value:a.id,label:a.name}));let fields=[{name:'amount',label:'Сумма, ₽',type:'number',min:0.01,step:'0.01'},{name:'category',label:'Категория',options:(type==='income'?['Зарплата','Подработка','Подарок','Возврат','Другое']:type==='transfer'?['Перевод между своими счетами']:['Продукты','Жильё','Транспорт','Кафе','Здоровье','Связь','Развлечения','Покупки','Другое']).map(x=>({value:x,label:x}))},{name:'note',label:'Комментарий',required:false},{name:'account',label:type==='transfer'?'Откуда':'Счёт',options:opts}];if(type==='transfer')fields.push({name:'toAccount',label:'Куда',options:opts});fields.push({name:'date',label:'Дата',type:'date'});openModal(type==='income'?'Новый доход':type==='transfer'?'Перевод между счетами':'Новый расход',fields,v=>{let n=num(v.amount),a=account(v.account),to=type==='transfer'?account(v.toAccount):null;if(!a||n<=0){toast('Проверь сумму и счёт');return false}if(type==='transfer'&&(!to||to.id===a.id)){toast('Выбери другой счёт для перевода');return false}if(type==='transfer'){a.balance-=n;to.balance+=n}else a.balance+=type==='income'?n:-n;db.tx.push({id:Date.now(),type,amount:n,category:v.category,note:v.note,date:v.date?new Date(v.date+'T12:00:00').toISOString():new Date().toISOString(),account:a.id,toAccount:to?.id||null});toast(type==='transfer'?'Перевод выполнен':'Операция добавлена')})}
 function addAccount(){openModal('Новый счёт',[{name:'name',label:'Название'},{name:'type',label:'Тип',options:[{value:'cash',label:'Наличные'},{value:'card',label:'Карта'},{value:'savings',label:'Накопительный'}]},{name:'balance',label:'Баланс, ₽',type:'number',step:'0.01'}],v=>db.accounts.push({id:Date.now(),name:v.name,type:v.type,balance:num(v.balance)}))}
 function editAccount(id){let a=account(id);openModal('Изменить счёт',[{name:'name',label:'Название',placeholder:a.name},{name:'balance',label:'Баланс, ₽',type:'number',step:'0.01',placeholder:a.balance}],v=>{a.name=v.name;a.balance=num(v.balance)})}
-function addBudget(){openModal('Новый лимит',[{name:'category',label:'Категория',options:getExpenseCategories().map(x=>({value:x,label:x}))},{name:'limit',label:'Лимит, ₽',type:'number',min:1}],v=>db.budgets.push({id:Date.now(),category:v.category,limit:num(v.limit)}))}
+function addBudget(){openModal('Новый лимит',[{name:'category',label:'Категория',options:['Продукты','Жильё','Транспорт','Кафе','Здоровье','Связь','Развлечения','Покупки','Другое'].map(x=>({value:x,label:x}))},{name:'limit',label:'Лимит, ₽',type:'number',min:1}],v=>db.budgets.push({id:Date.now(),category:v.category,limit:num(v.limit)}))}
 function addDebt(){openModal('Добавить долг',[{name:'name',label:'Кому должны'},{name:'kind',label:'Тип',options:['Коллекторы','Банк / МФО','Люди','Другое'].map(x=>({value:x,label:x}))},{name:'remaining',label:'Остаток, ₽',type:'number',min:0}],v=>db.debts.push({id:Date.now(),name:v.name,kind:v.kind,remaining:num(v.remaining),paid:0}))}
-function payDebt(id){let d=db.debts.find(x=>x.id===id);if(!d)return;openModal('Погашение долга',[{name:'amount',label:'Сумма, ₽',type:'number',min:0.01,step:'0.01'},{name:'account',label:'Списать со счёта',options:db.accounts.map(a=>({value:a.id,label:a.name}))}],v=>{let n=num(v.amount),a=account(v.account);if(!a||n<=0||n>d.remaining){toast('Сумма превышает остаток долга или неверна');return false}d.remaining=Math.max(0,Math.round((d.remaining-n)*100)/100);d.paid=(d.paid||0)+n;a.balance-=n;db.tx.push({id:Date.now(),type:'expense',amount:n,category:'Погашение долга',note:d.name,date:new Date().toISOString(),account:a.id,linkedType:'debt',linkedId:d.id});toast('Платёж по долгу записан')})}
+function payDebt(id){let d=db.debts.find(x=>x.id===id);if(!d)return;openModal('Погашение долга',[{name:'amount',label:'Сумма, ₽',type:'number',min:0.01,step:'0.01'},{name:'account',label:'Списать со счёта',options:db.accounts.map(a=>({value:a.id,label:a.name}))}],v=>{let n=num(v.amount),a=account(v.account);if(!a||n<=0||n>d.remaining){toast('Сумма превышает остаток долга или неверна');return false}d.remaining-=n;d.paid=(d.paid||0)+n;a.balance-=n;db.tx.push({id:Date.now(),type:'expense',amount:n,category:'Погашение долга',note:d.name,date:new Date().toISOString(),account:a.id,linkedType:'debt',linkedId:d.id});toast('Платёж по долгу записан')})}
 function addGoal(){openModal('Новая цель',[{name:'name',label:'Название'},{name:'target',label:'Целевая сумма, ₽',type:'number',min:1},{name:'saved',label:'Уже накоплено, ₽',type:'number',required:false},{name:'monthly',label:'Взнос в месяц, ₽',type:'number',required:false}],v=>db.goals.push({id:Date.now(),name:v.name,target:num(v.target),saved:num(v.saved),monthly:num(v.monthly)}))}
 function contribute(id){let g=db.goals.find(x=>x.id===id);if(!g)return;openModal('Взнос в цель',[{name:'amount',label:'Сумма, ₽',type:'number',min:0.01,step:'0.01'},{name:'account',label:'Списать со счёта',options:db.accounts.map(a=>({value:a.id,label:a.name}))}],v=>{let n=num(v.amount),a=account(v.account);if(!a||n<=0){toast('Проверь сумму и счёт');return false}g.saved+=n;a.balance-=n;db.tx.push({id:Date.now(),type:'expense',amount:n,category:'Накопления',note:g.name,date:new Date().toISOString(),account:a.id,linkedType:'goal',linkedId:g.id});toast('Взнос записан')})}
 function addBill(){openModal('Обязательный платёж',[{name:'name',label:'Название'},{name:'amount',label:'Сумма в месяц, ₽',type:'number',min:0.01,step:'0.01'},{name:'day',label:'Число месяца',type:'number',min:1}],v=>{let day=Math.min(31,Math.max(1,Math.floor(num(v.day))));db.bills.push({id:Date.now(),name:v.name,amount:num(v.amount),day,active:true})})}
@@ -1462,118 +947,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(currentPage==='a
 
 
 const ENTRY_KEY='pulse-entry-v2';
-function startEntryFlow(){setTimeout(async()=>{$('entrySplash').classList.add('hide');await initializePulseAuth()},450)}
-function showRegistration(message=''){let layer=$('entryLayer');layer.classList.add('open');layer.innerHTML="<div class='entry-card entry-card-profile pulse-auth-card'><div class='entry-brand'><div class='entry-brand-mark' role='img' aria-label='Знак Пульса'><svg viewBox='0 0 40 40' aria-hidden='true'><path d='M5 21h7l4-10 7 19 5-13 3 4h4' fill='none' stroke='currentColor' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></svg></div><div><b>Пульс</b><span>НЕБАНК · ЛИЧНЫЕ ФИНАНСЫ</span></div></div><div class='entry-kicker'>ЛИЧНЫЙ АККАУНТ</div><h2 id='pulseAuthTitle'>Войди или создай аккаунт</h2><p class='entry-lead' id='pulseAuthLead'>Твои финансы будут доступны на всех устройствах.</p><div class='pulse-auth-error' id='pulseAuthError' role='status'>"+esc(message)+"</div><div id='pulseAuthMethods'>"+(pulseTelegramInitData()?"<button class='btn primary pulse-auth-provider pulse-auth-telegram' id='telegramLoginButton' onclick='requestTelegramCode()'>Продолжить через Telegram</button><div id='telegramCodeArea' hidden>":"<div id='telegramWidgetMount' style='display:flex;justify-content:center;min-height:44px;margin:12px 0'></div><p class='entry-footnote' style='text-align:center'>Вход через твой аккаунт Telegram</p><div id='telegramCodeArea' hidden>")+"<div class='field'><label for='telegramLoginCode'>Шестизначный код из сообщения бота</label><input id='telegramLoginCode' type='text' inputmode='numeric' autocomplete='one-time-code' maxlength='6' placeholder='000000'></div><button class='btn primary pulse-auth-submit' id='telegramVerifyButton' onclick='verifyTelegramCode()'>Подтвердить и войти</button><button type='button' class='pulse-auth-resend' id='telegramResendButton' onclick='requestTelegramCode(true)' disabled>Отправить код повторно</button><p id='telegramLoginStatus' class='entry-footnote' aria-live='polite'></p></div>"+"<button class='btn outline pulse-auth-provider' onclick='pulseOAuth(&quot;google&quot;)'><span class='pulse-google-mark'>G</span> Продолжить с Google</button><button class='btn outline pulse-auth-provider' onclick='pulseOAuth(&quot;custom:yandex&quot;)'><span class='pulse-yandex-mark'>Я</span> Продолжить с Яндексом</button><div class='pulse-auth-separator'><span>или через почту</span></div><div class='field'><label for='pulseAuthEmail'>Электронная почта</label><input id='pulseAuthEmail' type='email' maxlength='254' autocomplete='email' placeholder='name@example.com'></div><button class='btn primary pulse-auth-submit' onclick='pulseSendCode()'>Получить код на почту</button></div><div id='pulseAuthCode' hidden><div class='field'><label for='pulseAuthToken'>Код из письма</label><input id='pulseAuthToken' inputmode='numeric' autocomplete='one-time-code' maxlength='8' placeholder='Введите код'></div><button class='btn primary pulse-auth-submit' onclick='pulseVerifyCode()'>Подтвердить и войти</button><button class='btn outline pulse-auth-back' onclick='pulseBackToEmail()'>Изменить почту</button></div><div class='entry-consent-stack' id='pulseConsentStack'><label class='entry-consent entry-consent-card entry-required'><input id='pulseTermsConsent' type='checkbox' onchange='updateRegistrationState()'><span><b>Принимаю Пользовательское соглашение</b><small><a href='#' data-doc='terms' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Пользовательское соглашение</a></small></span></label><label class='entry-consent entry-consent-card entry-required'><input id='pulsePersonalConsent' type='checkbox' onchange='updateRegistrationState()'><span><b>Согласен на обработку персональных данных</b><small><a href='#' data-doc='consent' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Согласие на обработку данных</a> · <a href='#' data-doc='privacy' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Конфиденциальность</a></small></span></label><div class='entry-newsletter-block'><label class='entry-consent entry-consent-card'><input id='pulseNewsletterConsent' type='checkbox' onchange='toggleNewsletterEmail()'><span><b>Хочу получать новости и предложения Пульса</b><small><a href='#' data-doc='newsletter' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Условия рассылки</a></small></span></label></div></div><button class='btn outline pulse-auth-submit' style='margin-top:12px;width:100%' onclick='pulseSkipRegistration()'>Продолжить без регистрации</button><p class='entry-footnote' style='text-align:center;margin-top:7px'>Временный режим · данные сохраняются только на этом устройстве</p><p class='entry-footnote'>Продолжая, ты создаёшь личный аккаунт. Данные финансового учёта сохраняются в защищённой базе и доступны только после входа в аккаунт.</p></div>";if(!pulseTelegramInitData())pulseMountTelegramWidget();updateRegistrationState();}
-function pulseSkipRegistration(){pulseUser=null;pulseLoadingUser='';$('entryLayer').classList.remove('open');render();go((db.settings||{}).startPage||'home');toast('Ты используешь Пульс без аккаунта. Данные хранятся только на устройстве')}
-function pulseTelegramInitData(){try{let tg=window.Telegram?.WebApp||window.parent?.Telegram?.WebApp;return tg?.initData||''}catch(e){return ''}}
-function pulseMountTelegramWidget(){
- const mount=$('telegramWidgetMount');if(!mount||mount.dataset.ready==='1')return;
- mount.dataset.ready='1';
- const script=document.createElement('script');
- script.async=true;script.src='https://telegram.org/js/telegram-widget.js?22';
- script.setAttribute('data-telegram-login','pulsnebankbot');
- script.setAttribute('data-size','large');
- script.setAttribute('data-radius','10');
- script.setAttribute('data-userpic','false');
- script.setAttribute('data-request-access','write');
- script.setAttribute('data-onauth','onTelegramAuth(user)');
- mount.appendChild(script);
-}
-async function onTelegramAuth(user){
- if(!pulseCollectConsent('telegram-widget'))return;
- const status=$('telegramLoginStatus');if(status)status.textContent='Подтверждаем аккаунт…';
- try{
-  const response=await fetch(PULSE_SUPABASE_URL+'/functions/v1/telegram-auth',{method:'POST',headers:{'Content-Type':'application/json','apikey':PULSE_SUPABASE_KEY},body:JSON.stringify({action:'widget_auth',user})});
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok||!result.hashed_token)throw new Error(result.error||'Не удалось подтвердить вход через Telegram.');
-  const {data,error}=await pulseClient.auth.verifyOtp({token_hash:result.hashed_token,type:'magiclink'});
-  if(error||!data?.session)throw error||new Error('Не удалось создать сессию.');
-  await handlePulseSession(data.session);
- }catch(e){console.error('Telegram widget login failed',e);if(status)status.textContent=e.message||'Ошибка авторизации.';pulseAuthMessage(e.message||'Не удалось войти через Telegram.')}
-}
-async function pulseTelegramAuthRequest(action,code){
- const initData=pulseTelegramInitData();
- if(!initData)throw new Error('Открой Пульс именно через Telegram Mini App.');
- const response=await fetch(PULSE_SUPABASE_URL+'/functions/v1/telegram-auth',{method:'POST',headers:{'Content-Type':'application/json','apikey':PULSE_SUPABASE_KEY},body:JSON.stringify({initData,action,code})});
- const result=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(result.error||'Ошибка авторизации');
- return result;
-}
-let pulseTelegramResendTimer=null;
-function pulseSetTelegramResendCooldown(seconds=45){
- const b=$('telegramResendButton');if(!b)return;
- if(pulseTelegramResendTimer)clearInterval(pulseTelegramResendTimer);
- let left=seconds;
- const tick=()=>{b.disabled=left>0;b.textContent=left>0?'Отправить код повторно · '+left+' сек.':'Отправить код повторно';if(left<=0&&pulseTelegramResendTimer){clearInterval(pulseTelegramResendTimer);pulseTelegramResendTimer=null;}};
- tick();pulseTelegramResendTimer=setInterval(()=>{left--;tick()},1000);
-}
-async function requestTelegramCode(isResend=false){
- if(!isResend&&!pulseCollectConsent('telegram-mini-app'))return;
- const b=$(isResend?'telegramResendButton':'telegramLoginButton'),status=$('telegramLoginStatus');
- if(b){b.disabled=true;b.textContent='Отправляем код…'}
- try{
-  const result=await pulseTelegramAuthRequest('send_code');
-  $('telegramCodeArea').hidden=false;
-  $('telegramLoginButton').hidden=true;
-  if(status)status.textContent=result.message||'Код отправлен в Telegram. Он действует 5 минут.';
-  if(!isResend)$('telegramLoginCode').focus();
-  pulseSetTelegramResendCooldown(45);
- }catch(e){if(status)status.textContent=e.message||'Не удалось отправить код.';pulseAuthMessage(e.message||'Не удалось отправить код.');if(b){b.disabled=false;b.textContent=isResend?'Отправить код повторно':'Продолжить через Telegram'}}
-}
-async function verifyTelegramCode(){
- const b=$('telegramVerifyButton'),status=$('telegramLoginStatus'),code=$('telegramLoginCode')?.value?.trim()||'';
- if(!/^\d{6}$/.test(code)){if(status)status.textContent='Введи шестизначный код из сообщения бота.';return}
- if(b){b.disabled=true;b.textContent='Проверяем…'}
- try{
-  const result=await pulseTelegramAuthRequest('verify_code',code);
-  if(!result.hashed_token)throw new Error('Сервер не подтвердил код.');
-  const {data,error}=await pulseClient.auth.verifyOtp({token_hash:result.hashed_token,type:'magiclink'});
-  if(error||!data?.session)throw error||new Error('Не удалось создать сессию');
-  await handlePulseSession(data.session);
- }catch(e){console.error('Telegram code login failed',e);if(status)status.textContent=e.message||'Не удалось войти. Проверь код.';pulseAuthMessage(e.message||'Ошибка авторизации');if(b){b.disabled=false;b.textContent='Подтвердить и войти'}}
-}
-function pulseAuthMessage(message,isError=true){let el=$('pulseAuthError');if(!el)return;el.textContent=message||'';el.classList.toggle('show',!!message);el.classList.toggle('success',!isError&&!!message)}
-function pulseBackToEmail(){$('pulseAuthMethods').hidden=false;$('pulseAuthCode').hidden=true;$('pulseAuthTitle').textContent='Войди или создай аккаунт';$('pulseAuthLead').textContent='Твои финансы будут доступны на всех устройствах.';pulseAuthMessage('')}
-async function pulseSendCode(){if(!pulseCollectConsent('email'))return;let email=$('pulseAuthEmail').value.trim().toLowerCase();if(!email||!$('pulseAuthEmail').checkValidity()){pulseAuthMessage('Введи корректный адрес электронной почты.');return}let b=document.querySelector('#pulseAuthMethods .pulse-auth-submit');b.disabled=true;b.textContent='Отправляем…';pulseAuthMessage('');let {error}=await pulseClient.auth.signInWithOtp({email,options:{shouldCreateUser:true}});b.disabled=false;b.textContent='Получить код на почту';if(error){pulseAuthMessage('Не удалось отправить письмо: '+error.message);return}$('pulseAuthMethods').hidden=true;$('pulseAuthCode').hidden=false;$('pulseAuthTitle').textContent='Проверь свою почту';$('pulseAuthLead').textContent='Мы отправили одноразовый код на '+email+'.';pulseAuthMessage('Письмо отправлено. Если код не пришёл, проверь папку «Спам».',false);$('pulseAuthToken').focus()}
-async function pulseVerifyCode(){let email=$('pulseAuthEmail').value.trim().toLowerCase(),token=$('pulseAuthToken').value.replace(/\s/g,'');if(!token){pulseAuthMessage('Введи код из письма.');return}let b=document.querySelector('#pulseAuthCode .pulse-auth-submit');b.disabled=true;b.textContent='Проверяем…';let {data,error}=await pulseClient.auth.verifyOtp({email,token,type:'email'});b.disabled=false;b.textContent='Подтвердить и войти';if(error){pulseAuthMessage('Код не подошёл или истёк. Запроси новый код.');return}if(data.session)await handlePulseSession(data.session)}
-async function pulseOAuth(provider){if(!pulseCollectConsent(provider))return;pulseAuthMessage('');let {error}=await pulseClient.auth.signInWithOAuth({provider,options:{redirectTo:location.origin}});if(error)pulseAuthMessage('Не удалось начать вход: '+error.message)}
-let pulseUser=null,pulseLoadingUser='',pulseSaveTimer=null;
-async function initializePulseAuth(){pulseClient.auth.onAuthStateChange((event,session)=>{if(session&&event==='SIGNED_IN')setTimeout(()=>handlePulseSession(session),0);if(event==='SIGNED_OUT'){pulseUser=null;showRegistration()}});let {data,error}=await pulseClient.auth.getSession();if(error){showRegistration('Не удалось проверить сессию. Попробуй обновить страницу.');return}if(data.session){await handlePulseSession(data.session);return}showRegistration()}
-async function handlePulseSession(session){let user=session.user;if(!user||pulseLoadingUser===user.id||pulseUser?.id===user.id)return;pulseLoadingUser=user.id;pulseAuthMessage('');try{await pulsePersistConsents(user);let {data,error}=await pulseClient.from('user_data').select('data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(data&&data.data&&validDB({...defaults,...data.data})){db={...defaults,...data.data,settings:{...defaults.settings,...(data.data.settings||{})}}}else{let local=null;try{local=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(local&&validDB({...defaults,...local})){db={...defaults,...local,settings:{...defaults.settings,...(local.settings||{})}}}else{db=JSON.parse(JSON.stringify(defaults))}let {error:saveError}=await pulseClient.from('user_data').upsert({user_id:user.id,data:db,updated_at:new Date().toISOString()});if(saveError)throw saveError}pulseUser=user;db.settings=db.settings||{};if(!db.settings.profileName)db.settings.profileName=user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'';save();render();$('entryLayer').classList.remove('open');if(!localStorage.getItem(ENTRY_KEY)){localStorage.setItem(ENTRY_KEY,'1');showTutorial(0)}else go((db.settings||{}).startPage||'home');toast('Аккаунт подключён')}catch(e){pulseLoadingUser='';showRegistration('Не удалось загрузить данные аккаунта. '+(e.message||'Попробуй ещё раз.'));return}pulseLoadingUser=''}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));if(pulseUser){clearTimeout(pulseSaveTimer);pulseSaveTimer=setTimeout(async()=>{let {error}=await pulseClient.from('user_data').upsert({user_id:pulseUser.id,data:db,updated_at:new Date().toISOString()});if(error)toast('Не удалось синхронизировать данные. Проверь соединение.');},700)}}
-
-const PULSE_CONSENT_VERSIONS={terms:'2026-12-23-v1',personal_data:'2026-12-23-v1',newsletter:'2026-12-23-v1'};
-function pulseCollectConsent(source){
- const terms=$('pulseTermsConsent'),personal=$('pulsePersonalConsent'),marketing=$('pulseNewsletterConsent');
- if(!terms?.checked){pulseAuthMessage('Для создания аккаунта нужно принять Пользовательское соглашение.');terms?.focus();return false}
- if(!personal?.checked){pulseAuthMessage('Отдельно подтверди согласие на обработку персональных данных.');personal?.focus();return false}
- const contact=null;
- const payload={source:String(source||'web'),terms:true,personal_data:true,newsletter:!!marketing?.checked,created_at:new Date().toISOString()};
- try{sessionStorage.setItem('pulse_pending_consents',JSON.stringify(payload))}catch(e){pulseAuthMessage('Не удалось сохранить выбор согласий. Разреши хранение данных сайта и попробуй снова.');return false}
- pulseAuthMessage('');return true;
-}
+function startEntryFlow(){setTimeout(()=>{$('entrySplash').classList.add('hide');if(!localStorage.getItem(ENTRY_KEY))showRegistration();else go((db.settings||{}).startPage||'home')},650)}
+function showRegistration(){let layer=$('entryLayer');layer.classList.add('open');let name=(db.settings&&db.settings.profileName)||'';layer.innerHTML="<div class='entry-card entry-card-profile'><div class='entry-brand'><div class='entry-brand-mark' role='img' aria-label='Знак Пульса'><svg viewBox='0 0 40 40' aria-hidden='true'><path d='M5 21h7l4-10 7 19 5-13 3 4h4' fill='none' stroke='currentColor' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></svg></div><div><b>Пульс</b><span>НЕБАНК · ЛИЧНЫЕ ФИНАНСЫ</span></div></div><div class='entry-kicker'>ПЕРВЫЙ ЗАПУСК · 1 МИНУТА</div><h2>Создай свой профиль</h2><p class='entry-lead'>Настроим пространство для учёта денег. Начнём с самого необходимого.</p><div class='entry-local-note'><span>⌂</span><div><b>Профиль хранится на этом устройстве</b><small>Это локальный профиль, без пароля и серверной регистрации. Данные не синхронизируются между устройствами.</small></div></div><div class='entry-form-fields'><div class='field'><label for='entryName'>Как к тебе обращаться?</label><input id='entryName' type='text' maxlength='32' autocomplete='given-name' placeholder='Например, Алексей' value='"+esc(name)+"' required></div><label class='entry-consent entry-consent-card entry-required'><input id='entryTerms' type='checkbox' onchange='updateRegistrationState()'><span><b>Принимаю Пользовательское соглашение</b><small><a href='#' data-doc='terms' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Пользовательское соглашение</a></small></span></label><label class='entry-consent entry-consent-card entry-required'><input id='entryPersonalData' type='checkbox' onchange='updateRegistrationState()'><span><b>Согласен на обработку персональных данных</b><small><a href='#' data-doc='consent' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Согласие на обработку данных</a> · <a href='#' data-doc='privacy' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Конфиденциальность</a></small></span></label><div class='entry-newsletter-block'><label class='entry-consent entry-consent-card'><input id='entryNewsletter' type='checkbox' onchange='toggleNewsletterEmail()'><span><b>Получать новости и предложения Пульса</b><small><a href='#' data-doc='newsletter' onclick='event.preventDefault();openInfo(this.dataset.doc)'>Условия рассылки</a></small></span></label></div></div><div class='entry-actions entry-actions-profile'><button class='btn primary' id='entryCreateButton' onclick='completeRegistration()' disabled>Создать профиль</button></div></div>";updateRegistrationState()}
+function updateRegistrationState(){let ok=$('entryTerms')&&$('entryTerms').checked&&$('entryPersonalData')&&$('entryPersonalData').checked;let b=$('entryCreateButton');if(b)b.disabled=!ok}
 function toggleNewsletterEmail(){}
-function updateRegistrationState(){const ok=$('pulseTermsConsent')?.checked&&$('pulsePersonalConsent')?.checked;document.querySelectorAll('#pulseAuthMethods .pulse-auth-submit,#pulseAuthMethods .pulse-auth-provider,#pulseAuthCode .pulse-auth-submit').forEach(b=>{if(b&&b.id!=='telegramResendButton')b.disabled=!ok});}
-async function pulsePersistConsents(user){
- let raw='';try{raw=sessionStorage.getItem('pulse_pending_consents')||''}catch(e){}
- if(!raw)return;
- const pending=JSON.parse(raw);
- if(!pending.terms||!pending.personal_data)throw new Error('Не найдены обязательные подтверждения согласий. Вернись к форме регистрации.');
- const rows=[
-  {user_id:user.id,consent_type:'terms',document_version:PULSE_CONSENT_VERSIONS.terms,accepted:true,source:pending.source,contact:null},
-  {user_id:user.id,consent_type:'personal_data',document_version:PULSE_CONSENT_VERSIONS.personal_data,accepted:true,source:pending.source,contact:null},
-  {user_id:user.id,consent_type:'newsletter',document_version:PULSE_CONSENT_VERSIONS.newsletter,accepted:!!pending.newsletter,source:pending.source,contact:pending.newsletter?(String(user.user_metadata?.telegram_id||'')||user.email||null):null}
- ];
- const {error}=await pulseClient.from('user_consents').insert(rows);
- if(error)throw new Error('Не удалось сохранить подтверждения согласий на сервере: '+error.message);
- try{sessionStorage.removeItem('pulse_pending_consents')}catch(e){}
-}
+function completeRegistration(){let n=$('entryName').value.trim(),marketing=$('entryNewsletter').checked;if(!n){toast('Укажи имя или обращение');return}if(!$('entryTerms').checked){toast('Для создания профиля нужно принять Пользовательское соглашение');return}if(!$('entryPersonalData').checked){toast('Нужно отдельно согласиться на обработку персональных данных');return}let now=new Date().toISOString();db.settings=db.settings||{};db.settings.profileName=n;db.settings.termsAcceptedAt=now;db.settings.termsVersion='2026-12-23-v1';db.settings.personalDataConsent={accepted:true,acceptedAt:now,version:'2026-12-23-v1'};db.settings.privacyPolicyShownAt=now;db.settings.newsletterConsent=marketing?{enabled:true,channel:'after-account-link',acceptedAt:now,version:'2026-12-23-v1'}:{enabled:false,channel:null,acceptedAt:null,version:'2026-12-23-v1'};save();localStorage.setItem(ENTRY_KEY,'1');showTutorial(0)}
 const tutorialSteps=[
 {k:'ШАГ 1 ИЗ 5',t:'Начни со счетов',p:'Добавь места, где хранятся деньги: наличные, дебетовую карту, накопительный счёт. Укажи фактический остаток на сегодня — тогда общий баланс будет полезным.',a:'Смотри на два показателя: «Всего на счетах» — все деньги, «Свободные деньги» — остаток за вычетом запланированных резервов.',page:'accounts',label:'Открыть счета',demo:'accounts'},
 {k:'ШАГ 2 ИЗ 5',t:'Фиксируй доходы и расходы',p:'Каждое поступление и каждую трату добавляй отдельной операцией: выбери тип, сумму, категорию, счёт и дату. Записывай их как можно ближе ко времени события.',a:'Регулярный учёт важнее идеальной детализации. Начни с суммы, даты и понятной категории — уточнить запись можно позже.',page:'operations',label:'Открыть операции',demo:'transactions'},
 {k:'ШАГ 3 ИЗ 5',t:'Не путай перевод с расходом',p:'Когда перемещаешь собственные деньги между своими счетами, используй действие «Перевод». Например, снятие наличных с карты — это не новая трата.',a:'Доход увеличивает твои деньги, расход уменьшает их, перевод только меняет счёт хранения. Так аналитика не будет считать одни и те же деньги дважды.',page:'operations',label:'Посмотреть операции',demo:'transfer'},
 {k:'ШАГ 4 ИЗ 5',t:'Планируй обязательства и цели',p:'В планировании задавай лимиты категорий. В долгах указывай кредитора и остаток. В целях — сумму, к которой хочешь прийти, и уже накопленное.',a:'Не записывай один и тот же платёж одновременно как отдельный расход и как перевод. Регулярные платежи помогают заранее видеть будущую нагрузку.',page:'planning',label:'Открыть планирование',demo:'planning'},
-{k:'ШАГ 5 ИЗ 5',t:'Проверяй картину и береги данные',p:'В аналитике смотри на динамику доходов и расходов, структуру трат и сравнение периодов. Если цифры выглядят странно — сначала проверь операции и даты.',a:'Данные синхронизируются с защищённой базой аккаунта. Резервную копию JSON всё равно полезно периодически экспортировать.',page:'analytics',label:'Открыть аналитику',demo:'analytics'}
+{k:'ШАГ 5 ИЗ 5',t:'Проверяй картину и береги данные',p:'В аналитике смотри на динамику доходов и расходов, структуру трат и сравнение периодов. Если цифры выглядят странно — сначала проверь операции и даты.',a:'Данные хранятся в браузере этого устройства. Регулярно открывай настройки и экспортируй резервную копию JSON. При очистке данных браузера записи можно потерять.',page:'analytics',label:'Открыть аналитику',demo:'analytics'}
 ];
 function tutorialDemo(type){let demos={accounts:"<div class='tour-demo-row'><span>Наличные</span><b>3 500 ₽</b></div><div class='tour-demo-row'><span>Банковская карта</span><b>12 000 ₽</b></div><div class='tour-demo-total'><span>Всего на счетах</span><b>15 500 ₽</b></div>",transactions:"<div class='tour-demo-actions'><i>＋ Расход</i><i>＋ Доход</i><i>↔ Перевод</i></div><div class='tour-demo-row'><span>Продукты · сегодня</span><b>−850 ₽</b></div>",transfer:"<div class='tour-demo-transfer'><b>Карта</b><span>→</span><b>Наличные</b></div><small class='tour-demo-caption'>Перемещение своих денег, не расход</small>",planning:"<div class='tour-demo-row'><span>Продукты</span><b>6 000 / 8 000 ₽</b></div><div class='tour-demo-meter'><i></i></div><small class='tour-demo-caption'>Лимит расходов на месяц</small>",analytics:"<div class='tour-demo-bars'><i style='height:38%'></i><i style='height:68%'></i><i style='height:52%'></i><i style='height:86%'></i><i style='height:60%'></i><i style='height:75%'></i></div><small class='tour-demo-caption'>Сравнивай месяцы и проверяй категории</small>"};return "<div class='tour-demo-wrap'><div class='tour-demo-label'>УСЛОВНЫЙ ПРИМЕР</div><div class='tour-demo'>"+(demos[type]||"")+"</div></div>"}
 function showTutorial(step){let x=tutorialSteps[step];if(!x)return;let layer=$('entryLayer');layer.classList.add('open');layer.innerHTML="<div class='entry-card tutorial-card'><div class='entry-kicker'>ПУЛЬС · "+x.k+"</div><div class='entry-progress'>"+tutorialSteps.map((z,i)=>"<i class='"+(i<=step?'on':'')+"'></i>").join('')+"</div><div class='tour-eyebrow'>КАК ПОЛЬЗОВАТЬСЯ</div><h2>"+x.t+"</h2><p>"+x.p+"</p>"+tutorialDemo(x.demo)+"<div class='entry-feature'><b>На что обратить внимание</b><span>"+x.a+"</span></div><div class='tour-footer'><span>"+(step+1)+" из "+tutorialSteps.length+"</span></div><div class='entry-actions'>"+(step?"<button class='btn outline' onclick='showTutorial("+(step-1)+")'>Назад</button>":"")+"<button class='btn outline tour-open' onclick='finishEntry()'>Пропустить обучение</button><button class='btn primary' onclick='"+(step===tutorialSteps.length-1?'finishEntry()':'showTutorial('+(step+1)+')')+"'>"+(step===tutorialSteps.length-1?'Перейти к работе':'Далее')+"</button></div></div>"}
@@ -1581,30 +965,27 @@ function openTutorialSection(page){finishEntry();go(page)}
 function finishEntry(){$('entryLayer').classList.remove('open');go((db.settings||{}).startPage||'home');toast('Пульс готов к работе')}
 function replayTutorial(){showTutorial(0)}
 function openInfo(type){let docs={
-about:"<div class='legal-warning'><b>Пульс — не банк.</b> Это предварительная веб-версия для самостоятельного учёта личных финансов. Она не открывает счета, не хранит деньги, не выполняет платежи и не является кредитной или инвестиционной организацией.</div><h3>Возможности</h3><ul><li>учёт доходов, расходов и переводов;</li><li>счета, бюджеты, долги, цели и регулярные платежи;</li><li>аналитика и локальный помощник;</li><li>голосовой ввод при поддержке браузера.</li></ul><h3>Хранение</h3><p>Для входа используется Supabase Auth. Финансовые записи хранятся в отдельной базе Пульса в регионе eu-north-1 и синхронизируются между устройствами. Доступ к строкам базы ограничен политиками Row Level Security: пользователь может читать и изменять только собственные данные. На устройстве остаётся локальная копия для работы интерфейса. Это не сквозное шифрование; не используй общий или чужой аккаунт и периодически экспортируй резервную копию.</p><h3>Ограничения</h3><p>Показатели зависят от точности введённых данных. Помощник может ошибаться и не заменяет профессиональную консультацию.</p><h3>Владелец и оператор</h3><p class='legal-fill'>[Заполнить ФИО или наименование, адрес и контакты владельца сервиса до публикации.]</p><p>Версия интерфейса 0.3.0 · Предварительная сборка.</p>",
-privacy:"<div class='legal-warning'><b>Проект политики, не юридическое заключение.</b> До публичного запуска необходимо заполнить сведения об операторе и проверить фактическую инфраструктуру, хостинг и потоки данных.</div><h3>1. Оператор</h3><p class='legal-fill'>[Полное ФИО/наименование, адрес, ИНН/ОГРН при наличии, контактный e-mail.]</p><h3>2. Состав данных</h3><p>Пользователь может внести имя, сведения о счетах, доходах, расходах, долгах, целях, платежах и заметки. Такие сведения могут быть персональными данными, если позволяют определить человека. При использовании аккаунта финансовые записи сохраняются в отдельной базе Пульса в регионе eu-north-1; техническая авторизация и доступ к данным обеспечиваются Supabase. На устройстве также используется локальная копия для работы интерфейса.</p><p>Хостинг и сетевые службы могут обрабатывать технические данные соединения (например, IP-адрес, время запроса и сведения о браузере). <span class='legal-fill'>[Указать провайдера, состав логов, сроки хранения и трансграничную передачу.]</span></p><h3>3. Цели и основания</h3><p>Цели: работа личного финансового учёта, сохранение локального профиля и настроек, импорт/экспорт, обеспечение работы интерфейса и обработка обращений, если пользователь отдельно передаст их разработчику. Правовые основания и точный перечень данных оператор обязан определить для каждого процесса с учётом статей 5, 6 и 9 Федерального закона № 152-ФЗ.</p><h3>4. Хранение и передача</h3><p>Финансовые данные аккаунта хранятся в базе Supabase в регионе eu-north-1 (Европейский союз); локальная копия используется в браузере. Экспорт создаёт файл на устройстве. До запуска нужно отдельно проверить применимые требования к локализации баз при сборе данных граждан РФ (ч. 5 ст. 18 152-ФЗ), географию серверов и трансграничную передачу (ст. 12).</p><h3>5. Сроки и удаление</h3><p>Данные аккаунта хранятся до удаления пользователем или аккаунта; локальная копия — до очистки хранилища браузера. Для обращений, переданных оператору: <span class='legal-fill'>[указать срок хранения и порядок удаления]</span>. Экспортированные пользователем файлы не удаляются вместе с данными приложения.</p><h3>6. Права пользователя</h3><p>Пользователь вправе запросить сведения об обработке, уточнение, блокирование или удаление данных, отозвать согласие в предусмотренных законом случаях и обратиться в Роскомнадзор. Контакты оператора: <span class='legal-fill'>[указать e-mail и почтовый адрес]</span>.</p><h3>7. Защита</h3><p>Приложение не заявляет о шифровании локальной базы. Используй блокировку устройства и не храни данные в общем браузере. Оператор должен определить меры защиты по ст. 19 и ст. 18.1 152-ФЗ.</p><h3>8. Редакция</h3><p class='legal-fill'>[Дата редакции и сведения о версии документа.]</p>",
+about:"<div class='legal-warning'><b>Пульс — не банк.</b> Это предварительная веб-версия для самостоятельного учёта личных финансов. Она не открывает счета, не хранит деньги, не выполняет платежи и не является кредитной или инвестиционной организацией.</div><h3>Возможности</h3><ul><li>учёт доходов, расходов и переводов;</li><li>счета, бюджеты, долги, цели и регулярные платежи;</li><li>аналитика и локальный помощник;</li><li>голосовой ввод при поддержке браузера.</li></ul><h3>Хранение</h3><p>Записи и настройки сохраняются в localStorage браузера на устройстве. Серверной учётной записи, облачной синхронизации, банковских интеграций и сквозного шифрования нет. Очистка данных браузера может удалить записи. Сделай резервную копию.</p><h3>Ограничения</h3><p>Показатели зависят от точности введённых данных. Помощник может ошибаться и не заменяет профессиональную консультацию.</p><h3>Владелец и оператор</h3><p class='legal-fill'>[Заполнить ФИО или наименование, адрес и контакты владельца сервиса до публикации.]</p><p>Версия интерфейса 0.3.0 · Предварительная сборка.</p>",
+privacy:"<div class='legal-warning'><b>Проект политики, не юридическое заключение.</b> До публичного запуска необходимо заполнить сведения об операторе и проверить фактическую инфраструктуру, хостинг и потоки данных.</div><h3>1. Оператор</h3><p class='legal-fill'>[Полное ФИО/наименование, адрес, ИНН/ОГРН при наличии, контактный e-mail.]</p><h3>2. Состав данных</h3><p>Пользователь может внести имя, сведения о счетах, доходах, расходах, долгах, целях, платежах и заметки. Такие сведения могут быть персональными данными, если позволяют определить человека. В текущей предварительной версии они сохраняются в локальном хранилище браузера и не отправляются разработчику приложением.</p><p>Хостинг и сетевые службы могут обрабатывать технические данные соединения (например, IP-адрес, время запроса и сведения о браузере). <span class='legal-fill'>[Указать провайдера, состав логов, сроки хранения и трансграничную передачу.]</span></p><h3>3. Цели и основания</h3><p>Цели: работа личного финансового учёта, сохранение локального профиля и настроек, импорт/экспорт, обеспечение работы интерфейса и обработка обращений, если пользователь отдельно передаст их разработчику. Правовые основания и точный перечень данных оператор обязан определить для каждого процесса с учётом статей 5, 6 и 9 Федерального закона № 152-ФЗ.</p><h3>4. Хранение и передача</h3><p>Финансовая база текущей версии хранится в браузере пользователя. Экспорт создаёт файл на устройстве. До запуска нужно проверить локализацию баз при сборе данных граждан РФ (ч. 5 ст. 18 152-ФЗ), географию серверов и трансграничную передачу (ст. 12). Пока инфраструктура не проверена, нельзя заявлять о выполнении этих требований.</p><h3>5. Сроки и удаление</h3><p>Локальные записи хранятся до удаления пользователем или очистки хранилища браузера. Для обращений, переданных оператору: <span class='legal-fill'>[указать срок хранения и порядок удаления]</span>. Экспортированные пользователем файлы не удаляются вместе с данными приложения.</p><h3>6. Права пользователя</h3><p>Пользователь вправе запросить сведения об обработке, уточнение, блокирование или удаление данных, отозвать согласие в предусмотренных законом случаях и обратиться в Роскомнадзор. Контакты оператора: <span class='legal-fill'>[указать e-mail и почтовый адрес]</span>.</p><h3>7. Защита</h3><p>Приложение не заявляет о шифровании локальной базы. Используй блокировку устройства и не храни данные в общем браузере. Оператор должен определить меры защиты по ст. 19 и ст. 18.1 152-ФЗ.</p><h3>8. Редакция</h3><p class='legal-fill'>[Дата редакции и сведения о версии документа.]</p>",
 newsletter:"<div class='legal-warning'>Отдельное добровольное согласие. Оно не является условием регистрации и не должно быть заранее отмечено. В текущем прототипе рассылка технически не подключена.</div><h3>Кто отправляет</h3><p class='legal-fill'>[Указать полное ФИО/наименование отправителя, адрес и контактный e-mail.]</p><h3>На что даётся согласие</h3><p>Я даю предварительное согласие <span class='legal-fill'>[наименование/ФИО отправителя]</span> на получение по указанному мной адресу электронной почты сообщений рекламного и информационно-рекламного характера о приложении «Пульс», его функциях, обновлениях, мероприятиях и предложениях.</p><h3>Отказ от рассылки</h3><p>Согласие добровольно, не влияет на доступ к приложению и может быть отозвано в любой момент через ссылку отписки в каждом письме либо обращением по адресу <span class='legal-fill'>[контакт отправителя]</span>. После отзыва рекламные сообщения прекращаются.</p><h3>Срок</h3><p>До отзыва согласия либо прекращения рассылки. Отправитель хранит доказательство согласия и сведения об отзыве в течение срока, необходимого для подтверждения законности рассылки.</p><p>Правовая основа: предварительное согласие на рекламу по сетям электросвязи (ст. 18 Федерального закона № 38-ФЗ «О рекламе») и требования ст. 15 Федерального закона № 152-ФЗ при обработке данных для продвижения товаров и услуг.</p>",consent:"<div class='legal-warning'>Заготовка отдельного согласия. По ст. 9 152-ФЗ согласие должно быть конкретным, информированным, однозначным и оформляться отдельно от иных подтверждаемых документов. Заполни поля по фактическим процессам.</div><h3>Оператор</h3><p class='legal-fill'>[ФИО/наименование, адрес, контакт.]</p><h3>Текст согласия</h3><p>Я свободно, своей волей и в своём интересе даю <span class='legal-fill'>[оператор]</span> согласие на обработку следующих персональных данных: <span class='legal-fill'>[точный перечень]</span>, в целях <span class='legal-fill'>[конкретные цели]</span>, с действиями <span class='legal-fill'>[сбор, запись, хранение, уточнение, использование, удаление и др.]</span>, способом <span class='legal-fill'>[автоматизированным/неавтоматизированным]</span>, в течение <span class='legal-fill'>[срок или событие прекращения]</span>.</p><p>Получатели и передача: <span class='legal-fill'>[перечень третьих лиц и данные либо указать, что передачи нет]</span>. Трансграничная передача: <span class='legal-fill'>[наличие/отсутствие, страны и основания]</span>. Порядок отзыва: <span class='legal-fill'>[канал и порядок обращения]</span>.</p><p>В текущем прототипе имя и финансовые записи остаются в браузере и не отправляются разработчику приложением. Этот текст нельзя считать описанием несуществующих серверных процессов.</p>",
-terms:"<div class='legal-warning'><b>Проект соглашения для предварительной версии.</b> Перед коммерческим запуском его нужно адаптировать к юридическому статусу владельца, способу распространения, платным функциям и инфраструктуре.</div><h3>1. Стороны и предмет</h3><p>Владелец сервиса: <span class='legal-fill'>[ФИО/наименование, адрес и контакты]</span>. «Пульс» предоставляет интерфейс для самостоятельного учёта личных финансов.</p><h3>2. Статус сервиса</h3><p>«Пульс» не является банком, кредитной организацией, брокером или платёжной системой. Сервис не открывает счета, не принимает вклады, не переводит деньги и не выдаёт кредиты. Записи вносятся пользователем самостоятельно.</p><h3>3. Достоверность данных</h3><p>Пользователь отвечает за корректность введённых сведений и сохранность резервных копий. Расчёты и аналитика носят информационный характер, могут содержать ошибки и не гарантируют финансового результата.</p><h3>4. Хранение</h3><p>Данные аккаунта сохраняются в облачной базе и синхронизируются между устройствами. Локальная копия может быть утрачена при очистке браузера; для дополнительной защиты пользователь может экспортировать резервную копию.</p><h3>5. Использование</h3><p>Запрещено использовать сервис для противоправных целей, вмешиваться в его работу, получать несанкционированный доступ к чужим данным или распространять вредоносный код.</p><h3>6. Права и ответственность</h3><p>Права на программный код, интерфейс и материалы принадлежат их правообладателям. Условия соглашения не ограничивают права потребителей и иные гарантии, которые нельзя ограничить законом.</p><h3>7. Платные функции</h3><p>Если появятся платные функции, владелец должен отдельно раскрыть цену, порядок оплаты, возврата и поддержки в соответствии с применимым законодательством.</p><h3>8. Обращения и споры</h3><p>Контакт владельца: <span class='legal-fill'>[указать]</span>. Применяется законодательство Российской Федерации. Споры разрешаются в установленном законом порядке.</p><h3>9. Редакция</h3><p class='legal-fill'>[Дата вступления в силу и версия соглашения.]</p>"
+terms:"<div class='legal-warning'><b>Проект соглашения для предварительной версии.</b> Перед коммерческим запуском его нужно адаптировать к юридическому статусу владельца, способу распространения, платным функциям и инфраструктуре.</div><h3>1. Стороны и предмет</h3><p>Владелец сервиса: <span class='legal-fill'>[ФИО/наименование, адрес и контакты]</span>. «Пульс» предоставляет интерфейс для самостоятельного учёта личных финансов.</p><h3>2. Статус сервиса</h3><p>«Пульс» не является банком, кредитной организацией, брокером или платёжной системой. Сервис не открывает счета, не принимает вклады, не переводит деньги и не выдаёт кредиты. Записи вносятся пользователем самостоятельно.</p><h3>3. Достоверность данных</h3><p>Пользователь отвечает за корректность введённых сведений и сохранность резервных копий. Расчёты и аналитика носят информационный характер, могут содержать ошибки и не гарантируют финансового результата.</p><h3>4. Хранение</h3><p>В текущей версии данные сохраняются в браузере на устройстве. Очистка браузера, сбой или потеря устройства могут привести к утрате данных. Пользователь самостоятельно экспортирует резервные копии.</p><h3>5. Использование</h3><p>Запрещено использовать сервис для противоправных целей, вмешиваться в его работу, получать несанкционированный доступ к чужим данным или распространять вредоносный код.</p><h3>6. Права и ответственность</h3><p>Права на программный код, интерфейс и материалы принадлежат их правообладателям. Условия соглашения не ограничивают права потребителей и иные гарантии, которые нельзя ограничить законом.</p><h3>7. Платные функции</h3><p>Если появятся платные функции, владелец должен отдельно раскрыть цену, порядок оплаты, возврата и поддержки в соответствии с применимым законодательством.</p><h3>8. Обращения и споры</h3><p>Контакт владельца: <span class='legal-fill'>[указать]</span>. Применяется законодательство Российской Федерации. Споры разрешаются в установленном законом порядке.</p><h3>9. Редакция</h3><p class='legal-fill'>[Дата вступления в силу и версия соглашения.]</p>"
 };let titles={about:'О приложении',privacy:'Политика конфиденциальности',consent:'Согласие на обработку персональных данных',terms:'Пользовательское соглашение',newsletter:'Согласие на получение рассылки'};$('infoTitle').textContent=titles[type]||titles.about;$('infoContent').innerHTML=docs[type]||docs.about;$('infoLayer').classList.add('open')}
 function closeInfo(){$('infoLayer').classList.remove('open')}
 function openFeedback(){$('feedbackLayer').classList.add('open')}
 function closeFeedback(){$('feedbackLayer').classList.remove('open')}
 async function copyFeedback(){let body=$('feedbackText').value.trim();if(!body){toast('Напиши сообщение');return}let msg=['Пульс — обратная связь','Тема: '+$('feedbackType').value,'',body].join(String.fromCharCode(10));try{await navigator.clipboard.writeText(msg);toast('Обращение скопировано')}catch(e){let t=document.createElement('textarea');t.value=msg;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Обращение скопировано')}catch(x){toast('Не удалось скопировать')}t.remove()}}
 function setSetting(key,value){db.settings=db.settings||{};db.settings[key]=value;applySettings();save();if(key==='theme'||key==='compact')toast('Настройки оформления сохранены')}
-async function saveProfile(){db.settings=db.settings||{};db.settings.profileName=$('profileName').value.trim();save();if(pulseUser){let {error}=await pulseClient.from('profiles').update({full_name:db.settings.profileName,updated_at:new Date().toISOString()}).eq('id',pulseUser.id);if(error){toast('Имя сохранено локально, но не обновлено в профиле');return}}toast('Профиль сохранён')}
+function saveProfile(){db.settings=db.settings||{};db.settings.profileName=$('profileName').value.trim();save();toast('Профиль сохранён')}
 function applySettings(){let s=db.settings||{};document.documentElement.dataset.theme=s.theme==='light'?'light':'dark';document.body.classList.toggle('compact-mode',!!s.compact);document.body.classList.toggle('privacy-blur',!!s.hideAmounts);document.body.classList.toggle('reduce-motion',!!s.reduceMotion)}
-function renderExpenseCategories(){let el=$('expenseCategoryList');if(!el)return;let custom=Array.isArray(db.expenseCategories)?db.expenseCategories:[];el.innerHTML='<div class="settings-note" style="margin:0 0 8px">Стандартные категории · '+defaultExpenseCategories.length+'</div>'+defaultExpenseCategories.map(x=>'<div class="settings-row"><div><b>'+esc(x)+'</b></div><span class="settings-status">Стандартная</span></div>').join('')+(custom.length?'<div class="settings-note" style="margin:14px 0 8px">Твои категории · '+custom.length+'</div>'+custom.map((x,i)=>'<div class="settings-row"><div><b>'+esc(x)+'</b></div><button class="btn outline" onclick="removeExpenseCategory('+i+')">Удалить</button></div>').join(''):'');}
-function addExpenseCategory(){openModal('Новая категория расхода',[{name:'name',label:'Название категории',placeholder:'Например, Хобби'}],v=>{let name=String(v.name||'').trim();if(!name){toast('Введи название категории');return false}if(name.length>32){toast('Максимум 32 символа');return false}if(getExpenseCategories().some(x=>x.toLocaleLowerCase('ru')===name.toLocaleLowerCase('ru'))){toast('Такая категория уже существует');return false}db.expenseCategories=[...(db.expenseCategories||[]),name];renderExpenseCategories();toast('Категория добавлена')})}
-function removeExpenseCategory(i){if(!Array.isArray(db.expenseCategories)||!db.expenseCategories[i])return;let name=db.expenseCategories[i];if(!confirm('Удалить категорию «'+name+'» из списка? Существующие операции сохранят её название.'))return;db.expenseCategories.splice(i,1);renderExpenseCategories();save();toast('Категория удалена из списка')}
-function renderSettings(){let s=db.settings||{};renderExpenseCategories();if(!s.themeInitialized){s.theme='dark';s.themeInitialized=true;db.settings=s}if($('profileName'))$('profileName').value=s.profileName||'';if($('authAccountEmail'))$('authAccountEmail').textContent=pulseUser?.email||'Не подключён';if($('themeSetting'))$('themeSetting').value=s.theme||'dark';if($('compactSetting'))$('compactSetting').checked=!!s.compact;if($('hideAmountsSetting'))$('hideAmountsSetting').checked=!!s.hideAmounts;if($('reduceMotionSetting'))$('reduceMotionSetting').checked=!!s.reduceMotion;if($('voiceSetting'))$('voiceSetting').checked=!!s.voiceReplies;if($('assistantVoiceSetting'))refreshAssistantVoices();if($('startPageSetting'))$('startPageSetting').value=s.startPage||'home';if($('confirmDeleteSetting'))$('confirmDeleteSetting').checked=s.confirmDelete!==false;if($('settingsTxCount'))$('settingsTxCount').textContent=db.tx.length.toLocaleString('ru-RU');if($('settingsAccountCount'))$('settingsAccountCount').textContent=db.accounts.length.toLocaleString('ru-RU');if($('settingsDataSize'))$('settingsDataSize').textContent=(new Blob([JSON.stringify(db)]).size/1024).toFixed(1).replace('.',',')+' КБ';applySettings()}
-function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='pulse-backup.json';a.click();URL.revokeObjectURL(u)}
+function renderSettings(){let s=db.settings||{};if(!s.themeInitialized){s.theme='dark';s.themeInitialized=true;db.settings=s}if($('profileName'))$('profileName').value=s.profileName||'';if($('themeSetting'))$('themeSetting').value=s.theme||'dark';if($('compactSetting'))$('compactSetting').checked=!!s.compact;if($('hideAmountsSetting'))$('hideAmountsSetting').checked=!!s.hideAmounts;if($('reduceMotionSetting'))$('reduceMotionSetting').checked=!!s.reduceMotion;if($('voiceSetting'))$('voiceSetting').checked=!!s.voiceReplies;if($('assistantVoiceSetting'))refreshAssistantVoices();if($('startPageSetting'))$('startPageSetting').value=s.startPage||'home';if($('confirmDeleteSetting'))$('confirmDeleteSetting').checked=s.confirmDelete!==false;if($('settingsTxCount'))$('settingsTxCount').textContent=db.tx.length.toLocaleString('ru-RU');if($('settingsAccountCount'))$('settingsAccountCount').textContent=db.accounts.length.toLocaleString('ru-RU');if($('settingsDataSize'))$('settingsDataSize').textContent=(new Blob([JSON.stringify(db)]).size/1024).toFixed(1).replace('.',',')+' КБ';applySettings()}
+function exportData(){const backup=JSON.stringify(db,null,2);if(window.AndroidBridge&&window.AndroidBridge.saveBackup){window.AndroidBridge.saveBackup(backup);return}let a=document.createElement('a'),u=URL.createObjectURL(new Blob([backup],{type:'application/json'}));a.href=u;a.download='pulse-backup.json';a.click();URL.revokeObjectURL(u)}
 let confirmActionType='';
-function confirmAction(type){confirmActionType=type;let reset=type==='reset';$('actionConfirmMark').textContent=reset?'!':'↗';$('actionConfirmTitle').textContent=reset?'Полный сброс приложения':'Выйти из аккаунта';$('actionConfirmText').textContent=reset?'Будут удалены все счета, операции, бюджеты, долги, цели, платежи, настройки и локальный профиль. Это действие нельзя отменить.':'Ты выйдешь из аккаунта на этом устройстве. Финансовые данные останутся в облаке и будут доступны после следующего входа.';$('actionConfirmAccept').textContent=reset?'Удалить всё':'Выйти';$('actionConfirmAccept').className=reset?'btn danger':'btn primary';$('actionConfirmAccept').onclick=reset?confirmResetData:confirmLogout;$('actionConfirm').classList.add('open');$('actionConfirm').setAttribute('aria-hidden','false')}
+function confirmAction(type){confirmActionType=type;let reset=type==='reset';$('actionConfirmMark').textContent=reset?'!':'↗';$('actionConfirmTitle').textContent=reset?'Полный сброс приложения':'Выйти из профиля';$('actionConfirmText').textContent=reset?'Будут удалены все счета, операции, бюджеты, долги, цели, платежи, настройки и локальный профиль. Это действие нельзя отменить.':'Ты выйдешь из локального профиля. Финансовые записи останутся на этом устройстве и будут доступны после повторного создания профиля.';$('actionConfirmAccept').textContent=reset?'Удалить всё':'Выйти';$('actionConfirmAccept').className=reset?'btn danger':'btn primary';$('actionConfirmAccept').onclick=reset?confirmResetData:confirmLogout;$('actionConfirm').classList.add('open');$('actionConfirm').setAttribute('aria-hidden','false')}
 function closeActionConfirm(){$('actionConfirm').classList.remove('open');$('actionConfirm').setAttribute('aria-hidden','true');confirmActionType=''}
-async function confirmResetData(){closeActionConfirm();db=JSON.parse(JSON.stringify(defaults));save();render();showRegistration();toast('Данные на этом аккаунте сброшены')}
-async function confirmLogout(){closeActionConfirm();await pulseClient.auth.signOut();pulseUser=null;localStorage.removeItem(ENTRY_KEY);showRegistration();toast('Ты вышел из аккаунта')}
+function confirmResetData(){closeActionConfirm();localStorage.removeItem(KEY);localStorage.removeItem(ENTRY_KEY);db=JSON.parse(JSON.stringify(defaults));save();render();showRegistration();toast('Локальные данные сброшены')}
+function confirmLogout(){closeActionConfirm();localStorage.removeItem(ENTRY_KEY);db.settings=db.settings||{};db.settings.profileName='';save();showRegistration();toast('Вы вышли из профиля. Финансовые записи сохранены')}
 function resetData(){confirmAction('reset')}
 $('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!validDB(v))throw Error('invalid schema');db={...defaults,...v};render();toast('Данные импортированы')}catch(e){toast('Файл повреждён или имеет неподдерживаемый формат')}e.target.value=''};r.readAsText(f)};
 $('txSearch').oninput=renderOperations;$('txFilter').onchange=renderOperations;
 $('today').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());render();applySettings();startEntryFlow();
-</script><div class="debt-card-layer" id="debtCardLayer" aria-hidden="true" onclick="if(event.target===this)closeDebtCard()"><section class="debt-card-sheet" role="dialog" aria-modal="true" aria-labelledby="debtCardTitle"><div class="debt-card-top"><h2 id="debtCardTitle">Долг</h2><button type="button" class="ai-icon-btn" aria-label="Закрыть карточку" onclick="closeDebtCard()">×</button></div><div class="debt-card-kind" id="debtCardKind">Долг</div><div class="debt-card-metrics"><div class="debt-card-metric"><span>Осталось выплатить</span><b id="debtCardRemaining">0 ₽</b></div><div class="debt-card-metric"><span>Уже погашено</span><b id="debtCardPaid">0 ₽</b></div></div><div class="debt-card-note"><label for="debtCardComment">Комментарий</label><textarea id="debtCardComment" maxlength="2000" placeholder="Добавь детали, договорённости или напоминание…"></textarea><p class="hint">Комментарий виден только внутри этой карточки.</p></div><div class="debt-card-actions"><button type="button" class="btn outline" onclick="closeDebtCard()">Закрыть</button><div style="display:flex;gap:8px"><button type="button" class="btn soft" id="debtCardPayButton" onclick="payDebtFromCard()">Погасить</button><button type="button" class="btn primary" onclick="saveDebtComment()">Сохранить</button></div></div></section></div></body></html>
+</script></body></html>
