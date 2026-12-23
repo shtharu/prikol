@@ -1794,13 +1794,15 @@ async function confirmLogout(){
  }catch(e){console.error('Sign out failed',e);toast(pulseFriendlyAuthError(e,'Не удалось завершить сеанс. Попробуй ещё раз.'),'error')}
 }
 function resetData(){confirmAction('reset')}
-$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!validDB(v))throw Error('invalid schema');db={...defaults,...v};render();toast('Данные импортированы')}catch(e){toast('Файл повреждён или имеет неподдерживаемый формат')}e.target.value=''};r.readAsText(f)};
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!validDB(v))throw Error('invalid schema');db={...defaults,...v};render();toast('Данные импортированы')}catch(e){toast('Файл повреждён или имеет неподдерживаемый формат')}e.target.value=''};r.onerror=()=>{toast('Не удалось прочитать файл резервной копии.','error');e.target.value=''};r.readAsText(f)};
 $('txSearch').oninput=renderOperations;$('txFilter').onchange=renderOperations;
 $('today').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());window.addEventListener('error',event=>{
  if(event.target&&event.target!==window)return;
  console.error('Pulse runtime error',event.error||event.message);
  toast('В приложении произошла ошибка. Обнови страницу; если повторится, сообщи разработчику.','error');
 });
+window.addEventListener('offline',()=>toast('Нет подключения к интернету. Изменения пока не синхронизируются.','error'));
+window.addEventListener('online',()=>toast('Соединение восстановлено.'));
 window.addEventListener('unhandledrejection',event=>{
  console.error('Pulse unhandled async error',event.reason);
  const message=pulseFriendlyAuthError(event.reason,'Не удалось выполнить действие. Попробуй ещё раз.');
