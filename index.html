@@ -1107,6 +1107,15 @@ html[data-theme=light] #toast{background:linear-gradient(145deg,#365b49 0%,#294b
 html[data-theme=light] #toast[data-type=error]{background:linear-gradient(145deg,#8b4942 0%,#7b3934 72%);color:#fff0ec}
 html[data-theme=light] #toast[data-type=success]{background:linear-gradient(145deg,#41694e 0%,#365b43 72%);color:#eff8f0}
 @media(max-width:850px){#toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);min-height:46px;padding:11px 16px}}
+
+#toast{gap:12px;pointer-events:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#toast.toast-visible{pointer-events:auto}
+#toast .pulse-toast-message{min-width:0;flex:1}
+#toast .pulse-toast-close{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:inherit;cursor:pointer;opacity:.82;transition:background .16s ease,opacity .16s ease,transform .16s ease}
+#toast .pulse-toast-close:active{transform:scale(.9);opacity:1}
+#toast .pulse-toast-close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#toast.toast-hiding{opacity:0;transform:translate(-50%,18px) scale(.96);pointer-events:none}
+@media(prefers-reduced-motion:reduce){#toast .pulse-toast-close{transition:none}}
 @media(prefers-reduced-motion:reduce){#toast,#toast.toast-visible{animation:none!important;transition:none!important;filter:none!important;transform:translate(-50%,0) scale(1)}}
 
 </style>
@@ -1445,15 +1454,32 @@ let db=JSON.parse(JSON.stringify(defaults));
 let modalHandler=null,currentPage='home';
 const $=id=>document.getElementById(id),num=n=>Number(n)||0,currencyCode=c=>/^(RUB|EUR|USD|GBP|KZT|TRY)$/.test(c||'')?c:'RUB',fmt=(n,c)=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:currencyCode(c||db?.settings?.currency),maximumFractionDigits:2}).format(num(n)),accountFmt=a=>fmt(a?.balance,a?.currency),currencyTotals=(items,subtract=0)=>{let totals={};items.forEach(x=>{let cur=currencyCode(x.currency);totals[cur]=(totals[cur]||0)+num(x.balance)});let base=currencyCode(db?.settings?.currency);if(subtract)totals[base]=(totals[base]||0)-num(subtract);return Object.entries(totals).filter(([,v])=>v!==0).map(([cur,val])=>fmt(val,cur)).join(' · ')||fmt(0)},sum=a=>a.reduce((s,x)=>s+num(x.amount??x.balance??x.remaining),0),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ym=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')},monthTx=()=>db.tx.filter(x=>ym(x.date)===ym(new Date())),account=id=>db.accounts.find(x=>x.id==id),reserved=()=>sum(db.bills.filter(x=>x.active!==false))+sum(db.goals.map(x=>({amount:x.monthly||0}))),allBalance=()=>sum(db.accounts),free=()=>allBalance()-reserved();
-let pulseToastTimer=null;
+let pulseToastTimer=null,pulseToastHideTimer=null;
+function dismissToast(){
+ const el=$('toast');if(!el)return;
+ if(pulseToastTimer){clearTimeout(pulseToastTimer);pulseToastTimer=null}
+ el.classList.remove('toast-visible');el.classList.add('toast-hiding');
+ if(pulseToastHideTimer)clearTimeout(pulseToastHideTimer);
+ pulseToastHideTimer=setTimeout(()=>{if(!el.classList.contains('toast-visible'))el.style.display='none';el.classList.remove('toast-hiding');pulseToastHideTimer=null},220);
+}
 function toast(s,type='info'){
  const el=$('toast');if(!el)return;
- el.textContent=String(s||'');el.dataset.type=type;el.style.display='flex';
- el.classList.remove('toast-visible');void el.offsetWidth;el.classList.add('toast-visible');
+ if(!el.dataset.swipeReady){
+  el.dataset.swipeReady='1';let sx=0,sy=0;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.pulse-toast-close'))return;sx=e.clientX;sy=e.clientY});
+  el.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>55||dy>45)dismissToast()});
+  el.addEventListener('click',e=>{if(e.target.closest('.pulse-toast-close'))dismissToast()});
+ }
+ el.replaceChildren();
+ const message=document.createElement('span');message.className='pulse-toast-message';message.textContent=String(s||'');
+ const close=document.createElement('button');close.type='button';close.className='pulse-toast-close';close.setAttribute('aria-label','Закрыть уведомление');close.title='Закрыть';close.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+ el.append(message,close);el.dataset.type=type;el.style.display='flex';
+ if(pulseToastHideTimer){clearTimeout(pulseToastHideTimer);pulseToastHideTimer=null}
+ el.classList.remove('toast-hiding','toast-visible');void el.offsetWidth;el.classList.add('toast-visible');
  el.setAttribute('role',type==='error'?'alert':'status');
  el.setAttribute('aria-live',type==='error'?'assertive':'polite');
  if(pulseToastTimer)clearTimeout(pulseToastTimer);
- pulseToastTimer=setTimeout(()=>{el.classList.remove('toast-visible');setTimeout(()=>{if(!el.classList.contains('toast-visible'))el.style.display='none'},220);pulseToastTimer=null},type==='error'?5600:4200);
+ pulseToastTimer=setTimeout(()=>{dismissToast();pulseToastTimer=null},type==='error'?5600:4200);
 }
 function go(p){currentPage=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));let b=document.querySelector('[data-page="'+p+'"]');$('pageTitle').textContent=p==='assistant'?'Помощник':b?Array.from(b.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():'Пульс';$('assistantFab').style.display=p==='assistant'?'none':'grid';}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
