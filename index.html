@@ -1373,7 +1373,38 @@ html[data-theme=light] .entry-consent-card small{color:#65756a}
 <script>
 const PULSE_SUPABASE_URL='https://btwenvvcnzgfuwymoxun.supabase.co';
 const PULSE_SUPABASE_KEY='sb_publishable_bAqsO-GetoG2yl6f6nvRhg_0NpMcFWX';
-const pulseClient=window.supabase.createClient(PULSE_SUPABASE_URL,PULSE_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+function pulseGetTelegramIdentity(){
+ try{
+  const tg=window.Telegram?.WebApp||window.parent?.Telegram?.WebApp;
+  let id=tg?.initDataUnsafe?.user?.id;
+  if(!id&&tg?.initData){const p=new URLSearchParams(tg.initData),raw=p.get('user');if(raw)id=JSON.parse(raw).id}
+  if(!id){const raw=new URLSearchParams(location.search).get('tgWebAppData');if(raw){const p=new URLSearchParams(raw),user=p.get('user');if(user)id=JSON.parse(user).id}}
+  return id&&/^\\d+$/.test(String(id))?String(id):'';
+ }catch(e){return ''}
+}
+const pulseTelegramIdentity=pulseGetTelegramIdentity();
+const pulseTelegramContext=!!(window.Telegram?.WebApp||window.parent?.Telegram?.WebApp||new URLSearchParams(location.search).has('tgWebAppData')||new URLSearchParams(location.search).has('tgWebAppVersion'));
+const pulseAuthNamespace=pulseTelegramContext?(pulseTelegramIdentity?'telegram-'+pulseTelegramIdentity:'telegram-temporary-'+(crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2))):'web';
+const pulseAuthStorage={
+ getItem(key){
+  const scopedKey='pulse-auth:'+pulseAuthNamespace+':'+key;
+  let value=localStorage.getItem(scopedKey);
+  if(value===null&&pulseTelegramIdentity){
+   const legacy=localStorage.getItem('sb-btwenvvcnzgfuwymoxun-auth-token');
+   if(legacy){
+    try{
+     const parsed=JSON.parse(legacy);
+     const legacyTelegramId=parsed?.user?.user_metadata?.telegram_id;
+     if(String(legacyTelegramId||'')===pulseTelegramIdentity){value=legacy;localStorage.setItem(scopedKey,value)}
+    }catch(e){}
+   }
+  }
+  return value;
+ },
+ setItem(key,value){localStorage.setItem('pulse-auth:'+pulseAuthNamespace+':'+key,value)},
+ removeItem(key){localStorage.removeItem('pulse-auth:'+pulseAuthNamespace+':'+key)}
+};
+const pulseClient=window.supabase.createClient(PULSE_SUPABASE_URL,PULSE_SUPABASE_KEY,{auth:{storage:pulseAuthStorage,storageKey:'pulse-auth-session',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
 const defaults={settings:{profileName:'',theme:'dark',compact:false,voiceReplies:false,hideAmounts:false,reduceMotion:false},accounts:[{id:1,name:'Наличные',type:'cash',balance:0},{id:2,name:'Основная карта',type:'card',balance:0}],tx:[],budgets:[],debts:[],goals:[],bills:[]};
 const defaultExpenseCategories=['Продукты','Кафе и рестораны','Доставка еды','Жильё','Коммунальные услуги','Аренда','Транспорт','Такси','Общественный транспорт','Автомобиль','Топливо','Здоровье','Аптека','Спорт и фитнес','Связь','Интернет','Подписки','Одежда и обувь','Красота и уход','Дом и быт','Техника','Образование','Развлечения','Кино и мероприятия','Путешествия','Подарки','Животные','Дети','Налоги и сборы','Банковские комиссии','Накопления','Погашение долга','Другое'];
