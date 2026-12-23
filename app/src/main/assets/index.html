@@ -1428,7 +1428,6 @@ let db=JSON.parse(JSON.stringify(defaults));
 let modalHandler=null,currentPage='home';
 const $=id=>document.getElementById(id),num=n=>Number(n)||0,currencyCode=c=>/^(RUB|EUR|USD|GBP|KZT|TRY)$/.test(c||'')?c:'RUB',fmt=(n,c)=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:currencyCode(c||db?.settings?.currency),maximumFractionDigits:2}).format(num(n)),accountFmt=a=>fmt(a?.balance,a?.currency),currencyTotals=(items,subtract=0)=>{let totals={};items.forEach(x=>{let cur=currencyCode(x.currency);totals[cur]=(totals[cur]||0)+num(x.balance)});let base=currencyCode(db?.settings?.currency);if(subtract)totals[base]=(totals[base]||0)-num(subtract);return Object.entries(totals).filter(([,v])=>v!==0).map(([cur,val])=>fmt(val,cur)).join(' · ')||fmt(0)},sum=a=>a.reduce((s,x)=>s+num(x.amount??x.balance??x.remaining),0),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ym=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')},monthTx=()=>db.tx.filter(x=>ym(x.date)===ym(new Date())),account=id=>db.accounts.find(x=>x.id==id),reserved=()=>sum(db.bills.filter(x=>x.active!==false))+sum(db.goals.map(x=>({amount:x.monthly||0}))),allBalance=()=>sum(db.accounts),free=()=>allBalance()-reserved();
-function save(){}
 let pulseToastTimer=null;
 function toast(s,type='info'){
  const el=$('toast');if(!el)return;
@@ -1601,6 +1600,7 @@ function pulseAuthMessage(message,isError=true){
 }
 function pulseFriendlyAuthError(error,fallback){
  const raw=String(error?.message||error?.error_description||error||'').trim(),m=raw.toLowerCase();
+ if(/users_email_partial_key|duplicate key|23505/.test(m))return 'Похоже, аккаунт с этой почтой уже создаётся. Подожди несколько секунд и запроси код ещё раз.';
  if(/captcha|challenge|robot verification/.test(m))return 'Проверка безопасности не пройдена. Обнови страницу и попробуй снова. Если ошибка повторится, нужно проверить CAPTCHA в настройках авторизации.';
  if(/rate limit|too many requests|security purposes|over_email_send_rate_limit/.test(m))return 'Код запрашивали слишком часто. Подожди несколько минут и попробуй снова.';
  if(/invalid email|email address.*invalid/.test(m))return 'Проверь адрес электронной почты — похоже, в нём ошибка.';
@@ -1621,8 +1621,11 @@ async function pulseSendCode(){
  if(b){b.disabled=true;b.textContent='Отправляем…'}
  pulseAuthMessage('');
  try{
-  const {error}=await pulseClient.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
-  if(error)throw error;
+  let result=await pulseClient.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  if(result.error&&(String(result.error.code||'')==='23505'||String(result.error.message||'').includes('users_email_partial_key'))){
+   result=await pulseClient.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+  }
+  if(result.error)throw result.error;
   $('pulseAuthMethods').hidden=true;$('pulseAuthCode').hidden=false;
   $('pulseAuthTitle').textContent='Проверь свою почту';
   $('pulseAuthLead').textContent='Мы отправили одноразовый код на '+email+'.';
@@ -1670,7 +1673,36 @@ async function initializePulseAuth(){
   showRegistration();
  }catch(e){console.error('Session initialization failed',e);showRegistration(pulseFriendlyAuthError(e,'Не удалось проверить сессию. Проверь соединение и обнови страницу.'))}
 }
-async function handlePulseSession(session){let user=session.user;if(!user||pulseLoadingUser===user.id||pulseUser?.id===user.id)return;pulseLoadingUser=user.id;pulseAuthMessage('');try{await pulsePersistConsents(user);let {data,error}=await pulseClient.from('user_data').select('data').eq('user_id',user.id).maybeSingle();if(error)throw error;if(data?.data&&validDB({...defaults,...data.data})){db={...defaults,...data.data,settings:{...defaults.settings,...(data.data.settings||{})}}}else{db=JSON.parse(JSON.stringify(defaults));let {error:saveError}=await pulseClient.from('user_data').upsert({user_id:user.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(saveError)throw saveError}pulseUser=user;db.settings=db.settings||{};if(!db.settings.profileName)db.settings.profileName=user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'';render();$('entryLayer').classList.remove('open');if(!localStorage.getItem(ENTRY_KEY)){localStorage.setItem(ENTRY_KEY,'1');showTutorial(0)}else go((db.settings||{}).startPage||'home');toast('Аккаунт подключён')}catch(e){pulseLoadingUser='';showRegistration('Не удалось загрузить данные аккаунта. '+(e.message||'Попробуй ещё раз.'));return}pulseLoadingUser=''}
+async function handlePulseSession(session){
+ const user=session?.user;
+ if(!user||pulseLoadingUser===user.id||pulseUser?.id===user.id)return;
+ pulseLoadingUser=user.id;pulseAuthMessage('');
+ try{
+  await pulsePersistConsents(user);
+  const {data,error}=await pulseClient.from('user_data').select('data').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  if(data?.data){
+   const stored={...defaults,...data.data};
+   if(!validDB(stored))throw new Error('Сохранённые финансовые данные имеют неподдерживаемый формат. Они не были перезаписаны. Обратись к разработчику или восстанови резервную копию.');
+   db={...defaults,...data.data,settings:{...defaults.settings,...(data.data.settings||{})}};
+  }else{
+   db=JSON.parse(JSON.stringify(defaults));
+   const {error:saveError}=await pulseClient.from('user_data').upsert({user_id:user.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(saveError)throw saveError;
+  }
+  pulseUser=user;db.settings=db.settings||{};
+  if(!db.settings.profileName)db.settings.profileName=user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split('@')[0]||'';
+  render();$('entryLayer').classList.remove('open');
+  if(!localStorage.getItem(ENTRY_KEY)){localStorage.setItem(ENTRY_KEY,'1');showTutorial(0)}
+  else go((db.settings||{}).startPage||'home');
+  toast('Аккаунт подключён');
+ }catch(e){
+  console.error('Account data load failed',e);pulseLoadingUser='';
+  showRegistration(pulseFriendlyAuthError(e,'Не удалось загрузить данные аккаунта. Попробуй ещё раз.'));
+  return;
+ }
+ pulseLoadingUser='';
+}
 function save(){
  if(!pulseUser)return;
  clearTimeout(pulseSaveTimer);
@@ -1750,7 +1782,7 @@ function removeExpenseCategory(i){if(!Array.isArray(db.expenseCategories)||!db.e
 function renderSettings(){let s=db.settings||{};renderExpenseCategories();if(!s.themeInitialized){s.theme='dark';s.themeInitialized=true;db.settings=s}if($('profileName'))$('profileName').value=s.profileName||'';if($('authAccountEmail'))$('authAccountEmail').textContent=pulseUser?.email||'Не подключён';if($('themeSetting'))$('themeSetting').value=s.theme||'dark';if($('currencySetting'))$('currencySetting').value=currencyCode(s.currency||'RUB');if($('compactSetting'))$('compactSetting').checked=!!s.compact;if($('hideAmountsSetting'))$('hideAmountsSetting').checked=!!s.hideAmounts;if($('reduceMotionSetting'))$('reduceMotionSetting').checked=!!s.reduceMotion;if($('voiceSetting'))$('voiceSetting').checked=!!s.voiceReplies;if($('assistantVoiceSetting'))refreshAssistantVoices();if($('startPageSetting'))$('startPageSetting').value=s.startPage||'home';if($('confirmDeleteSetting'))$('confirmDeleteSetting').checked=s.confirmDelete!==false;if($('settingsTxCount'))$('settingsTxCount').textContent=db.tx.length.toLocaleString('ru-RU');if($('settingsAccountCount'))$('settingsAccountCount').textContent=db.accounts.length.toLocaleString('ru-RU');if($('settingsDataSize'))$('settingsDataSize').textContent=(new Blob([JSON.stringify(db)]).size/1024).toFixed(1).replace('.',',')+' КБ';applySettings()}
 function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='pulse-backup.json';a.click();URL.revokeObjectURL(u)}
 let confirmActionType='';
-function confirmAction(type){confirmActionType=type;let reset=type==='reset';$('actionConfirmMark').textContent=reset?'!':'↗';$('actionConfirmTitle').textContent=reset?'Полный сброс приложения':'Выйти из аккаунта';$('actionConfirmText').textContent=reset?'Будут удалены все счета, операции, бюджеты, долги, цели, платежи, настройки и локальный профиль. Это действие нельзя отменить.':'Ты выйдешь из аккаунта на этом устройстве. Финансовые данные останутся в облаке и будут доступны после следующего входа.';$('actionConfirmAccept').textContent=reset?'Удалить всё':'Выйти';$('actionConfirmAccept').className=reset?'btn danger':'btn primary';$('actionConfirmAccept').onclick=reset?confirmResetData:confirmLogout;$('actionConfirm').classList.add('open');$('actionConfirm').setAttribute('aria-hidden','false')}
+function confirmAction(type){confirmActionType=type;let reset=type==='reset';$('actionConfirmMark').textContent=reset?'!':'↗';$('actionConfirmTitle').textContent=reset?'Полный сброс приложения':'Выйти из аккаунта';$('actionConfirmText').textContent=reset?'Будут удалены счета, операции, бюджеты, долги, цели, платежи и настройки этого аккаунта на всех устройствах. Это действие нельзя отменить. Перед сбросом экспортируй резервную копию.':'Ты выйдешь из аккаунта на этом устройстве. Финансовые данные останутся в облаке и будут доступны после следующего входа.';$('actionConfirmAccept').textContent=reset?'Удалить всё':'Выйти';$('actionConfirmAccept').className=reset?'btn danger':'btn primary';$('actionConfirmAccept').onclick=reset?confirmResetData:confirmLogout;$('actionConfirm').classList.add('open');$('actionConfirm').setAttribute('aria-hidden','false')}
 function closeActionConfirm(){$('actionConfirm').classList.remove('open');$('actionConfirm').setAttribute('aria-hidden','true');confirmActionType=''}
 async function confirmResetData(){closeActionConfirm();db=JSON.parse(JSON.stringify(defaults));save();render();showRegistration();toast('Данные на этом аккаунте сброшены')}
 async function confirmLogout(){
