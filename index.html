@@ -1247,7 +1247,21 @@ html[data-theme="light"] .logo,html[data-theme="light"] .mobile-brand .logo{
   background:linear-gradient(145deg,#526e5d 0%,#263c32 100%)!important;
   color:#e7dfc9!important;
 }
-</style></head><body>
+<style id="registration-brand-mark-match">
+/* Keep the registration brand mark identical to the loading-screen mark */
+.entry-brand-mark{
+  background:linear-gradient(145deg,#526e5d 0%,#263c32 100%)!important;
+  color:#e7dfc9!important;
+  border:1px solid rgba(231,223,201,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 5px 14px rgba(0,0,0,.18)!important;
+}
+.entry-brand-mark svg{width:29px!important;height:29px!important;display:block}
+html[data-theme="light"] .entry-brand-mark{
+  background:linear-gradient(145deg,#526e5d 0%,#263c32 100%)!important;
+  color:#e7dfc9!important;
+  border-color:rgba(231,223,201,.24)!important;
+}
+</style></style></head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="accounts"><span>▣</span>Счета и кошельки</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
 <div><div class="navlabel">ПЛАНИРОВАНИЕ</div><nav class="nav"><button data-page="planning"><span>▦</span>Бюджеты и планы</button><button data-page="debts"><span>⇄</span>Долги</button><button data-page="goals"><span>◎</span>Финансовые цели</button><button data-page="bills"><span>◷</span>Обязательные платежи</button></nav></div>
