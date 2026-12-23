@@ -916,6 +916,36 @@ html[data-theme="dark"] .tablewrap{background:#1c2421!important;border-color:#34
   html[data-theme="dark"] *,html[data-theme="dark"] *::before,html[data-theme="dark"] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Settings icon pass: replace pale/white glyphs with muted warm-green contrast */
+html[data-theme="dark"] #page-settings .settings-icon{
+  background:#303d33!important;
+  color:#b8c9ad!important;
+  border:1px solid #405044!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] #page-settings .settings-danger .settings-icon{
+  background:#3b302d!important;
+  color:#c99a8c!important;
+  border-color:#59413b!important;
+}
+html[data-theme="dark"] #page-settings .settings-link-symbol{
+  background:#303d33!important;
+  color:#b8c9ad!important;
+  border:1px solid #405044!important;
+}
+html[data-theme="dark"] #page-settings .settings-link-arrow{
+  color:#9baa91!important;
+}
+html[data-theme="dark"] #page-settings .settings-link:hover .settings-link-symbol{
+  background:#39483b!important;
+  color:#c7d4b9!important;
+}
+html[data-theme="dark"] #page-settings .settings-title .settings-icon,
+html[data-theme="dark"] #page-settings .settings-link-group .settings-link-symbol{
+  -webkit-text-fill-color:currentColor!important;
+}
+
 </style>
 <style id="pulse-dark-no-white">
 html[data-theme="dark"]{
