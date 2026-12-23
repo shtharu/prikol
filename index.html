@@ -1940,8 +1940,9 @@ render();applySettings();startEntryFlow();
 </style>
 <style id="pulse-tablet-settings-layout">
 @media (min-width:651px) and (max-width:850px){
-  #page-settings .settings-grid{display:block!important;column-count:2;column-gap:14px;column-fill:balance}
-  #page-settings .settings-grid>.settings-card{display:inline-block;width:100%;margin:0 0 14px;vertical-align:top;break-inside:avoid;page-break-inside:avoid}
+  #page-settings .settings-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:14px}
+  #page-settings .settings-grid>.settings-card{display:block;width:100%;margin:0;min-width:0;break-inside:avoid}
+  #page-settings .settings-grid>.settings-danger{grid-column:1/-1}
 }
 @media (max-width:650px){
   #page-settings .settings-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
