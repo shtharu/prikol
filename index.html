@@ -1113,7 +1113,7 @@ html[data-theme=light] #toast[data-type=success]{background:linear-gradient(145d
 #toast .pulse-toast-message{min-width:0;flex:1}
 #toast .pulse-toast-close{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:inherit;cursor:pointer;opacity:.82;transition:background .16s ease,opacity .16s ease,transform .16s ease}
 #toast .pulse-toast-close:active{transform:scale(.9);opacity:1}
-#toast .pulse-toast-close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#toast .pulse-toast-close{font-size:20px;line-height:1}
 #toast.toast-hiding{opacity:0;transform:translate(-50%,18px) scale(.96);pointer-events:none}
 @media(prefers-reduced-motion:reduce){#toast .pulse-toast-close{transition:none}}
 @media(prefers-reduced-motion:reduce){#toast,#toast.toast-visible{animation:none!important;transition:none!important;filter:none!important;transform:translate(-50%,0) scale(1)}}
@@ -1465,15 +1465,14 @@ function dismissToast(){
 function toast(s,type='info'){
  const el=$('toast');if(!el)return;
  if(!el.dataset.swipeReady){
-  el.dataset.swipeReady='1';let sx=0,sy=0;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.pulse-toast-close'))return;sx=e.clientX;sy=e.clientY});
-  el.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>55||dy>45)dismissToast()});
-  el.addEventListener('click',e=>{if(e.target.closest('.pulse-toast-close'))dismissToast()});
+  el.dataset.swipeReady='1';let startX=0,startY=0;
+  el.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY}},{passive:true});
+  el.addEventListener('touchend',e=>{if(!e.changedTouches||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55||dy>45)dismissToast()},{passive:true});
  }
- el.replaceChildren();
- const message=document.createElement('span');message.className='pulse-toast-message';message.textContent=String(s||'');
- const close=document.createElement('button');close.type='button';close.className='pulse-toast-close';close.setAttribute('aria-label','Закрыть уведомление');close.title='Закрыть';close.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
- el.append(message,close);el.dataset.type=type;el.style.display='flex';
+ el.textContent=String(s||'');
+ let close=el.querySelector('.pulse-toast-close');
+ if(!close){close=document.createElement('button');close.type='button';close.className='pulse-toast-close';close.setAttribute('aria-label','Закрыть уведомление');close.textContent='×';close.addEventListener('click',dismissToast);el.appendChild(close)}
+ el.dataset.type=type;el.style.display='flex';
  if(pulseToastHideTimer){clearTimeout(pulseToastHideTimer);pulseToastHideTimer=null}
  el.classList.remove('toast-hiding','toast-visible');void el.offsetWidth;el.classList.add('toast-visible');
  el.setAttribute('role',type==='error'?'alert':'status');
