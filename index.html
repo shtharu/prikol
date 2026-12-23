@@ -772,7 +772,151 @@ html[data-theme=light] .entry-consent-card a,html[data-theme=light] .entry-priva
 .splash-mark,.entry-brand-mark{display:grid;place-items:center}
 .splash-mark svg{width:39px;height:39px;display:block}
 .entry-brand-mark svg{width:29px;height:29px;display:block}
-.mic-icon{display:inline-block;width:19px;height:19px;flex:0 0 19px;vertical-align:middle;stroke:currentColor}.assistant-avatar .mic-icon{width:24px;height:24px;flex-basis:24px}.assistant-compose-row .ai-icon-btn{display:inline-flex;align-items:center;justify-content:center}.assistant-avatar{display:flex;align-items:center;justify-content:center}.debt-row{cursor:pointer;border-radius:10px;padding-left:9px;padding-right:9px;margin:2px -9px;transition:background .16s,transform .16s}.debt-row:hover{background:#f5f8f5}.debt-row:focus-visible{outline:2px solid #6b9b84;outline-offset:2px}.debt-card-layer{position:fixed;inset:0;z-index:45;background:#14251f88;display:none;align-items:flex-end;justify-content:center;padding:14px}.debt-card-layer.open{display:flex}.debt-card-sheet{width:min(520px,100%);max-height:min(88dvh,760px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#172b3a);border:1px solid var(--line,#e6ebef);border-radius:22px;padding:20px;box-shadow:0 20px 70px #10251c35;animation:debtCardIn .2s ease-out}.debt-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.debt-card-top h2{font-size:19px;margin:0;overflow-wrap:anywhere}.debt-card-kind{font-size:11px;color:var(--muted);margin:6px 0 18px}.debt-card-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.debt-card-metric{background:#f3f6f3;border:1px solid #e8eee8;border-radius:13px;padding:13px}.debt-card-metric span{display:block;color:#758391;font-size:10px;margin-bottom:6px}.debt-card-metric b{font-size:18px;letter-spacing:-.03em}.debt-card-note{margin-top:17px}.debt-card-note label{display:block;font-size:12px;font-weight:650;margin-bottom:7px}.debt-card-note textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}.debt-card-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.debt-card-actions .btn{min-height:42px}@keyframes debtCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:600px){.debt-card-layer{align-items:center}}@media(prefers-reduced-motion:reduce){.debt-card-sheet,.debt-row{animation:none;transition:none}}</style>
+.mic-icon{display:inline-block;width:19px;height:19px;flex:0 0 19px;vertical-align:middle;stroke:currentColor}.assistant-avatar .mic-icon{width:24px;height:24px;flex-basis:24px}.assistant-compose-row .ai-icon-btn{display:inline-flex;align-items:center;justify-content:center}.assistant-avatar{display:flex;align-items:center;justify-content:center}.debt-row{cursor:pointer;border-radius:10px;padding-left:9px;padding-right:9px;margin:2px -9px;transition:background .16s,transform .16s}.debt-row:hover{background:#f5f8f5}.debt-row:focus-visible{outline:2px solid #6b9b84;outline-offset:2px}.debt-card-layer{position:fixed;inset:0;z-index:45;background:#14251f88;display:none;align-items:flex-end;justify-content:center;padding:14px}.debt-card-layer.open{display:flex}.debt-card-sheet{width:min(520px,100%);max-height:min(88dvh,760px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#172b3a);border:1px solid var(--line,#e6ebef);border-radius:22px;padding:20px;box-shadow:0 20px 70px #10251c35;animation:debtCardIn .2s ease-out}.debt-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.debt-card-top h2{font-size:19px;margin:0;overflow-wrap:anywhere}.debt-card-kind{font-size:11px;color:var(--muted);margin:6px 0 18px}.debt-card-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.debt-card-metric{background:#f3f6f3;border:1px solid #e8eee8;border-radius:13px;padding:13px}.debt-card-metric span{display:block;color:#758391;font-size:10px;margin-bottom:6px}.debt-card-metric b{font-size:18px;letter-spacing:-.03em}.debt-card-note{margin-top:17px}.debt-card-note label{display:block;font-size:12px;font-weight:650;margin-bottom:7px}.debt-card-note textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}.debt-card-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.debt-card-actions .btn{min-height:42px}@keyframes debtCardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(min-width:600px){.debt-card-layer{align-items:center}}@media(prefers-reduced-motion:reduce){.debt-card-sheet,.debt-row{animation:none;transition:none}}
+/* Dark theme audit — dashboard icon contrast and consistent dark surfaces */
+html[data-theme="dark"] .dashboard-actions .action-tile{
+  background:#26332d!important;
+  border:1px solid #3b4a40!important;
+  color:#cbd6cc!important;
+}
+html[data-theme="dark"] .dashboard-actions .action-tile:hover,
+html[data-theme="dark"] .dashboard-actions .action-tile:active{
+  background:#2d3b33!important;
+  border-color:#536653!important;
+}
+html[data-theme="dark"] .dashboard-actions .action-symbol{
+  background:#35463a!important;
+  color:#b9c9b5!important;
+}
+html[data-theme="dark"] .overview-icon.debt-icon{background:#3a302d!important;color:#c69a8b!important}
+html[data-theme="dark"] .overview-icon.goal-icon{background:#303b30!important;color:#a8bd9d!important}
+html[data-theme="dark"] .overview-icon.bill-icon{background:#30383b!important;color:#a6bac0!important}
+html[data-theme="dark"] .overview-row>button{color:#aab8ae!important}
+html[data-theme="dark"] .mobile-brand .brand-copy b,
+html[data-theme="dark"] .brand b{color:#d7ded9!important;text-shadow:none!important}
+html[data-theme="dark"] .mobile-brand .brand-copy small,
+html[data-theme="dark"] .brand small{color:#a7b49f!important}
+
+/* Shared dark tokens for every screen, modal and interactive surface */
+html[data-theme="dark"] .page-context,
+html[data-theme="dark"] .page-context b,
+html[data-theme="dark"] .settings-title h2,
+html[data-theme="dark"] .settings-row b,
+html[data-theme="dark"] .settings-icon,
+html[data-theme="dark"] .analytics-head h2,
+html[data-theme="dark"] .analytics-card h2,
+html[data-theme="dark"] .analytics-insights b,
+html[data-theme="dark"] .category-label b,
+html[data-theme="dark"] .category-line>strong,
+html[data-theme="dark"] .insight-row b,
+html[data-theme="dark"] .debt-card-top h2,
+html[data-theme="dark"] .debt-card-note label,
+html[data-theme="dark"] .info-head h2,
+html[data-theme="dark"] .feedback-sheet h2,
+html[data-theme="dark"] .modal h2{color:#d7ded9!important}
+html[data-theme="dark"] .page-context span,
+html[data-theme="dark"] .settings-title p,
+html[data-theme="dark"] .settings-row small,
+html[data-theme="dark"] .settings-note,
+html[data-theme="dark"] .analytics-head p,
+html[data-theme="dark"] .analytics-toolbar,
+html[data-theme="dark"] .chart-legend,
+html[data-theme="dark"] .analytics-insights,
+html[data-theme="dark"] .category-label span,
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] .debt-card-kind,
+html[data-theme="dark"] .debt-card-metric span,
+html[data-theme="dark"] .debt-card-note .hint,
+html[data-theme="dark"] .info-content,
+html[data-theme="dark"] .feedback-sheet label{color:#929f98!important}
+html[data-theme="dark"] .analytics-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .info-sheet,
+html[data-theme="dark"] .feedback-sheet,
+html[data-theme="dark"] .entry-card,
+html[data-theme="dark"] .tutorial-card,
+html[data-theme="dark"] .action-confirm-card,
+html[data-theme="dark"] .debt-card-sheet{
+  background:#1c2421!important;color:#d7ded9!important;border-color:#344139!important;
+}
+html[data-theme="dark"] .analytics-toolbar select,
+html[data-theme="dark"] .settings-row select,
+html[data-theme="dark"] .info-content,
+html[data-theme="dark"] .feedback-sheet textarea,
+html[data-theme="dark"] .feedback-sheet select,
+html[data-theme="dark"] .debt-card-note textarea,
+html[data-theme="dark"] .entry-card input,
+html[data-theme="dark"] .entry-card select,
+html[data-theme="dark"] .entry-card textarea{
+  background:#202a25!important;color:#d7ded9!important;border-color:#3a4940!important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#78877e!important;opacity:1}
+html[data-theme="dark"] .overview-row,
+html[data-theme="dark"] .settings-row,
+html[data-theme="dark"] .settings-link,
+html[data-theme="dark"] .settings-doc-group,
+html[data-theme="dark"] .settings-version-line,
+html[data-theme="dark"] .analytics-card,
+html[data-theme="dark"] .category-line,
+html[data-theme="dark"] .insight-row{border-color:#303d35!important}
+html[data-theme="dark"] .bar,
+html[data-theme="dark"] .progress-track,
+html[data-theme="dark"] .category-bar,
+html[data-theme="dark"] .chart-track{background:#303b34!important}
+html[data-theme="dark"] .privacy-status,
+html[data-theme="dark"] .settings-status,
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .analytics-empty{background:#26332c!important;color:#aebbb0!important;border-color:#3a493e!important}
+html[data-theme="dark"] .more-link,
+html[data-theme="dark"] .settings-link{background:transparent!important}
+html[data-theme="dark"] .info-layer,
+html[data-theme="dark"] .feedback-layer,
+html[data-theme="dark"] .entry-layer,
+html[data-theme="dark"] .action-confirm-layer{background:#090f0dcc!important}
+html[data-theme="dark"] .info-head,
+html[data-theme="dark"] .feedback-head{background:#1c2421!important;border-color:#303d35!important}
+html[data-theme="dark"] .entry-feature,
+html[data-theme="dark"] .entry-local-note,
+html[data-theme="dark"] .entry-consent-card,
+html[data-theme="dark"] .tour-demo{background:#232e27!important;border-color:#3b4a40!important}
+html[data-theme="dark"] .entry-feature b,
+html[data-theme="dark"] .entry-local-note b,
+html[data-theme="dark"] .entry-consent-card b,
+html[data-theme="dark"] .tour-demo-row b{color:#d4ded5!important}
+html[data-theme="dark"] .entry-feature span,
+html[data-theme="dark"] .entry-local-note small,
+html[data-theme="dark"] .entry-consent-card small,
+html[data-theme="dark"] .entry-footnote{color:#9ba99e!important}
+html[data-theme="dark"] .entry-card-profile h2,
+html[data-theme="dark"] .entry-brand b{color:#d7ded9!important}
+html[data-theme="dark"] .entry-brand span,
+html[data-theme="dark"] .entry-kicker{color:#a6b59f!important}
+html[data-theme="dark"] .switch span{background:#39463d!important}
+html[data-theme="dark"] .switch input:checked+span{background:#6f8974!important}
+html[data-theme="dark"] .settings-link-symbol{background:#2b3930!important;color:#b9c9b5!important}
+html[data-theme="dark"] .settings-link-copy b{color:#d7ded9!important}
+html[data-theme="dark"] .settings-link-copy small,
+html[data-theme="dark"] .settings-link-caption,
+html[data-theme="dark"] .settings-link-arrow,
+html[data-theme="dark"] .settings-version-line{color:#929f98!important}
+html[data-theme="dark"] .chart-grid line,
+html[data-theme="dark"] .chart-grid path{stroke:#354239!important}
+html[data-theme="dark"] .debt-card-metric{background:#26332c!important;border-color:#39483e!important}
+html[data-theme="dark"] .debt-card-metric b{color:#d7ded9!important}
+html[data-theme="dark"] .btn.outline,
+html[data-theme="dark"] .import-label{background:#26332c!important;color:#cbd6cc!important;border-color:#3c4a40!important}
+html[data-theme="dark"] .btn.soft{background:#303e35!important;color:#c3d0c7!important}
+html[data-theme="dark"] .danger{color:#c58d85!important}
+html[data-theme="dark"] .action-confirm-card p{color:#a1aea5!important}
+html[data-theme="dark"] .legal-warning{background:#3a3027!important;color:#d0b99a!important;border-color:#5a4936!important}
+html[data-theme="dark"] .legal-fill{color:#c8a77d!important}
+html[data-theme="dark"] .tablewrap{background:#1c2421!important;border-color:#344139!important}
+@media(prefers-reduced-motion:reduce){
+  html[data-theme="dark"] *,html[data-theme="dark"] *::before,html[data-theme="dark"] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
 <style id="pulse-dark-no-white">
 html[data-theme="dark"]{
   color-scheme:dark!important;
