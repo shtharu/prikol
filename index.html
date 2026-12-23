@@ -1563,12 +1563,16 @@ async function requestTelegramCode(isResend=false){
  if(b){b.disabled=true;b.textContent='Отправляем код…'}
  try{
   const result=await pulseTelegramAuthRequest('send_code');
-  $('telegramCodeArea').hidden=false;
-  $('telegramLoginButton').hidden=true;
+  $('telegramCodeArea').hidden=false;$('telegramLoginButton').hidden=true;
   if(status)status.textContent=result.message||'Код отправлен в Telegram. Он действует 5 минут.';
   if(!isResend)$('telegramLoginCode').focus();
   pulseSetTelegramResendCooldown(45);
- }catch(e){if(status)status.textContent=e.message||'Не удалось отправить код.';pulseAuthMessage(e.message||'Не удалось отправить код.');if(b){b.disabled=false;b.textContent=isResend?'Отправить код повторно':'Продолжить через Telegram'}}
+ }catch(e){
+  console.error('Telegram code request failed',e);
+  const message=pulseFriendlyAuthError(e,'Не удалось отправить код в Telegram.');
+  if(status)status.textContent=message;pulseAuthMessage(message);
+  if(b){b.disabled=false;b.textContent=isResend?'Отправить код повторно':'Продолжить через Telegram'}
+ }
 }
 async function verifyTelegramCode(){
  const b=$('telegramVerifyButton'),status=$('telegramLoginStatus'),code=$('telegramLoginCode')?.value?.trim()||'';
@@ -1580,7 +1584,12 @@ async function verifyTelegramCode(){
   const {data,error}=await pulseClient.auth.verifyOtp({token_hash:result.hashed_token,type:'magiclink'});
   if(error||!data?.session)throw error||new Error('Не удалось создать сессию');
   await handlePulseSession(data.session);
- }catch(e){console.error('Telegram code login failed',e);if(status)status.textContent=e.message||'Не удалось войти. Проверь код.';pulseAuthMessage(e.message||'Ошибка авторизации');if(b){b.disabled=false;b.textContent='Подтвердить и войти'}}
+ }catch(e){
+  console.error('Telegram code login failed',e);
+  const message=pulseFriendlyAuthError(e,'Не удалось войти через Telegram.');
+  if(status)status.textContent=message;pulseAuthMessage(message);
+  if(b){b.disabled=false;b.textContent='Подтвердить и войти'}
+ }
 }
 function pulseAuthMessage(message,isError=true){
  let el=$('pulseAuthError');if(!el)return;
@@ -1740,7 +1749,14 @@ let confirmActionType='';
 function confirmAction(type){confirmActionType=type;let reset=type==='reset';$('actionConfirmMark').textContent=reset?'!':'↗';$('actionConfirmTitle').textContent=reset?'Полный сброс приложения':'Выйти из аккаунта';$('actionConfirmText').textContent=reset?'Будут удалены все счета, операции, бюджеты, долги, цели, платежи, настройки и локальный профиль. Это действие нельзя отменить.':'Ты выйдешь из аккаунта на этом устройстве. Финансовые данные останутся в облаке и будут доступны после следующего входа.';$('actionConfirmAccept').textContent=reset?'Удалить всё':'Выйти';$('actionConfirmAccept').className=reset?'btn danger':'btn primary';$('actionConfirmAccept').onclick=reset?confirmResetData:confirmLogout;$('actionConfirm').classList.add('open');$('actionConfirm').setAttribute('aria-hidden','false')}
 function closeActionConfirm(){$('actionConfirm').classList.remove('open');$('actionConfirm').setAttribute('aria-hidden','true');confirmActionType=''}
 async function confirmResetData(){closeActionConfirm();db=JSON.parse(JSON.stringify(defaults));save();render();showRegistration();toast('Данные на этом аккаунте сброшены')}
-async function confirmLogout(){closeActionConfirm();await pulseClient.auth.signOut();pulseUser=null;localStorage.removeItem(ENTRY_KEY);showRegistration();toast('Ты вышел из аккаунта')}
+async function confirmLogout(){
+ closeActionConfirm();
+ try{
+  const {error}=await pulseClient.auth.signOut();
+  if(error)throw error;
+  pulseUser=null;localStorage.removeItem(ENTRY_KEY);showRegistration();toast('Ты вышел из аккаунта');
+ }catch(e){console.error('Sign out failed',e);toast(pulseFriendlyAuthError(e,'Не удалось завершить сеанс. Попробуй ещё раз.'),'error')}
+}
 function resetData(){confirmAction('reset')}
 $('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!validDB(v))throw Error('invalid schema');db={...defaults,...v};render();toast('Данные импортированы')}catch(e){toast('Файл повреждён или имеет неподдерживаемый формат')}e.target.value=''};r.readAsText(f)};
 $('txSearch').oninput=renderOperations;$('txFilter').onchange=renderOperations;
