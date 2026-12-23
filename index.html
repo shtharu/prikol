@@ -661,10 +661,16 @@ html[data-theme="dark"] #page-more .more-link:focus-visible{outline:2px solid #7
 .action-confirm-actions .btn{min-width:112px;min-height:42px}
 :root[data-theme="light"] .action-confirm-card{background:#fff;color:#20312a;border-color:#e4e9e3}
 :root[data-theme="light"] .action-confirm-card p{color:#718078}
-@media(max-width:900px){
+/* На планшетах сохраняем две колонки: правая группа настроек
+   (конфиденциальность и информация) остаётся рядом с остальными блоками. */
+@media(max-width:900px) and (min-width:651px){
+ .settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .settings-card{padding:16px}
+ .settings-danger{grid-column:1/-1}
+}
+@media(max-width:650px){
  .settings-grid{grid-template-columns:minmax(0,1fr)}
  .settings-danger{grid-column:auto}
- .settings-card{padding:16px}
 }
 @media(max-width:520px){
  .settings-card{padding:14px}
