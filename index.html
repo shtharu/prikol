@@ -1120,7 +1120,7 @@ async function requestTelegramCode(isResend=false){
 }
 async function verifyTelegramCode(){
  const b=$('telegramVerifyButton'),status=$('telegramLoginStatus'),code=$('telegramLoginCode')?.value?.trim()||'';
- if(!/^\\d{6}$/.test(code)){if(status)status.textContent='Введи шестизначный код из сообщения бота.';return}
+ if(!/^\d{6}$/.test(code)){if(status)status.textContent='Введи шестизначный код из сообщения бота.';return}
  if(b){b.disabled=true;b.textContent='Проверяем…'}
  try{
   const result=await pulseTelegramAuthRequest('verify_code',code);
