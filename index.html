@@ -1383,7 +1383,11 @@ function pulseGetTelegramIdentity(){
  }catch(e){return ''}
 }
 const pulseTelegramIdentity=pulseGetTelegramIdentity();
-const pulseTelegramContext=!!(window.Telegram?.WebApp||window.parent?.Telegram?.WebApp||new URLSearchParams(location.search).has('tgWebAppData')||new URLSearchParams(location.search).has('tgWebAppVersion'));
+function pulseIsTelegramContext(){
+ try{return !!(window.Telegram?.WebApp||window.parent?.Telegram?.WebApp||new URLSearchParams(location.search).has('tgWebAppData')||new URLSearchParams(location.search).has('tgWebAppVersion'))}
+ catch(e){return !!(window.Telegram?.WebApp||new URLSearchParams(location.search).has('tgWebAppData')||new URLSearchParams(location.search).has('tgWebAppVersion'))}
+}
+const pulseTelegramContext=pulseIsTelegramContext();
 const pulseAuthNamespace=pulseTelegramContext?(pulseTelegramIdentity?'telegram-'+pulseTelegramIdentity:'telegram-temporary-'+(crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2))):'web';
 const pulseAuthStorage={
  getItem(key){
