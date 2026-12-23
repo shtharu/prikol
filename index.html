@@ -1092,6 +1092,17 @@ html[data-theme="dark"] .debt-progress-track{background:#343e36!important}.debt-
 @media(max-width:520px){.goal-progress-card{padding:12px;gap:8px}.goal-progress-actions{gap:4px}.goal-progress-actions .btn{padding:8px 9px;font-size:10px}.debt-progress{max-width:190px}}
 @media(prefers-reduced-motion:reduce){.goal-progress-fill{transition:none}}
 
+/* Bottom floating notification island */
+#toast{position:fixed;left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom));width:max-content;max-width:min(calc(100vw - 32px),520px);min-height:48px;box-sizing:border-box;align-items:center;justify-content:center;padding:12px 18px 12px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:#263c32;color:#e1e9e3;box-shadow:0 12px 34px rgba(0,0,0,.24),0 2px 8px rgba(0,0,0,.12);font-size:13px;font-weight:550;line-height:1.4;text-align:center;white-space:normal;overflow-wrap:anywhere;z-index:1000;opacity:0;transform:translate(-50%,14px) scale(.98);pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
+#toast.toast-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast[data-type=error]{background:#49302e;color:#f0dfda;border-color:rgba(222,151,137,.2)}
+#toast[data-type=success]{background:#2c4638;color:#e1eee4;border-color:rgba(151,190,157,.18)}
+html[data-theme=light] #toast{background:#294b3d;color:#edf2ed;box-shadow:0 10px 28px rgba(24,43,33,.2)}
+html[data-theme=light] #toast[data-type=error]{background:#7b3934;color:#fff0ec}
+html[data-theme=light] #toast[data-type=success]{background:#365b43;color:#eff8f0}
+@media(max-width:850px){#toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);min-height:46px;padding:11px 16px}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+
 </style>
 <style id="pulse-dark-no-white">
 html[data-theme="dark"]{
@@ -1431,10 +1442,12 @@ const ym=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1)
 let pulseToastTimer=null;
 function toast(s,type='info'){
  const el=$('toast');if(!el)return;
- el.textContent=String(s||'');el.dataset.type=type;el.style.display='block';
- el.setAttribute('role',type==='error'?'alert':'status');el.setAttribute('aria-live',type==='error'?'assertive':'polite');
+ el.textContent=String(s||'');el.dataset.type=type;el.style.display='flex';
+ el.classList.remove('toast-visible');void el.offsetWidth;el.classList.add('toast-visible');
+ el.setAttribute('role',type==='error'?'alert':'status');
+ el.setAttribute('aria-live',type==='error'?'assertive':'polite');
  if(pulseToastTimer)clearTimeout(pulseToastTimer);
- pulseToastTimer=setTimeout(()=>{el.style.display='none';pulseToastTimer=null},3200);
+ pulseToastTimer=setTimeout(()=>{el.classList.remove('toast-visible');setTimeout(()=>{if(!el.classList.contains('toast-visible'))el.style.display='none'},220);pulseToastTimer=null},type==='error'?5600:4200);
 }
 function go(p){currentPage=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));let b=document.querySelector('[data-page="'+p+'"]');$('pageTitle').textContent=p==='assistant'?'Помощник':b?Array.from(b.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():'Пульс';$('assistantFab').style.display=p==='assistant'?'none':'grid';}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
@@ -1515,7 +1528,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(currentPage==='a
 
 const ENTRY_KEY='pulse-entry-v2';
 function startEntryFlow(){setTimeout(async()=>{$('entrySplash').classList.add('hide');await initializePulseAuth()},450)}
-function showRegistration(message=''){let layer=$('entryLayer');layer.classList.add('open');layer.innerHTML="<div class='entry-card entry-card-profile pulse-auth-card'><div class='entry-brand'><div class='entry-brand-mark' role='img' aria-label='Знак Пульса'><svg viewBox='0 0 40 40' aria-hidden='true'><path d='M5 21h7l4-10 7 19 5-13 3 4h4' fill='none' stroke='currentColor' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></svg></div><div><b>Пульс</b><span>НЕБАНК · ЛИЧНЫЕ ФИНАНСЫ</span></div></div><div class='entry-kicker'>ЛИЧНЫЙ АККАУНТ</div><h2 id='pulseAuthTitle'>Войди или создай аккаунт</h2><p class='entry-lead' id='pulseAuthLead'>Твои финансы будут доступны на всех устройствах.</p><div class='pulse-auth-error' id='pulseAuthError' role='status'>"+esc(message)+"</div><div id='pulseAuthMethods'>"+(pulseIsTelegramMiniApp()?"<button class='btn primary pulse-auth-provider pulse-auth-telegram' id='telegramLoginButton' onclick='requestTelegramCode()'>Продолжить через Telegram</button><div id='telegramCodeArea' hidden>":"<div id='telegramWidgetMount' style='display:flex;justify-content:center;min-height:44px;margin:12px 0'></div><p class='entry-footnote' style='text-align:center'>Вход через твой аккаунт Telegram</p><div id='telegramCodeArea' hidden>")+"<div class='field'><label for='telegramLoginCode'>Шестизначный код из сообщения бота</label><input id='telegramLoginCode' type='text' inputmode='numeric' autocomplete='one-time-code' maxlength='6' placeholder='000000'></div><button class='btn primary pulse-auth-submit' id='telegramVerifyButton' onclick='verifyTelegramCode()'>Подтвердить и войти</button><button type='button' class='pulse-auth-resend' id='telegramResendButton' onclick='requestTelegramCode(true)' disabled>Отправить код повторно</button><p id='telegramLoginStatus' class='entry-footnote' aria-live='polite'></p></div>"+"<button class='btn outline pulse-auth-provider' onclick='pulseOAuth(&quot;google&quot;)'><span class='pulse-google-mark'>G</span> Продолжить с Google</button><button class='btn outline pulse-auth-provider' onclick='pulseOAuth(&quot;custom:yandex&quot;)'><span class='pulse-yandex-mark'>Я</span> Продолжить с Яндексом</button><div class='pulse-auth-separator'><span>или через почту</span></div><div class='field'><label for='pulseAuthEmail'>Электронная почта</label><input id='pulseAuthEmail' type='email' maxlength='254' autocomplete='email' placeholder='name@example.com'></div><button class='btn primary pulse-auth-submit' onclick='pulseSendCode()'>Получить код на почту</button></div><div id='pulseAuthCode' hidden><div class='field'><label for='pulseAuthToken'>Код из письма</label><input id='pulseAuthToken' inputmode='numeric' autocomplete='one-time-code' maxlength='8' placeholder='Введите код'></div><button class='btn primary pulse-auth-submit' onclick='pulseVerifyCode()'>Подтвердить и войти</button><button class='btn outline pulse-auth-back' onclick='pulseBackToEmail()'>Изменить почту</button></div><button type='button' class='btn outline pulse-auth-provider' style='margin:14px 0 4px' onclick='enterTemporaryGuestMode()'>Временно пропустить регистрацию</button><div class='entry-consent-stack' id='pulseConsentStack'><label class='entry-consent entry-consent-card entry-required'><input id='pulseTermsConsent' type='checkbox' onchange='updateRegistrationState()'><span><b>Принимаю Пользовательское соглашение</b><small><a href='#' data-doc='terms' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Пользовательское соглашение</a></small></span></label><label class='entry-consent entry-consent-card entry-required'><input id='pulsePersonalConsent' type='checkbox' onchange='updateRegistrationState()'><span><b>Согласен на обработку персональных данных</b><small><a href='#' data-doc='consent' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Согласие на обработку данных</a> · <a href='#' data-doc='privacy' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Конфиденциальность</a></small></span></label><div class='entry-newsletter-block'><label class='entry-consent entry-consent-card'><input id='pulseNewsletterConsent' type='checkbox' onchange='toggleNewsletterEmail()'><span><b>Хочу получать новости и предложения Пульса</b><small><a href='#' data-doc='newsletter' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Условия рассылки</a></small></span></label></div></div><p class='pulse-auth-requirements' id='pulseConsentHint' role='status' aria-live='polite'></p><p class='entry-footnote'>Продолжая, ты создаёшь личный аккаунт. Данные финансового учёта сохраняются в защищённой базе и доступны только после входа в аккаунт.</p></div>";if(!pulseIsTelegramMiniApp())pulseMountTelegramWidget();updateRegistrationState();}
+function showRegistration(message=''){let layer=$('entryLayer');layer.classList.add('open');layer.innerHTML="<div class='entry-card entry-card-profile pulse-auth-card'><div class='entry-brand'><div class='entry-brand-mark' role='img' aria-label='Знак Пульса'><svg viewBox='0 0 40 40' aria-hidden='true'><path d='M5 21h7l4-10 7 19 5-13 3 4h4' fill='none' stroke='currentColor' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/></svg></div><div><b>Пульс</b><span>НЕБАНК · ЛИЧНЫЕ ФИНАНСЫ</span></div></div><div class='entry-kicker'>ЛИЧНЫЙ АККАУНТ</div><h2 id='pulseAuthTitle'>Войди или создай аккаунт</h2><p class='entry-lead' id='pulseAuthLead'>Твои финансы будут доступны на всех устройствах.</p><div class='pulse-auth-error' id='pulseAuthError' role='status'>"+esc(message)+"</div><div id='pulseAuthMethods'>"+(pulseIsTelegramMiniApp()?"<button class='btn primary pulse-auth-provider pulse-auth-telegram' id='telegramLoginButton' onclick='requestTelegramCode()'>Продолжить через Telegram</button><div id='telegramCodeArea' hidden>":"<div id='telegramWidgetMount' style='display:flex;justify-content:center;min-height:44px;margin:12px 0'></div><p class='entry-footnote' style='text-align:center'>Вход через твой аккаунт Telegram</p><div id='telegramCodeArea' hidden>")+"<div class='field'><label for='telegramLoginCode'>Шестизначный код из сообщения бота</label><input id='telegramLoginCode' type='text' inputmode='numeric' autocomplete='one-time-code' maxlength='6' placeholder='000000'></div><button class='btn primary pulse-auth-submit' id='telegramVerifyButton' onclick='verifyTelegramCode()'>Подтвердить и войти</button><button type='button' class='pulse-auth-resend' id='telegramResendButton' onclick='requestTelegramCode(true)' disabled>Отправить код повторно</button><p id='telegramLoginStatus' class='entry-footnote' aria-live='polite'></p></div>"+"<button class='btn outline pulse-auth-provider' onclick='pulseOAuth(&quot;google&quot;)'><span class='pulse-google-mark'>G</span> Продолжить с Google</button><button class='btn outline pulse-auth-provider' onclick='pulseOAuth(&quot;custom:yandex&quot;)'><span class='pulse-yandex-mark'>Я</span> Продолжить с Яндексом</button><div class='pulse-auth-separator'><span>или через почту</span></div><div class='field'><label for='pulseAuthEmail'>Электронная почта</label><input id='pulseAuthEmail' type='email' maxlength='254' autocomplete='email' placeholder='name@example.com'></div><button class='btn primary pulse-auth-submit' onclick='pulseSendCode()'>Получить код на почту</button></div><div id='pulseAuthCode' hidden><div class='field'><label for='pulseAuthToken'>Код из письма</label><input id='pulseAuthToken' inputmode='numeric' autocomplete='one-time-code' maxlength='8' placeholder='Введите код'></div><button class='btn primary pulse-auth-submit' onclick='pulseVerifyCode()'>Подтвердить и войти</button><button class='btn outline pulse-auth-back' onclick='pulseBackToEmail()'>Изменить почту</button></div><button type='button' class='btn outline pulse-auth-provider' style='margin:14px 0 4px' onclick='enterTemporaryGuestMode()'>Временно пропустить регистрацию</button><div class='entry-consent-stack' id='pulseConsentStack'><label class='entry-consent entry-consent-card entry-required'><input id='pulseTermsConsent' type='checkbox' onchange='updateRegistrationState()'><span><b>Принимаю Пользовательское соглашение</b><small><a href='#' data-doc='terms' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Пользовательское соглашение</a></small></span></label><label class='entry-consent entry-consent-card entry-required'><input id='pulsePersonalConsent' type='checkbox' onchange='updateRegistrationState()'><span><b>Согласен на обработку персональных данных</b><small><a href='#' data-doc='consent' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Согласие на обработку данных</a> · <a href='#' data-doc='privacy' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Конфиденциальность</a></small></span></label><div class='entry-newsletter-block'><label class='entry-consent entry-consent-card'><input id='pulseNewsletterConsent' type='checkbox' onchange='toggleNewsletterEmail()'><span><b>Хочу получать новости и предложения Пульса</b><small><a href='#' data-doc='newsletter' onclick='event.preventDefault();event.stopPropagation();openInfo(this.dataset.doc)'>Условия рассылки</a></small></span></label></div></div><p class='entry-footnote'>Продолжая, ты создаёшь личный аккаунт. Данные финансового учёта сохраняются в защищённой базе и доступны только после входа в аккаунт.</p></div>";if(!pulseIsTelegramMiniApp())pulseMountTelegramWidget();updateRegistrationState();}
 function enterTemporaryGuestMode(){pulseUser=null;pulseLoadingUser='';db=JSON.parse(JSON.stringify(defaults));render();$('entryLayer').classList.remove('open');go('home');toast('Временный режим без регистрации · данные не синхронизируются')}
 function pulseIsTelegramMiniApp(){try{const tg=window.Telegram?.WebApp||window.parent?.Telegram?.WebApp;const q=new URLSearchParams(location.search);return !!(tg||q.has('tgWebAppData')||q.has('tgWebAppVersion')||q.has('tgWebAppPlatform'))}catch(e){return false}}
 function pulseTelegramInitData(){try{const tg=window.Telegram?.WebApp||window.parent?.Telegram?.WebApp;if(tg){tg.ready?.();tg.expand?.();return tg.initData||''}return new URLSearchParams(location.search).get('tgWebAppData')||''}catch(e){return ''}}
@@ -1595,8 +1608,8 @@ async function verifyTelegramCode(){
  }
 }
 function pulseAuthMessage(message,isError=true){
- let el=$('pulseAuthError');if(!el)return;
- el.textContent=message||'';el.classList.toggle('show',!!message);el.classList.toggle('success',!isError&&!!message);
+ if(!message)return;
+ toast(String(message),isError?'error':'success');
 }
 function pulseFriendlyAuthError(error,fallback){
  const raw=String(error?.message||error?.error_description||error||'').trim(),m=raw.toLowerCase();
@@ -1720,23 +1733,18 @@ function save(){
 const PULSE_CONSENT_VERSIONS={terms:'2026-12-23-v1',personal_data:'2026-12-23-v1',newsletter:'2026-12-23-v1'};
 function pulseCollectConsent(source){
  const terms=$('pulseTermsConsent'),personal=$('pulsePersonalConsent'),marketing=$('pulseNewsletterConsent');
- if(!terms?.checked){pulseAuthMessage('Для создания аккаунта нужно принять Пользовательское соглашение.');terms?.focus();return false}
- if(!personal?.checked){pulseAuthMessage('Отдельно подтверди согласие на обработку персональных данных.');personal?.focus();return false}
- const contact=null;
+ if(!terms?.checked||!personal?.checked){
+  toast(!terms?.checked&&!personal?.checked?'Отметь соглашение и согласие на обработку данных.':!terms?.checked?'Прими Пользовательское соглашение.':'Подтверди согласие на обработку персональных данных.','error');
+  (!terms?.checked?terms:personal)?.focus();
+  return false;
+ }
  const payload={source:String(source||'web'),terms:true,personal_data:true,newsletter:!!marketing?.checked,created_at:new Date().toISOString()};
- try{sessionStorage.setItem('pulse_pending_consents',JSON.stringify(payload))}catch(e){pulseAuthMessage('Не удалось сохранить выбор согласий. Разреши хранение данных сайта и попробуй снова.');return false}
- pulseAuthMessage('');return true;
+ try{sessionStorage.setItem('pulse_pending_consents',JSON.stringify(payload))}catch(e){toast('Не удалось сохранить согласия. Разреши хранение данных сайта и попробуй снова.','error');return false}
+ return true;
 }
 function toggleNewsletterEmail(){}
-function updateRegistrationState(){
- const terms=!!$('pulseTermsConsent')?.checked,personal=!!$('pulsePersonalConsent')?.checked,ok=terms&&personal;
- document.querySelectorAll('#pulseAuthMethods .pulse-auth-submit,#pulseAuthMethods .pulse-auth-provider,#pulseAuthCode .pulse-auth-submit').forEach(b=>{if(b)b.disabled=!ok});
- const hint=$('pulseConsentHint');
- if(hint){
-  hint.classList.toggle('ready',ok);
-  hint.textContent=ok?'Обязательные подтверждения отмечены. Теперь можно получить код или войти.':!terms&&!personal?'Чтобы получить код или войти, отметь две обязательные галочки выше: соглашение и согласие на обработку данных.':!terms?'Осталось принять Пользовательское соглашение.':'Осталось подтвердить согласие на обработку персональных данных.';
- }
-}
+function updateRegistrationState(){ /* Согласия проверяются при нажатии, чтобы показать подсказку внизу экрана. */ }
+
 async function pulsePersistConsents(user){
  let raw='';try{raw=sessionStorage.getItem('pulse_pending_consents')||''}catch(e){}
  if(!raw)return;
