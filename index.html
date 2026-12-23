@@ -1379,7 +1379,7 @@ function pulseGetTelegramIdentity(){
   let id=tg?.initDataUnsafe?.user?.id;
   if(!id&&tg?.initData){const p=new URLSearchParams(tg.initData),raw=p.get('user');if(raw)id=JSON.parse(raw).id}
   if(!id){const raw=new URLSearchParams(location.search).get('tgWebAppData');if(raw){const p=new URLSearchParams(raw),user=p.get('user');if(user)id=JSON.parse(user).id}}
-  return id&&/^\\d+$/.test(String(id))?String(id):'';
+  return id&&/^[0-9]+$/.test(String(id))?String(id):'';
  }catch(e){return ''}
 }
 const pulseTelegramIdentity=pulseGetTelegramIdentity();
