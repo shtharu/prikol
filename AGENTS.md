@@ -16,3 +16,18 @@ PRIKOL now ships Пульс — a personal finance manager for Android. The laun
 - Keep currency in integer rubles; do not use floating-point values for stored money.
 - Keep database migrations non-destructive and add focused tests for parsing and calculations.
 - Run :app:testDebugUnitTest before calling tests verified. Do not create a release APK without explicit approval.
+
+## Mandatory authentication policy for the `rebuild` branch
+
+This policy is mandatory and takes precedence over UI convenience, legacy behavior, merges, and copied code.
+
+- Registration/authentication is required before a user can enter the Пульс application. There must be no guest mode or anonymous bypass in this branch.
+- Never add or restore a button, link, menu item, deep link, automatic fallback, or other route that lets a user skip registration or continue without an authenticated account. This includes wording such as "Временно пропустить регистрацию", "Продолжить без регистрации", "Пропустить", "Гостевой режим", "Войти как гость", and any equivalent wording or behavior.
+- Do not implement or retain guest-mode functions, temporary-user state, default/demo account fallbacks, or handlers that bypass authentication. Demo data may only be shown inside an explicitly separate demo experience that cannot access or masquerade as a user's account; do not add such an experience without explicit product approval.
+- All account data and sessions must remain scoped to the authenticated account, never merely to the device or a shared local default user.
+- Before every change to this branch, inspect the affected authentication and startup flow. After every change, search the entire branch for guest-mode identifiers, skip-registration UI/text, unauthenticated entry paths, and default-user fallbacks.
+- Repeat these checks after merges, cherry-picks, rebases, branch synchronization, file restoration, or conflict resolution. Never assume another branch follows this policy; when bringing code into `rebuild`, enforce this policy on the resulting code.
+- If a requested change conflicts with this policy, do not implement the bypass. Preserve mandatory authentication and explain the conflict.
+- Do not claim this policy is enforced or verified unless the branch contents have actually been inspected and the relevant checks have passed.
+
+This policy applies specifically to `rebuild` and must remain in force for all future work on that branch.
