@@ -1600,6 +1600,7 @@ function pulseAuthMessage(message,isError=true){
 }
 function pulseFriendlyAuthError(error,fallback){
  const raw=String(error?.message||error?.error_description||error||'').trim(),m=raw.toLowerCase();
+ if(/users_email_partial_key|duplicate key|23505/.test(m))return 'Похоже, аккаунт с этой почтой уже создаётся. Подожди несколько секунд и запроси код ещё раз.';
  if(/captcha|challenge|robot verification/.test(m))return 'Проверка безопасности не пройдена. Обнови страницу и попробуй снова. Если ошибка повторится, нужно проверить CAPTCHA в настройках авторизации.';
  if(/rate limit|too many requests|security purposes|over_email_send_rate_limit/.test(m))return 'Код запрашивали слишком часто. Подожди несколько минут и попробуй снова.';
  if(/invalid email|email address.*invalid/.test(m))return 'Проверь адрес электронной почты — похоже, в нём ошибка.';
@@ -1620,8 +1621,11 @@ async function pulseSendCode(){
  if(b){b.disabled=true;b.textContent='Отправляем…'}
  pulseAuthMessage('');
  try{
-  const {error}=await pulseClient.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
-  if(error)throw error;
+  let result=await pulseClient.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  if(result.error&&(String(result.error.code||'')==='23505'||String(result.error.message||'').includes('users_email_partial_key'))){
+   result=await pulseClient.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+  }
+  if(result.error)throw result.error;
   $('pulseAuthMethods').hidden=true;$('pulseAuthCode').hidden=false;
   $('pulseAuthTitle').textContent='Проверь свою почту';
   $('pulseAuthLead').textContent='Мы отправили одноразовый код на '+email+'.';
