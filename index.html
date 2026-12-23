@@ -1092,16 +1092,22 @@ html[data-theme="dark"] .debt-progress-track{background:#343e36!important}.debt-
 @media(max-width:520px){.goal-progress-card{padding:12px;gap:8px}.goal-progress-actions{gap:4px}.goal-progress-actions .btn{padding:8px 9px;font-size:10px}.debt-progress{max-width:190px}}
 @media(prefers-reduced-motion:reduce){.goal-progress-fill{transition:none}}
 
-/* Bottom floating notification island */
-#toast{position:fixed;left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom));width:max-content;max-width:min(calc(100vw - 32px),520px);min-height:48px;box-sizing:border-box;align-items:center;justify-content:center;padding:12px 18px 12px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:#263c32;color:#e1e9e3;box-shadow:0 12px 34px rgba(0,0,0,.24),0 2px 8px rgba(0,0,0,.12);font-size:13px;font-weight:550;line-height:1.4;text-align:center;white-space:normal;overflow-wrap:anywhere;z-index:1000;opacity:0;transform:translate(-50%,14px) scale(.98);pointer-events:none;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
-#toast.toast-visible{opacity:1;transform:translate(-50%,0) scale(1)}
-#toast[data-type=error]{background:#49302e;color:#f0dfda;border-color:rgba(222,151,137,.2)}
-#toast[data-type=success]{background:#2c4638;color:#e1eee4;border-color:rgba(151,190,157,.18)}
-html[data-theme=light] #toast{background:#294b3d;color:#edf2ed;box-shadow:0 10px 28px rgba(24,43,33,.2)}
-html[data-theme=light] #toast[data-type=error]{background:#7b3934;color:#fff0ec}
-html[data-theme=light] #toast[data-type=success]{background:#365b43;color:#eff8f0}
+/* Bottom floating notification island — soft spring entrance + calm exit */
+@keyframes pulseToastEnter{
+  0%{opacity:0;transform:translate(-50%,24px) scale(.92);filter:blur(4px)}
+  58%{opacity:1;transform:translate(-50%,-3px) scale(1.015);filter:blur(0)}
+  78%{transform:translate(-50%,1px) scale(.995)}
+  100%{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}
+}
+#toast{position:fixed;left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom));width:max-content;max-width:min(calc(100vw - 32px),520px);min-height:48px;box-sizing:border-box;align-items:center;justify-content:center;padding:12px 18px 12px 16px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:linear-gradient(145deg,#304b3d 0%,#263c32 72%);color:#e1e9e3;box-shadow:0 14px 38px rgba(0,0,0,.25),0 3px 9px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.07);font-size:13px;font-weight:550;line-height:1.4;text-align:center;white-space:normal;overflow-wrap:anywhere;z-index:1000;opacity:0;transform:translate(-50%,14px) scale(.98);transform-origin:50% 100%;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.25,1),filter .22s ease;will-change:opacity,transform;backface-visibility:hidden}
+#toast.toast-visible{opacity:1;transform:translate(-50%,0) scale(1);animation:pulseToastEnter .46s cubic-bezier(.2,.8,.2,1) both}
+#toast[data-type=error]{background:linear-gradient(145deg,#583a36 0%,#49302e 72%);color:#f0dfda;border-color:rgba(222,151,137,.22);box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06)}
+#toast[data-type=success]{background:linear-gradient(145deg,#365541 0%,#2c4638 72%);color:#e1eee4;border-color:rgba(151,190,157,.2)}
+html[data-theme=light] #toast{background:linear-gradient(145deg,#365b49 0%,#294b3d 72%);color:#edf2ed;box-shadow:0 12px 32px rgba(24,43,33,.22),inset 0 1px 0 rgba(255,255,255,.09)}
+html[data-theme=light] #toast[data-type=error]{background:linear-gradient(145deg,#8b4942 0%,#7b3934 72%);color:#fff0ec}
+html[data-theme=light] #toast[data-type=success]{background:linear-gradient(145deg,#41694e 0%,#365b43 72%);color:#eff8f0}
 @media(max-width:850px){#toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);min-height:46px;padding:11px 16px}}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){#toast,#toast.toast-visible{animation:none!important;transition:none!important;filter:none!important;transform:translate(-50%,0) scale(1)}}
 
 </style>
 <style id="pulse-dark-no-white">
