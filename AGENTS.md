@@ -1,21 +1,33 @@
 # Repository instructions
 
 ## Product direction
-PRIKOL now ships Пульс — a personal finance manager for Android. The launcher app is an offline-first income, expense, budget, debt and financial-insights tool. The former LIFEQUEST experience remains in the source tree as legacy code, but is no longer the launcher experience.
+The repository contains Пульс — a non-bank personal-finance application. The current product is a web interface shared across browser, Telegram Mini App, and Android WebView. Do not treat the old LIFEQUEST/Room-only description as the current product architecture.
 
-## Android stack
-- Kotlin + Jetpack Compose + Material 3
-- Room for persistent local data
-- Min SDK 26; compile/target SDK 36
-- JDK 17; Gradle 8.13
+## Current architecture
+- Root `index.html` is the canonical web application source (HTML, CSS, JavaScript).
+- `telegram/index.html` embeds the root web application in Telegram Mini App.
+- `app/src/main/assets/index.html` is the Android WebView copy of the canonical root file. Keep it byte-for-byte synchronized with root `index.html` whenever the web app changes.
+- Android host: Kotlin, WebView, JDK 17, compile/target SDK 36, min SDK 26.
+- Android JavaScript bridges provide native speech recognition and backup file access.
+- Backend: Supabase Auth and PostgreSQL. User financial data is stored in `public.user_data` and scoped to the authenticated user; RLS is mandatory.
+- Supabase client-side code may contain only the public/publishable key. Never expose service-role keys, bot tokens, or other secrets in client files.
 
-## Engineering rules
-- Preserve offline-first behavior. No bank connections, internet permission, analytics, ads, cloud sync, or remote AI without a separate explicit product decision.
-- Voice entry uses Android's system speech-recognition activity; always show the parsed transaction for confirmation before saving.
-- Financial calculations must be deterministic and derived from stored transactions; never invent missing balances or imply bank synchronization.
-- Keep currency in integer rubles; do not use floating-point values for stored money.
-- Keep database migrations non-destructive and add focused tests for parsing and calculations.
-- Run :app:testDebugUnitTest before calling tests verified. Do not create a release APK without explicit approval.
+## Product and data rules
+- Пульс is not a bank. Do not add bank credentials, pretend to have bank synchronization, or imply that the app makes payments.
+- Preserve account-level data isolation. Never scope financial data only to a device, Telegram profile string, or shared local default user.
+- Financial calculations must be deterministic and derived from stored user data. Do not invent missing balances or transactions.
+- Preserve user-entered records during migrations, imports, and synchronization.
+- When editing financial data flows, consider offline behavior, retry safety, concurrent sessions/devices, and conflict handling.
+- Voice entry must show parsed transaction details for confirmation before saving.
+- Do not claim end-to-end encryption: financial records currently rely on the configured Supabase/database security and transport, without a separate app-level E2EE layer.
+- Keep UI aligned with the established restrained green visual direction; dark theme must not use bright white text, backgrounds, or accents.
+
+## Canonical web file workflow
+1. Make web-interface changes in root `index.html`.
+2. Copy the complete resulting file to `app/src/main/assets/index.html` for Android WebView.
+3. Verify both files are identical after synchronization.
+4. Check the Telegram wrapper still points to the root application.
+5. Search the entire `rebuild` branch for stale or duplicate flows affected by the change.
 
 ## Mandatory authentication policy for the `rebuild` branch
 
