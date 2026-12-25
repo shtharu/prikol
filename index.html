@@ -1717,9 +1717,19 @@ function renderAnalytics(){
  const items=operationsFilteredBase(),income=items.filter(x=>x.type==='income'),expense=items.filter(x=>x.type==='expense');
  $('opsIncome').textContent=txCurrencyTotals(income);$('opsExpense').textContent=txCurrencyTotals(expense);$('opsNet').textContent=txCurrencyNet(items);
  const grouped={};expense.forEach(x=>{const key=x.category||'Другое';if(!grouped[key])grouped[key]=[];grouped[key].push(x)});
- const rows=Object.entries(grouped).map(([name,txs])=>{const byCurrency={};txs.forEach(x=>{const cur=currencyCode(x.currency||account(x.account)?.currency);byCurrency[cur]=(byCurrency[cur]||0)+num(x.amount)});return {name,txs,formatted:txCurrencyTotals(txs),score:Math.max(0,...Object.values(byCurrency))}}).sort((a,b)=>b.score-a.score).slice(0,3);
- const total=sum(expense);
- $('opsCategorySummary').innerHTML=rows.length?rows.map(r=>'<div class="ops-category-row"><div class="ops-category-copy"><span>'+esc(r.name)+'</span><b>'+esc(r.formatted)+'</b></div><div class="ops-category-track"><i style="width:'+Math.max(3,expense.length?Math.min(100,r.txs.length/expense.length*100):0)+'%"></i></div></div>').join(''):'<div class="empty">Пока нет расходов за этот период</div>';
+ const allRows=Object.entries(grouped).map(([name,txs])=>({name,txs,formatted:txCurrencyTotals(txs),amount:txs.reduce((n,x)=>n+num(x.amount),0)})).sort((a,b)=>b.txs.length-a.txs.length);
+ const currencies=[...new Set(expense.map(x=>currencyCode(x.currency||account(x.account)?.currency)))];
+ const amountMode=currencies.length<=1;
+ const measure=r=>amountMode?r.amount:r.txs.length;
+ const ranked=allRows.sort((a,b)=>measure(b)-measure(a));
+ const chartRows=ranked.length>4?[...ranked.slice(0,3),{name:'Другие',txs:ranked.slice(3).flatMap(r=>r.txs),formatted:txCurrencyTotals(ranked.slice(3).flatMap(r=>r.txs))}]:ranked;
+ const chartTotal=chartRows.reduce((n,r)=>n+measure(r),0);
+ const colors=['#668b72','#d19a68','#7398a0','#a18baf'];
+ const circumference=2*Math.PI*43;
+ let offset=0;
+ const segments=chartRows.map((r,i)=>{const share=chartTotal?measure(r)/chartTotal*100:0;const segment='<circle cx="60" cy="60" r="43" fill="none" stroke="'+colors[i%colors.length]+'" stroke-width="12" stroke-dasharray="'+share+' '+(100-share)+'" stroke-dashoffset="'+(-offset)+'" pathLength="100" transform="rotate(-90 60 60)"/>';offset+=share;return segment}).join('');
+ const legend=chartRows.map((r,i)=>{const pct=chartTotal?Math.round(measure(r)/chartTotal*100):0;return '<div class="ops-donut-legend-row"><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(r.name)+'</span><b>'+pct+'%</b></div>'}).join('');
+ $('opsCategorySummary').innerHTML=chartRows.length?'<div class="ops-donut-layout"><div class="ops-donut-wrap"><svg class="ops-donut" viewBox="0 0 120 120" role="img" aria-label="Распределение расходов по категориям">'+segments+'</svg><div class="ops-donut-center"><b>'+expense.length+'</b><span>операций</span></div></div><div class="ops-donut-legend">'+legend+'</div></div><div class="ops-donut-note">'+(amountMode?'Доли расходов по сумме':'Доли по количеству · разные валюты')+'</div>':'<div class="empty">Пока нет расходов за этот период</div>';
  updateOpsFilterButtons();
 }
 
@@ -2270,9 +2280,7 @@ render();applySettings();startEntryFlow();
 .ops-cashflow-values span,.ops-cashflow-net span{font-size:9px;color:var(--muted)}.ops-cashflow-values b{font-size:clamp(12px,1.5vw,17px);font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
 .ops-cashflow-values>div:first-child b{color:#648b72}.ops-cashflow-values>div:last-child b{color:#b17e67}
 .ops-cashflow-net{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;gap:8px}.ops-cashflow-net b{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
-.ops-category-summary{display:grid;gap:8px;margin-top:8px}.ops-category-row{display:grid;gap:4px;min-width:0}
-.ops-category-copy{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}.ops-category-copy span{font-size:10px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ops-category-copy b{font-size:10px;color:var(--ink);white-space:nowrap;font-weight:650}
-.ops-category-track{height:4px;background:var(--mint);border-radius:8px;overflow:hidden}.ops-category-track i{height:100%;display:block;background:linear-gradient(90deg,#789783,#526e5d);border-radius:8px}
+.ops-category-summary{display:grid;gap:7px;margin-top:5px;min-width:0}.ops-donut-layout{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.ops-donut-wrap{width:102px;height:102px;flex:0 0 102px;position:relative;display:grid;place-items:center}.ops-donut{width:100%;height:100%;overflow:visible}.ops-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.ops-donut-center b{font-size:17px;line-height:1.1;font-weight:750;font-variant-numeric:tabular-nums}.ops-donut-center span{font-size:8px;color:var(--muted);margin-top:3px}.ops-donut-legend{display:grid;gap:8px;min-width:0;flex:1}.ops-donut-legend-row{display:grid;grid-template-columns:7px minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0}.ops-donut-legend-row i{width:7px;height:7px;border-radius:50%}.ops-donut-legend-row span{font-size:9px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ops-donut-legend-row b{font-size:9px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}.ops-donut-note{font-size:8px;color:var(--muted);margin-top:2px}
 .ops-history-toolbar{align-items:center}.ops-history-toolbar input{min-width:130px}
 .ops-filter-layer{position:fixed;inset:0;z-index:60;background:#101b1a80;display:none;align-items:flex-end;justify-content:center;padding:16px}.ops-filter-layer.open{display:flex}
 .ops-filter-sheet{width:min(440px,100%);max-height:min(78dvh,620px);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 18px 55px #0002}
@@ -2280,8 +2288,8 @@ render();applySettings();startEntryFlow();
 .ops-filter-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
 .ops-filter-options{overflow:auto;min-height:60px;padding:5px 0;display:grid;gap:2px}.ops-filter-option{min-height:44px;display:flex;align-items:center;gap:10px;padding:7px 5px;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer}
 .ops-filter-option input{width:17px;height:17px;accent-color:#66836f;flex:0 0 auto}.ops-filter-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--line)}.ops-filter-actions .btn{min-height:40px}
-html[data-theme="dark"] .ops-cashflow-values>div:first-child b{color:#9bbba2}html[data-theme="dark"] .ops-cashflow-values>div:last-child b{color:#c99a82}html[data-theme="dark"] .ops-category-track{background:#344238}
+html[data-theme="dark"] .ops-cashflow-values>div:first-child b{color:#9bbba2}html[data-theme="dark"] .ops-cashflow-values>div:last-child b{color:#c99a82}html[data-theme="dark"] .ops-donut-center b{color:#dce4dc}
 @media(max-width:850px){.ops-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.ops-period-row{gap:6px}.ops-period-label{width:100%}.ops-period-row select{flex:1;min-width:130px}.ops-analytics-grid{gap:8px}.ops-analytics-card{min-height:148px;padding:11px 10px;border-radius:12px}.ops-analytics-head h2{font-size:11px}.ops-cashflow-values{gap:5px}.ops-cashflow-values b{font-size:11px}.ops-category-copy{gap:4px}.ops-category-copy span,.ops-category-copy b{font-size:9px}.ops-history-toolbar input{flex:1 1 100%}.ops-history-toolbar select{flex:1}}
+@media(max-width:520px){.ops-period-row{gap:6px}.ops-period-label{width:100%}.ops-period-row select{flex:1;min-width:130px}.ops-analytics-grid{gap:8px}.ops-analytics-card{min-height:148px;padding:11px 10px;border-radius:12px}.ops-analytics-head h2{font-size:11px}.ops-donut-wrap{width:88px;height:88px;flex-basis:88px}.ops-donut-layout{gap:7px}.ops-donut-legend{gap:6px}.ops-cashflow-values{gap:5px}.ops-cashflow-values b{font-size:11px}.ops-category-copy{gap:4px}.ops-category-copy span,.ops-category-copy b{font-size:9px}.ops-history-toolbar input{flex:1 1 100%}.ops-history-toolbar select{flex:1}}
 @media(prefers-reduced-motion:reduce){.ops-category-track i{transition:none}}
 </style></body></html>
