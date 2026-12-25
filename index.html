@@ -1130,19 +1130,6 @@ html[data-theme=light] #toast[data-type=success]{background:linear-gradient(145d
 @media(prefers-reduced-motion:reduce){#toast,#toast.toast-visible{animation:none!important;transition:none!important;filter:none!important}}
 
 
-/* Unified balance + accounts block */
-.dashboard-balance{grid-template-columns:minmax(0,1.4fr) minmax(190px,.8fr);row-gap:0;padding:22px 24px 15px}
-.balance-topline{display:contents}
-.accounts-inline{grid-column:1/-1;min-width:0;margin-top:19px;padding-top:16px;border-top:1px solid #ffffff25}
-.accounts-inline-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
-.accounts-inline-head h3{margin:0;color:#e3ebe4;font-size:13px;font-weight:650;letter-spacing:-.02em}
-.accounts-inline-head p{margin:4px 0 0;color:#b8c9bd;font-size:10px}
-.accounts-inline-head .btn{min-height:32px;padding:0 11px;border:1px solid #ffffff2c;border-radius:10px;background:#ffffff12;color:#dce7de;font-size:10px;white-space:nowrap}
-.accounts-inline .account-carousel{padding:1px 1px 7px}
-.accounts-inline .account-slide{flex-basis:min(62%,292px);height:150px;box-shadow:0 5px 14px #10271d26}
-.dashboard-balance .dashboard-actions{grid-column:1/-1;margin:13px 0 0;padding-top:13px;border-top:1px solid #ffffff25}
-@media(max-width:850px){.dashboard-balance{padding:17px 18px 13px;row-gap:0}.accounts-inline{margin-top:15px;padding-top:13px}.accounts-inline .account-slide{height:142px}}
-@media(max-width:520px){.dashboard-balance{grid-template-columns:1fr;padding:16px;border-radius:15px;gap:0}.balance-topline{display:grid;grid-template-columns:1fr;gap:12px}.balance-details{display:flex;border-left:0;border-top:1px solid #ffffff27;padding:10px 0 0;gap:18px}.accounts-inline{margin-top:14px;padding-top:12px}.accounts-inline-head h3{font-size:12px}.accounts-inline .account-slide{flex-basis:82%;min-width:220px;height:138px}.dashboard-balance .dashboard-actions{margin-top:12px;padding-top:12px}}
 </style>
 <style id="pulse-dark-no-white">
 html[data-theme="dark"]{
@@ -1995,4 +1982,19 @@ render();applySettings();startEntryFlow();
   #page-settings .settings-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
   #page-settings .settings-grid>.settings-card{width:auto;margin:0}
 }
-</style></body></html>
+</style><style>
+/* Unified balance + accounts block */
+.dashboard-balance{grid-template-columns:minmax(0,1.4fr) minmax(190px,.8fr);row-gap:0;padding:22px 24px 15px}
+.balance-topline{display:contents}
+.accounts-inline{grid-column:1/-1;min-width:0;margin-top:19px;padding-top:16px;border-top:1px solid #ffffff25}
+.accounts-inline-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.accounts-inline-head h3{margin:0;color:#e3ebe4;font-size:13px;font-weight:650;letter-spacing:-.02em}
+.accounts-inline-head p{margin:4px 0 0;color:#b8c9bd;font-size:10px}
+.accounts-inline-head .btn{min-height:32px;padding:0 11px;border:1px solid #ffffff2c;border-radius:10px;background:#ffffff12;color:#dce7de;font-size:10px;white-space:nowrap}
+.accounts-inline .account-carousel{padding:1px 1px 7px}
+.accounts-inline .account-slide{flex-basis:min(62%,292px);height:150px;box-shadow:0 5px 14px #10271d26}
+.dashboard-balance .dashboard-actions{grid-column:1/-1;margin:13px 0 0;padding-top:13px;border-top:1px solid #ffffff25}
+@media(max-width:850px){.dashboard-balance{padding:17px 18px 13px;row-gap:0}.accounts-inline{margin-top:15px;padding-top:13px}.accounts-inline .account-slide{height:142px}}
+@media(max-width:520px){.dashboard-balance{grid-template-columns:1fr;padding:16px;border-radius:15px;gap:0}.balance-topline{display:grid;grid-template-columns:1fr;gap:12px}.balance-details{display:flex;border-left:0;border-top:1px solid #ffffff27;padding:10px 0 0;gap:18px}.accounts-inline{margin-top:14px;padding-top:12px}.accounts-inline-head h3{font-size:12px}.accounts-inline .account-slide{flex-basis:82%;min-width:220px;height:138px}.dashboard-balance .dashboard-actions{margin-top:12px;padding-top:12px}}
+</style>
+</body></html>
