@@ -1917,13 +1917,66 @@ if(/прошл|недел|сегодня|вчера/.test(q))return {text:'Св�
 if(/что ты умеешь|чем поможешь|что можешь|как спросить/.test(q))return {text:'Я могу посчитать доступные деньги, разобрать расходы по категориям, найти крупные покупки, показать долги, цели, платежи и использование лимитов. Я использую только записи Пульса и не меняю их без твоего действия.'};if(/крупн|дорог|покупк|самая большая/.test(q)){let xs=t.filter(x=>x.type==='expense').sort((a,b)=>num(b.amount)-num(a.amount));if(!xs.length)return {text:'За '+p.label+' расходов не найдено.'};let x=xs[0];return {text:'Самый крупный расход '+p.label+': '+fmt(x.amount)+' — '+(x.category||'Без категории')+(x.note?' · '+x.note:'')+'. Дата: '+(x.date||'не указана')+'.',action:{label:'Открыть операции',page:'operations'}}}if(/средн|в день|ежеднев/.test(q)){let xs=t.filter(x=>x.type==='expense'),days=new Set(xs.map(x=>x.date).filter(Boolean)).size,total=sum(xs);if(!xs.length)return {text:'Пока нет расходов за выбранный период.'};return {text:'Средние расходы в дни с тратами: '+fmt(days?total/days:0)+'. Средняя сумма покупки: '+fmt(total/xs.length)+'. Всего '+fmt(total)+' за '+days+' дней с расходами.'}}return {text:'Я пока локальный помощник, а не подключённая языковая модель. Не буду придумывать ответ. Попробуй спросить: «Сколько свободных денег?», «Куда ушли расходы за прошлый месяц?», «Что с долгами?», «Какие платежи скоро?» или «Сколько осталось накопить на цели?»'}}
 let aiPrevQuery='';function askAssistant(fromVoice){let input=$('aiQuestion'),raw=input.value.trim();if(!raw)return;if(/^(а|и еще|а еще|а если|а что)/i.test(raw)&&aiPrevQuery)raw=aiPrevQuery+' '+raw;aiPrevQuery=raw;aiAddMessage('user',input.value.trim());input.value='';let typing=document.createElement('div');typing.className='ai-typing';typing.textContent='Сверяю записи и считаю…';$('aiMessages').appendChild(typing);$('aiMessages').scrollTop=$('aiMessages').scrollHeight;let answer=aiAnswerFor(raw);typing.remove();aiAddMessage('bot',answer.text,answer.action);if(fromVoice&&db.settings?.voiceReplies)speakAssistantText(answer.text);else if(fromVoice)setVoiceStatus('Ответ готов. Включи озвучивание ответов в настройках, чтобы услышать его.','idle')}
 function aiQuick(q){$('aiQuestion').value=q;askAssistant()}
-let aiVoiceMode=false,aiRecognition=null,aiListening=false;function setVoiceStatus(t,state){let e=$('aiVoiceStatus');if(e){e.textContent=t;e.dataset.state=state||'idle'}}function getAssistantVoice(){if(!('speechSynthesis'in window))return null;let voices=window.speechSynthesis.getVoices().filter(v=>/^ru([_-]|$)/i.test(v.lang||''));let wanted=db.settings?.assistantVoice||'auto';if(wanted!=='auto'){let exact=voices.find(v=>v.name===wanted);if(exact)return exact}let female=/milena|алёна|алена|ирина|татьяна|светлана|юлия|жен|female/i;let preferred=voices.find(v=>female.test(v.name));return preferred||voices.find(v=>/google/i.test(v.name))||voices[0]||null}function refreshAssistantVoices(){let el=$('assistantVoiceSetting');if(!el||!('speechSynthesis'in window))return;let voices=window.speechSynthesis.getVoices().filter(v=>/^ru([_-]|$)/i.test(v.lang||''));let selected=db.settings?.assistantVoice||'auto';el.innerHTML='<option value="auto">Автоматически — женский</option>'+voices.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>').join('');el.value=voices.some(v=>v.name===selected)?selected:'auto'}function speakAssistantText(t){if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){toast('Озвучивание не поддерживается браузером');return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(String(t).replace(/\\s+/g,' ').trim());u.lang='ru-RU';let voice=getAssistantVoice();if(voice)u.voice=voice;u.rate=.94;u.pitch=1.04;u.volume=1;u.onstart=()=>setVoiceStatus('Читаю ответ вслух…','speaking');u.onend=()=>setVoiceStatus('Готова помочь.','idle');u.onerror=()=>setVoiceStatus('Не удалось воспроизвести ответ.','error');window.speechSynthesis.speak(u)}function resetAIMic(){let b=$('aiMic');if(b)b.innerHTML='<svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.75" width="6" height="11.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.25M8.5 21.25h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
-window.pulseSpeechStatus=function(message){setVoiceStatus(message,'listening')};
-window.pulseSpeechPartial=function(message){setVoiceStatus('Распознано: '+message,'listening')};
-window.pulseSpeechResult=function(message){aiListening=false;aiVoiceMode=false;resetAIMic();$('aiQuestion').value=message;setVoiceStatus('Речь распознана. Готовлю ответ…','idle');askAssistant(true)};
-window.pulseSpeechError=function(message){aiListening=false;aiVoiceMode=false;resetAIMic();setVoiceStatus(message,'error');toast(message)};
-function stopAssistantVoice(){if(aiRecognition){try{aiRecognition.stop()}catch(e){}aiRecognition=null}if(window.PulseVoice){try{PulseVoice.stop()}catch(e){}}aiListening=false;aiVoiceMode=false;resetAIMic();setVoiceStatus('Готова помочь. Можно написать или нажать на микрофон.','idle')}
-function assistantVoice(){if(aiListening){stopAssistantVoice();return}let b=$('aiMic');if(window.PulseVoice){aiListening=true;aiVoiceMode=true;if(b)b.textContent='■';setVoiceStatus('Запрашиваю доступ к микрофону…','listening');try{PulseVoice.start()}catch(e){window.pulseSpeechError('Не удалось запустить микрофон Android.')}return}let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){setVoiceStatus('Распознавание речи не поддерживается этим браузером.','error');toast('Голосовой ввод недоступен в этом браузере');return}if(!window.isSecureContext){setVoiceStatus('Для микрофона нужен защищённый адрес HTTPS или localhost.','error');toast('Открой приложение через HTTPS');return}try{let r=new SR();aiRecognition=r;r.lang='ru-RU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;aiListening=true;aiVoiceMode=true;b.textContent='■';setVoiceStatus('Слушаю…','listening');r.onresult=e=>{let done='',partial='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)done+=e.results[i][0].transcript;else partial+=e.results[i][0].transcript}if(done.trim()){aiListening=false;aiRecognition=null;resetAIMic();$('aiQuestion').value=done.trim();setVoiceStatus('Речь распознана. Готовлю ответ…','idle');askAssistant(true)}else if(partial)setVoiceStatus('Распознано: '+partial,'listening')};r.onerror=e=>{aiListening=false;aiRecognition=null;resetAIMic();let m=e.error==='not-allowed'?'Нет доступа к микрофону. Разреши его в браузере.':e.error==='no-speech'?'Речь не обнаружена. Попробуй ещё раз.':'Ошибка распознавания: '+e.error;setVoiceStatus(m,'error');toast(m)};r.onend=()=>{aiListening=false;aiRecognition=null;resetAIMic();if($('aiVoiceStatus')?.dataset.state==='listening')setVoiceStatus('Запись завершена. Нажми микрофон и попробуй ещё раз.','idle')};r.start()}catch(e){aiListening=false;aiRecognition=null;resetAIMic();setVoiceStatus('Не удалось запустить микрофон. Проверь разрешения браузера.','error')}}
+let aiVoiceMode=false,aiRecognition=null,aiListening=false,aiVoiceStopRequested=false,aiVoiceTranscript='',aiVoiceStopTimer=null;function setVoiceStatus(t,state){let e=$('aiVoiceStatus');if(e){e.textContent=t;e.dataset.state=state||'idle'}}function getAssistantVoice(){if(!('speechSynthesis'in window))return null;let voices=window.speechSynthesis.getVoices().filter(v=>/^ru([_-]|$)/i.test(v.lang||''));let wanted=db.settings?.assistantVoice||'auto';if(wanted!=='auto'){let exact=voices.find(v=>v.name===wanted);if(exact)return exact}let female=/milena|алёна|алена|ирина|татьяна|светлана|юлия|жен|female/i;let preferred=voices.find(v=>female.test(v.name));return preferred||voices.find(v=>/google/i.test(v.name))||voices[0]||null}function refreshAssistantVoices(){let el=$('assistantVoiceSetting');if(!el||!('speechSynthesis'in window))return;let voices=window.speechSynthesis.getVoices().filter(v=>/^ru([_-]|$)/i.test(v.lang||''));let selected=db.settings?.assistantVoice||'auto';el.innerHTML='<option value="auto">Автоматически — женский</option>'+voices.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>').join('');el.value=voices.some(v=>v.name===selected)?selected:'auto'}function speakAssistantText(t){if(!('speechSynthesis'in window)||!window.SpeechSynthesisUtterance){toast('Озвучивание не поддерживается браузером');return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(String(t).replace(/\\s+/g,' ').trim());u.lang='ru-RU';let voice=getAssistantVoice();if(voice)u.voice=voice;u.rate=.94;u.pitch=1.04;u.volume=1;u.onstart=()=>setVoiceStatus('Читаю ответ вслух…','speaking');u.onend=()=>setVoiceStatus('Готова помочь.','idle');u.onerror=()=>setVoiceStatus('Не удалось воспроизвести ответ.','error');window.speechSynthesis.speak(u)}function resetAIMic(){let b=$('aiMic');if(b)b.innerHTML='<svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.75" width="6" height="11.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.25M8.5 21.25h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function finishAssistantVoice(text,submit=true){
+ if(aiVoiceStopTimer){clearTimeout(aiVoiceStopTimer);aiVoiceStopTimer=null}
+ let transcript=String(text||aiVoiceTranscript||'').replace(/\s+/g,' ').trim();
+ aiListening=false;aiVoiceMode=false;aiVoiceStopRequested=false;aiVoiceTranscript='';aiRecognition=null;resetAIMic();
+ if(!transcript){setVoiceStatus('Речь не распознана. Попробуй ещё раз.','error');return}
+ $('aiQuestion').value=transcript;
+ setVoiceStatus('Речь распознана. Готовлю ответ…','idle');
+ if(submit)askAssistant(true);
+}
+function setAssistantMicRecording(active){
+ let b=$('aiMic');if(!b)return;
+ if(active){b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="mic-icon"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor"/></svg>';b.setAttribute('aria-label','Остановить запись');b.title='Остановить запись'}
+ else{resetAIMic();b.setAttribute('aria-label','Голосовой ввод');b.title='Голосовой ввод'}
+}
+window.pulseSpeechStatus=function(message){if(aiListening)setVoiceStatus(message,'listening')};
+window.pulseSpeechPartial=function(message){if(!aiListening)return;aiVoiceTranscript=String(message||'').trim();if(aiVoiceTranscript)setVoiceStatus('Распознано: '+aiVoiceTranscript,'listening')};
+window.pulseSpeechResult=function(message){if(!aiListening&&!aiVoiceStopRequested)return;finishAssistantVoice(message||aiVoiceTranscript,true)};
+window.pulseSpeechError=function(message){if(aiVoiceStopTimer){clearTimeout(aiVoiceStopTimer);aiVoiceStopTimer=null}aiListening=false;aiVoiceMode=false;aiVoiceStopRequested=false;aiVoiceTranscript='';resetAIMic();setVoiceStatus(message,'error');toast(message)};
+function stopAssistantVoice(){
+ if(!aiListening)return;
+ aiVoiceStopRequested=true;setVoiceStatus('Завершаю запись…','listening');setAssistantMicRecording(false);
+ if(aiRecognition){try{aiRecognition.stop()}catch(e){finishAssistantVoice(aiVoiceTranscript,true)}return}
+ if(window.PulseVoice){
+  try{PulseVoice.stop()}catch(e){window.pulseSpeechError('Не удалось остановить запись Android.');return}
+  if(aiVoiceStopTimer)clearTimeout(aiVoiceStopTimer);
+  aiVoiceStopTimer=setTimeout(()=>{if(aiListening&&aiVoiceStopRequested)finishAssistantVoice(aiVoiceTranscript,true)},2200);
+  return;
+ }
+ finishAssistantVoice(aiVoiceTranscript,true);
+}
+function assistantVoice(){
+ if(aiListening){stopAssistantVoice();return}
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ aiVoiceTranscript='';aiVoiceStopRequested=false;
+ if(window.PulseVoice){
+  aiListening=true;aiVoiceMode=true;setAssistantMicRecording(true);setVoiceStatus('Запрашиваю доступ к микрофону…','listening');
+  try{PulseVoice.start()}catch(e){window.pulseSpeechError('Не удалось запустить микрофон Android.')}return;
+ }
+ if(!SR){setVoiceStatus('Распознавание речи не поддерживается этим браузером.','error');toast('Голосовой ввод недоступен в этом браузере');return}
+ if(!window.isSecureContext){setVoiceStatus('Для микрофона нужен защищённый адрес HTTPS или localhost.','error');toast('Открой приложение через HTTPS');return}
+ try{
+  let r=new SR();aiRecognition=r;r.lang='ru-RU';r.interimResults=true;r.continuous=false;r.maxAlternatives=3;
+  aiListening=true;aiVoiceMode=true;setAssistantMicRecording(true);setVoiceStatus('Слушаю…','listening');
+  r.onresult=e=>{
+   if(aiRecognition!==r)return;
+   let finalParts=[],partialParts=[];
+   for(let i=0;i<e.results.length;i++){let result=e.results[i],candidate=result[0];if(!candidate)continue;if(result.isFinal)finalParts.push(candidate.transcript);else partialParts.push(candidate.transcript)}
+   aiVoiceTranscript=(finalParts.length?finalParts:partialParts).join(' ').replace(/\s+/g,' ').trim();
+   if(aiVoiceTranscript)setVoiceStatus('Распознано: '+aiVoiceTranscript,'listening');
+  };
+  r.onerror=e=>{
+   if(aiRecognition!==r)return;aiRecognition=null;
+   let m=e.error==='not-allowed'?'Нет доступа к микрофону. Разреши его в браузере.':e.error==='no-speech'?'Речь не обнаружена. Попробуй ещё раз.':e.error==='audio-capture'?'Не найден микрофон или он занят другим приложением.':'Ошибка распознавания: '+e.error;
+   if(aiVoiceTranscript)finishAssistantVoice(aiVoiceTranscript,true);else{aiListening=false;aiVoiceMode=false;resetAIMic();setVoiceStatus(m,'error');toast(m)}
+  };
+  r.onend=()=>{if(aiRecognition!==r)return;aiRecognition=null;if(aiVoiceTranscript)finishAssistantVoice(aiVoiceTranscript,true);else{aiListening=false;aiVoiceMode=false;aiVoiceStopRequested=false;resetAIMic();setVoiceStatus('Речь не распознана. Попробуй ещё раз.','error')}};
+  r.start();
+ }catch(e){aiListening=false;aiVoiceMode=false;aiRecognition=null;resetAIMic();setVoiceStatus('Не удалось запустить микрофон. Проверь разрешения браузера.','error')}
+}
 function clearAIChat(){aiPrevQuery='';$('aiMessages').innerHTML='<div class="ai-welcome"><b>Начнём заново.</b>Спроси про баланс, расходы, долги, бюджет, цели или платежи.</div>'}
 function toggleAssistant(){$('assistantPanel').classList.toggle('open');if($('assistantPanel').classList.contains('open'))setTimeout(()=>$('aiQuestion').focus(),80)}
 $('assistantFab').onclick=()=>{if(!$('assistantPanel').classList.contains('open'))toggleAssistant();};if('speechSynthesis'in window){window.speechSynthesis.onvoiceschanged=refreshAssistantVoices;setTimeout(refreshAssistantVoices,300)}
