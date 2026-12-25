@@ -1689,7 +1689,7 @@ function renderHomeAccounts(){
 }
 let opsFilterState={period:'current',categories:[],accounts:[],customStart:'',customEnd:''},opsFilterKind='category';
 function localDateValue(value){if(!value)return null;const p=value.split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]):null}
-function changeOpsPeriod(value){opsFilterState.period=value;$('opsCustomPeriod').hidden=value!=='custom';if(value==='custom'){if(!$('opsDateStart').value)$('opsDateStart').value=opsFilterState.customStart||new Date().toISOString().slice(0,10);if(!$('opsDateEnd').value)$('opsDateEnd').value=opsFilterState.customEnd||new Date().toISOString().slice(0,10);opsFilterState.customStart=$('opsDateStart').value;opsFilterState.customEnd=$('opsDateEnd').value}renderOperations();renderAnalytics()}
+function changeOpsPeriod(value){opsFilterState.period=value;$('opsCustomPeriod').hidden=value!=='custom';if(value==='custom'){if(!$('opsDateStart').value)$('opsDateStart').value=opsFilterState.customStart||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);if(!$('opsDateEnd').value)$('opsDateEnd').value=opsFilterState.customEnd||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);opsFilterState.customStart=$('opsDateStart').value;opsFilterState.customEnd=$('opsDateEnd').value}renderOperations();renderAnalytics()}
 function changeOpsCustomDate(){opsFilterState.customStart=$('opsDateStart').value;opsFilterState.customEnd=$('opsDateEnd').value;renderOperations();renderAnalytics()}
 function operationsPeriodBounds(){
  const now=new Date(),monthStart=new Date(now.getFullYear(),now.getMonth(),1),nextMonth=new Date(now.getFullYear(),now.getMonth()+1,1),v=opsFilterState.period||'current';
