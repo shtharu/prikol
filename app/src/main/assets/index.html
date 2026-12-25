@@ -1329,7 +1329,7 @@ html[data-theme=dark] .accounts-card{background:var(--surface)}
 <div class="balance-main"><div class="balance-label">ОБЩИЙ БАЛАНС <span class="balance-dot"></span></div><strong id="totalBalance">0 ₽</strong><p>Сумма средств на всех счетах</p></div>
 <div class="balance-details"><div><span>Доступно сейчас</span><b id="available">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
 </div>
-<div class="accounts-inline"><div class="accounts-inline-head"><div><h3>Счета и кошельки</h3><p id="homeAccountsCaption">Листай, чтобы посмотреть остальные</p></div><button class="btn soft" onclick="addAccount()">＋ Добавить</button></div><div class="account-carousel" id="homeAccounts"></div></div>
+<div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div></div>
 <div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div>
 </div><div class="dashboard-month">
 <div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
@@ -1484,17 +1484,14 @@ function renderOperations(){let q=$('txSearch').value.toLowerCase(),f=$('txFilte
 let homeActiveAccountId=null;
 function renderHomeAccounts(){
  const host=$('homeAccounts');if(!host)return;
- const caption=$('homeAccountsCaption');
  const typeName=t=>t==='cash'?'НАЛИЧНЫЕ':t==='card'?'БАНКОВСКАЯ КАРТА':t==='savings'?'НАКОПИТЕЛЬНЫЙ СЧЁТ':'СЧЁТ';
- if(!db.accounts.length){homeActiveAccountId=null;if(caption)caption.textContent='Добавь первый счёт';host.innerHTML='<div class="account-empty">Здесь появятся твои счета и кошельки. Создай первый, чтобы начать учитывать деньги.</div>';return}
+ if(!db.accounts.length){homeActiveAccountId=null;host.innerHTML='<button type="button" class="account-add-slide account-add-first" onclick="addAccount()"><span class="account-add-mark">＋</span><strong>Добавить счёт</strong><small>Создай первый счёт или кошелёк</small></button>';return}
  if(!db.accounts.some(a=>String(a.id)===String(homeActiveAccountId)))homeActiveAccountId=db.accounts[0].id;
- host.innerHTML=db.accounts.map(a=>'<article class="account-slide"><div class="account-slide-top"><span class="account-kind">'+typeName(a.type)+'</span><span class="account-currency">'+esc(currencyCode(a.currency))+'</span></div><div class="account-slide-middle"><span class="account-slide-name">'+esc(a.name)+'</span><strong class="account-slide-balance">'+accountFmt(a)+'</strong></div><div class="account-slide-bottom"><span class="account-slide-meta">ПУЛЬС · МОИ ДЕНЬГИ</span><button type="button" class="account-edit" onclick="editAccount('+Number(a.id)+')" aria-label="Изменить счёт '+esc(a.name)+'">···</button></div></article>').join('');
- const updateCaption=index=>{if(caption)caption.textContent=db.accounts.length===1?'1 счёт':(index+1)+' из '+db.accounts.length+' · листай';};
+ host.innerHTML=db.accounts.map(a=>'<article class="account-slide"><div class="account-slide-top"><span class="account-kind">'+typeName(a.type)+'</span><span class="account-currency">'+esc(currencyCode(a.currency))+'</span></div><div class="account-slide-middle"><span class="account-slide-name">'+esc(a.name)+'</span><strong class="account-slide-balance">'+accountFmt(a)+'</strong></div><div class="account-slide-bottom"><span class="account-slide-meta">ПУЛЬС · МОИ ДЕНЬГИ</span><button type="button" class="account-edit" onclick="editAccount('+Number(a.id)+')" aria-label="Изменить счёт '+esc(a.name)+'">···</button></div></article>').join('')+'<button type="button" class="account-add-slide" onclick="addAccount()"><span class="account-add-mark">＋</span><strong>Добавить счёт</strong><small>Новый счёт или кошелёк</small></button>';
  const activeIndex=Math.max(0,db.accounts.findIndex(a=>String(a.id)===String(homeActiveAccountId)));
  const activeCard=host.children[activeIndex];
  if(activeCard)host.scrollLeft=activeCard.getBoundingClientRect().left-host.getBoundingClientRect().left+host.scrollLeft-(host.clientWidth-activeCard.clientWidth)/2;
- updateCaption(activeIndex);
- host.onscroll=()=>{const center=host.getBoundingClientRect().left+host.clientWidth/2;let nearest=0,distance=Infinity;Array.from(host.children).forEach((card,index)=>{const d=Math.abs(card.getBoundingClientRect().left+card.clientWidth/2-center);if(d<distance){distance=d;nearest=index}});homeActiveAccountId=db.accounts[nearest]?.id??homeActiveAccountId;updateCaption(nearest)};
+ host.onscroll=()=>{const center=host.getBoundingClientRect().left+host.clientWidth/2;let nearest=0,distance=Infinity;Array.from(host.children).forEach((card,index)=>{const d=Math.abs(card.getBoundingClientRect().left+card.clientWidth/2-center);if(d<distance){distance=d;nearest=index}});if(db.accounts[nearest])homeActiveAccountId=db.accounts[nearest].id};
 }
 function renderAnalytics(){
 let months=Number($('analyticsPeriod')?.value||6),now=new Date(),rows=[];
@@ -1945,4 +1942,19 @@ render();applySettings();startEntryFlow();
 </style>
 
 
+<style id="pulse-account-add-end">
+.dashboard-balance .accounts-inline-head{justify-content:flex-start;margin-bottom:10px}
+.dashboard-balance .accounts-inline-head h3{margin:0}
+.dashboard-balance .account-carousel{gap:0;scroll-snap-type:x mandatory}
+.dashboard-balance .account-carousel .account-slide,
+.dashboard-balance .account-carousel .account-add-slide{flex:0 0 100%;width:100%;min-width:0;max-width:none;scroll-snap-align:center}
+.dashboard-balance .account-add-slide{box-sizing:border-box;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border:1px dashed #b6cbbd66;border-radius:17px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);color:#e1ebe4;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.dashboard-balance .account-add-slide:hover{background:#ffffff12;border-color:#c5d8ca99}
+.dashboard-balance .account-add-slide:active{transform:scale(.985)}
+.dashboard-balance .account-add-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d6e5d833;border-radius:50%;background:#ffffff0d;color:#dce9df;font-size:23px;font-weight:300;line-height:1}
+.dashboard-balance .account-add-slide strong{font-size:13px;font-weight:650;letter-spacing:-.02em}
+.dashboard-balance .account-add-slide small{font-size:10px;color:#b5c8bb}
+@media(max-width:850px){.dashboard-balance .account-add-slide{height:146px}}
+@media(max-width:520px){.dashboard-balance .account-add-slide{height:140px}}
+</style>
 </body></html>
