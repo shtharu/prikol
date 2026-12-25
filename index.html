@@ -87,7 +87,17 @@ html,body{height:100%;min-height:0;overflow:hidden}
 .ai-icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--green)}
 .ai-disclaimer{padding:7px 12px;background:#f7f8f5;color:#87918b;font-size:9px;line-height:1.4;border-top:1px solid var(--line)}
 .quick-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.quick-actions .btn{min-height:38px}
-@media(max-width:850px){.assistant-fab{right:13px;bottom:calc(75px + env(safe-area-inset-bottom));width:46px;height:46px}.assistant-panel{right:3vw;bottom:calc(132px + env(safe-area-inset-bottom));width:94vw;height:min(70dvh,590px);max-height:calc(100dvh - 155px)}}
+@media(max-width:850px){
+.assistant-fab{right:13px;bottom:calc(75px + env(safe-area-inset-bottom));width:46px;height:46px}
+.assistant-panel{position:fixed;right:3vw;left:3vw;bottom:calc(72px + env(safe-area-inset-bottom));width:auto;height:min(76dvh,650px);max-height:calc(100dvh - 88px - env(safe-area-inset-bottom));display:none;flex-direction:column;overflow:hidden;padding:0}
+.assistant-panel.open{display:flex}
+.assistant-head{flex:0 0 auto;padding:10px 12px}
+.assistant-messages{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.assistant-compose{position:relative;flex:0 0 auto;padding:9px 10px calc(9px + env(safe-area-inset-bottom));}
+.assistant-compose textarea{display:block;min-height:42px;max-height:96px;resize:none}
+.assistant-compose-row{flex-wrap:nowrap}
+.assistant-disclaimer,.ai-disclaimer{flex:0 0 auto}
+}
 @media(max-width:520px){.quick-actions{gap:6px}.quick-actions .btn{flex:1;padding:9px 7px;font-size:10px}}
 
 /* Более спокойная и последовательная визуальная система */
