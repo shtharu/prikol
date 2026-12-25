@@ -1806,7 +1806,7 @@ function openOpsCategoryDetails(){
  const currencies=[...new Set(expense.map(x=>currencyCode(x.currency||account(x.account)?.currency)))],amountMode=currencies.length<=1;
  const rows=Object.entries(grouped).map(([name,txs])=>({name,txs,amount:txs.reduce((n,x)=>n+num(x.amount),0),formatted:txCurrencyTotals(txs)})).sort((a,b)=>(amountMode?b.amount-a.amount:b.txs.length-a.txs.length));
  const total=rows.reduce((n,r)=>n+(amountMode?r.amount:r.txs.length),0);
- const colors=['#668b72','#d19a68','#7398a0','#a18baf','#8b9b78','#bd8b8b'];
+ const colors=['#668b72','#d19a68','#7398a0','#a8a17b','#8b9b78','#bd8b8b'];
  $('opsCategoryDetailsSummary').innerHTML='<div class="ops-details-total"><div><span>Всего расходов</span><b>'+txCurrencyTotals(expense)+'</b></div><div><span>Операций</span><b>'+expense.length+'</b></div></div>'+(rows.length?'<div class="ops-details-list">'+rows.map((r,i)=>{const share=total?Math.round((amountMode?r.amount:r.txs.length)/total*100):0;return '<div class="ops-details-row"><div class="ops-details-row-head"><i style="background:'+colors[i%colors.length]+'"></i><b>'+esc(r.name)+'</b><strong>'+share+'%</strong></div><div class="ops-details-track"><span style="width:'+share+'%;background:'+colors[i%colors.length]+'"></span></div><div class="ops-details-meta"><span>'+r.formatted+'</span><span>'+r.txs.length+' '+(r.txs.length===1?'операция':r.txs.length>=2&&r.txs.length<=4?'операции':'операций')+'</span></div></div>'}).join('')+'</div>':'<div class="empty">Нет расходов за выбранный период</div>');
  $('opsCategoryDetailsLayer').classList.add('open');$('opsCategoryDetailsLayer').setAttribute('aria-hidden','false');
 }
