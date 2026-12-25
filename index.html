@@ -1412,10 +1412,7 @@ html[data-theme="dark"] body .dashboard .accounts-dashboard-card .dashboard-acti
 <div class="card dashboard-card accounts-dashboard-card"><div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div><div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div></div></div>
 <div class="card dashboard-card transactions-card"><div class="cardhead"><div><h3>Недавние операции</h3><p>Последние движения по счетам</p></div><button class="btn soft" onclick="go('operations')">Все операции <span>→</span></button></div><div id="recentTx"></div></div>
 </div>
-<div class="dashboard-month">
-<div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
-<div class="month-metrics"><div class="month-metric income-metric"><span>Получено</span><b id="homeIncome">0 ₽</b></div><div class="month-divider"></div><div class="month-metric expense-metric"><span>Потрачено</span><b id="homeExpense">0 ₽</b></div></div>
-</div>
+
 <div class="dashboard-grid">
 
 <div class="card dashboard-card overview-card"><div class="cardhead"><div><h3>Что важно</h3><p>Обязательства и цели</p></div></div>
@@ -1426,7 +1423,11 @@ html[data-theme="dark"] body .dashboard .accounts-dashboard-card .dashboard-acti
 
 <div class="card dashboard-card debts-card"><div class="cardhead"><div><h3>Долги</h3><p>Текущие обязательства</p></div><button class="btn soft" onclick="go('debts')">Подробнее →</button></div><div id="homeDebts"></div></div>
 </div></section>
-<section class="page" id="page-operations"><div class="page-context"><b>История движения денег</b><span>Все поступления, расходы и переводы — в одном месте.</span></div><div class="toolbar"><input id="txSearch" placeholder="Поиск по описанию или категории"><select id="txFilter"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option><option value="transfer">Переводы</option></select><button class="btn primary" onclick="openTx('expense')">＋ Операция</button><button class="btn soft" onclick="openTx('income')">＋ Доход</button><button class="btn outline" onclick="openTx('transfer')">↔ Перевод</button></div><div class="card tablewrap"><table class="table"><thead><tr><th>ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>СЧЁТ</th><th>ДАТА</th><th>СУММА</th><th></th></tr></thead><tbody id="txTable"></tbody></table></div></section>
+<section class="page" id="page-operations"><div class="page-context"><b>История движения денег</b><span>Все поступления, расходы и переводы — в одном месте.</span></div><div class="dashboard-month">
+<div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
+<div class="month-metrics"><div class="month-metric income-metric"><span>Получено</span><b id="homeIncome">0 ₽</b></div><div class="month-divider"></div><div class="month-metric expense-metric"><span>Потрачено</span><b id="homeExpense">0 ₽</b></div></div>
+</div>
+<div class="toolbar"><input id="txSearch" placeholder="Поиск по описанию или категории"><select id="txFilter"><option value="all">Все операции</option><option value="income">Доходы</option><option value="expense">Расходы</option><option value="transfer">Переводы</option></select><button class="btn primary" onclick="openTx('expense')">＋ Операция</button><button class="btn soft" onclick="openTx('income')">＋ Доход</button><button class="btn outline" onclick="openTx('transfer')">↔ Перевод</button></div><div class="card tablewrap"><table class="table"><thead><tr><th>ОПЕРАЦИЯ</th><th>КАТЕГОРИЯ</th><th>СЧЁТ</th><th>ДАТА</th><th>СУММА</th><th></th></tr></thead><tbody id="txTable"></tbody></table></div></section>
 
 <section class="page" id="page-analytics">
 <div class="page-context"><b>Финансовая картина</b><span>Динамика, структура расходов и баланс доходов за выбранный период.</span></div>
