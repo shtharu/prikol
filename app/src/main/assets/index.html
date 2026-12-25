@@ -1326,8 +1326,8 @@ html[data-theme=dark] .accounts-card{background:var(--surface)}
 <div class="dashboard-greeting"><div><p>ФИНАНСЫ</p><h2>Твоя картина на сегодня</h2></div><span class="dashboard-period">Текущий месяц</span></div>
 <div class="dashboard-balance">
 <div class="balance-topline">
-<div class="balance-main"><div class="balance-label">ДОСТУПНО СЕЙЧАС <span class="balance-dot"></span></div><strong id="available">0 ₽</strong><p>С учётом резервов и плановых взносов</p></div>
-<div class="balance-details"><div><span>Всего на счетах</span><b id="totalBalance">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
+<div class="balance-main"><div class="balance-label">ОБЩИЙ БАЛАНС <span class="balance-dot"></span></div><strong id="totalBalance">0 ₽</strong><p>Сумма средств на всех счетах</p></div>
+<div class="balance-details"><div><span>Доступно сейчас</span><b id="available">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
 </div>
 <div class="accounts-inline"><div class="accounts-inline-head"><div><h3>Счета и кошельки</h3><p id="homeAccountsCaption">Листай, чтобы посмотреть остальные</p></div><button class="btn soft" onclick="addAccount()">＋ Добавить</button></div><div class="account-carousel" id="homeAccounts"></div></div>
 <div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div>
@@ -1481,7 +1481,21 @@ function txRow(x){return '<div class="item"><div class="itemmain"><b>'+esc(txNam
 function txCurrencyTotals(items){let totals={};items.forEach(x=>{let cur=currencyCode(x.currency||account(x.account)?.currency);totals[cur]=(totals[cur]||0)+num(x.amount)});return Object.entries(totals).map(([cur,val])=>fmt(val,cur)).join(' · ')||fmt(0)}
 function render(){renderSettings();let t=monthTx(),incItems=t.filter(x=>x.type==='income'),outItems=t.filter(x=>x.type==='expense'),inc=sum(incItems),out=sum(outItems);$('available').textContent=currencyTotals(db.accounts,reserved());$('totalBalance').textContent=currencyTotals(db.accounts);$('homeIncome').textContent=txCurrencyTotals(incItems);$('homeExpense').textContent=txCurrencyTotals(outItems);$('reserved').textContent=fmt(reserved());$('totalDebt').textContent=fmt(sum(db.debts.filter(x=>num(x.remaining)>0).map(x=>({amount:x.remaining}))));$('goalTotal').textContent=fmt(sum(db.goals.map(x=>({amount:Math.max(0,x.target-x.saved)}))));$('billTotal').textContent=fmt(reserved());$('recentTx').innerHTML=db.tx.length?db.tx.slice().sort((a,b)=>b.id-a.id).slice(0,5).map(txRow).join(''):'<div class="empty">Операций пока нет.</div>';renderHomeAccounts();$('homeDebts').innerHTML=db.debts.filter(x=>num(x.remaining)>0).length?db.debts.filter(x=>num(x.remaining)>0).slice(0,4).map(x=>debtRow(x,false)).join(''):'<div class="empty">Текущих долгов нет.</div>';$('upcoming').innerHTML=db.bills.filter(b=>b.active!==false).slice(0,3).map(b=>'<div class="item"><div class="itemmain"><b>'+esc(b.name)+'</b><small>До '+esc(b.day||'—')+' числа</small></div><div class="value">'+fmt(b.amount)+'</div></div>').join('');renderOperations();renderAnalytics();renderPlanning();renderDebts();renderGoals();renderBills();save()}
 function renderOperations(){let q=$('txSearch').value.toLowerCase(),f=$('txFilter').value;let a=db.tx.slice().sort((x,y)=>y.id-x.id).filter(x=>(f==='all'||x.type===f)&&(txName(x)+' '+x.category).toLowerCase().includes(q));$('txTable').innerHTML=a.length?a.map(x=>'<tr><td>'+esc(txName(x))+'</td><td>'+esc(x.category||'—')+'</td><td>'+esc(account(x.account)?.name||'—')+'</td><td>'+new Date(x.date).toLocaleDateString('ru-RU')+'</td><td>'+fmt(x.amount)+'</td><td><button class="btn outline" onclick="deleteTx('+x.id+')">Удалить</button></td></tr>').join(''):'<tr><td colspan="6" class="empty">Операций нет</td></tr>'}
-function renderHomeAccounts(){const host=$('homeAccounts');if(!host)return;const caption=$('homeAccountsCaption');if(caption)caption.textContent=db.accounts.length?db.accounts.length+' '+(db.accounts.length===1?'счёт':'счета'):'Добавляй и просматривай свои деньги';const typeName=t=>t==='cash'?'НАЛИЧНЫЕ':t==='card'?'БАНКОВСКАЯ КАРТА':t==='savings'?'НАКОПИТЕЛЬНЫЙ СЧЁТ':'СЧЁТ';if(!db.accounts.length){host.innerHTML='<div class="account-empty">Здесь появятся твои счета и кошельки. Создай первый, чтобы начать учитывать деньги.</div>';return}host.innerHTML=db.accounts.map(a=>'<article class="account-slide"><div class="account-slide-top"><span class="account-kind">'+typeName(a.type)+'</span><span class="account-currency">'+esc(currencyCode(a.currency))+'</span></div><div class="account-slide-middle"><span class="account-slide-name">'+esc(a.name)+'</span><strong class="account-slide-balance">'+accountFmt(a)+'</strong></div><div class="account-slide-bottom"><span class="account-slide-meta">ПУЛЬС · МОИ ДЕНЬГИ</span><button type="button" class="account-edit" onclick="editAccount('+Number(a.id)+')" aria-label="Изменить счёт '+esc(a.name)+'">···</button></div></article>').join('')}
+let homeActiveAccountId=null;
+function renderHomeAccounts(){
+ const host=$('homeAccounts');if(!host)return;
+ const caption=$('homeAccountsCaption');
+ const typeName=t=>t==='cash'?'НАЛИЧНЫЕ':t==='card'?'БАНКОВСКАЯ КАРТА':t==='savings'?'НАКОПИТЕЛЬНЫЙ СЧЁТ':'СЧЁТ';
+ if(!db.accounts.length){homeActiveAccountId=null;if(caption)caption.textContent='Добавь первый счёт';host.innerHTML='<div class="account-empty">Здесь появятся твои счета и кошельки. Создай первый, чтобы начать учитывать деньги.</div>';return}
+ if(!db.accounts.some(a=>String(a.id)===String(homeActiveAccountId)))homeActiveAccountId=db.accounts[0].id;
+ host.innerHTML=db.accounts.map(a=>'<article class="account-slide"><div class="account-slide-top"><span class="account-kind">'+typeName(a.type)+'</span><span class="account-currency">'+esc(currencyCode(a.currency))+'</span></div><div class="account-slide-middle"><span class="account-slide-name">'+esc(a.name)+'</span><strong class="account-slide-balance">'+accountFmt(a)+'</strong></div><div class="account-slide-bottom"><span class="account-slide-meta">ПУЛЬС · МОИ ДЕНЬГИ</span><button type="button" class="account-edit" onclick="editAccount('+Number(a.id)+')" aria-label="Изменить счёт '+esc(a.name)+'">···</button></div></article>').join('');
+ const updateCaption=index=>{if(caption)caption.textContent=db.accounts.length===1?'1 счёт':(index+1)+' из '+db.accounts.length+' · листай';};
+ const activeIndex=Math.max(0,db.accounts.findIndex(a=>String(a.id)===String(homeActiveAccountId)));
+ const activeCard=host.children[activeIndex];
+ if(activeCard)host.scrollLeft=activeCard.getBoundingClientRect().left-host.getBoundingClientRect().left+host.scrollLeft-(host.clientWidth-activeCard.clientWidth)/2;
+ updateCaption(activeIndex);
+ host.onscroll=()=>{const center=host.getBoundingClientRect().left+host.clientWidth/2;let nearest=0,distance=Infinity;Array.from(host.children).forEach((card,index)=>{const d=Math.abs(card.getBoundingClientRect().left+card.clientWidth/2-center);if(d<distance){distance=d;nearest=index}});homeActiveAccountId=db.accounts[nearest]?.id??homeActiveAccountId;updateCaption(nearest)};
+}
 function renderAnalytics(){
 let months=Number($('analyticsPeriod')?.value||6),now=new Date(),rows=[];
 for(let i=months-1;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1),key=ym(d),items=db.tx.filter(x=>ym(x.date)===key),inc=sum(items.filter(x=>x.type==='income')),out=sum(items.filter(x=>x.type==='expense'));rows.push({key,label:d.toLocaleDateString('ru-RU',{month:'short'}).replace('.',''),inc,out})}
@@ -1889,5 +1903,44 @@ render();applySettings();startEntryFlow();
 .account-modal .modalfoot .btn{min-height:43px;border-radius:11px}
 @media(max-width:850px){.dashboard-balance{padding:15px 16px 11px}.accounts-inline{margin-top:11px;padding-top:10px}.accounts-inline .account-slide{height:118px}}
 @media(max-width:520px){.dashboard-balance{padding:14px 14px 10px}.balance-main strong{font-size:29px}.balance-topline{gap:9px}.balance-details{padding-top:8px;gap:14px}.accounts-inline{margin-top:10px;padding-top:9px}.accounts-inline-head{margin-bottom:8px}.accounts-inline .account-slide{flex-basis:78%;min-width:205px;height:116px;padding:11px 12px}.account-slide-balance{font-size:20px}.dashboard-balance .dashboard-actions{margin-top:9px;padding-top:9px}.dashboard-balance .dashboard-actions .action-tile{min-height:36px;font-size:11px}.account-modal{padding:19px 16px}.account-modal .field{margin:10px 0}}
+</style>
+<style id="pulse-centered-account-overview">
+/* Один активный счёт по центру, общий баланс — первым */
+.dashboard-balance{display:grid;grid-template-columns:minmax(0,1fr);row-gap:0;padding:20px 22px 15px}
+.dashboard-balance .balance-topline{display:contents}
+.dashboard-balance .balance-main{grid-column:1/-1;text-align:center;padding:1px 0 0}
+.dashboard-balance .balance-main .balance-label{justify-content:center;letter-spacing:.13em;font-size:9px}
+.dashboard-balance .balance-main strong{display:block;font-size:clamp(30px,4vw,39px);line-height:1.12;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:7px 0 4px}
+.dashboard-balance .balance-main p{margin:0;color:#b8c9bd;font-size:10px}
+.dashboard-balance .balance-details{grid-column:1/-1;display:flex;justify-content:center;gap:clamp(24px,8vw,72px);border:0;border-top:1px solid #ffffff24;padding:11px 0 0;margin-top:12px}
+.dashboard-balance .balance-details>div{display:grid;gap:4px;text-align:center}
+.dashboard-balance .balance-details span{font-size:9px;color:#b8c9bd}
+.dashboard-balance .balance-details b{font-size:12px;color:#e3ebe4;font-variant-numeric:tabular-nums}
+.dashboard-balance .accounts-inline{margin-top:15px;padding-top:13px}
+.dashboard-balance .accounts-inline-head{max-width:520px;margin:0 auto 10px}
+.dashboard-balance .account-carousel{width:100%;max-width:430px;margin:0 auto;gap:0;padding:2px 0 7px;scroll-padding-inline:0;overscroll-behavior-x:contain}
+.dashboard-balance .account-carousel .account-slide{flex:0 0 100%;min-width:0;max-width:390px;height:150px;margin-inline:auto;padding:15px 17px;border-radius:17px;scroll-snap-align:center;box-shadow:0 8px 22px #10271d30}
+.dashboard-balance .account-slide-balance{font-size:25px;font-variant-numeric:tabular-nums}
+.dashboard-balance .account-slide-name{font-size:12px}
+.dashboard-balance .dashboard-actions{margin-top:12px;padding-top:12px}
+@media(max-width:850px){
+ .dashboard-balance{padding:18px 18px 14px}
+ .dashboard-balance .account-carousel{max-width:430px}
+ .dashboard-balance .account-carousel .account-slide{height:146px}
+}
+@media(max-width:520px){
+ .dashboard-balance{grid-template-columns:minmax(0,1fr);padding:16px 14px 12px;border-radius:17px}
+ .dashboard-balance .balance-topline{display:contents}
+ .dashboard-balance .balance-main strong{font-size:31px}
+ .dashboard-balance .balance-details{display:flex;justify-content:center;gap:24px;padding:10px 0 0;margin-top:11px}
+ .dashboard-balance .balance-details>div{min-width:0}
+ .dashboard-balance .accounts-inline{margin-top:13px;padding-top:11px}
+ .dashboard-balance .accounts-inline-head{margin-bottom:9px}
+ .dashboard-balance .account-carousel{max-width:430px}
+ .dashboard-balance .account-carousel .account-slide{height:140px;padding:13px 14px}
+ .dashboard-balance .account-slide-balance{font-size:23px}
+ .dashboard-balance .dashboard-actions{margin-top:10px;padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.dashboard-balance .account-carousel{scroll-behavior:auto}}
 </style>
 </body></html>
