@@ -1353,6 +1353,47 @@ html[data-theme="light"] .entry-brand-mark{
 html[data-theme=dark] .accounts-card{background:var(--surface)}
 
 </style>
+<style id="pulse-balance-and-account-actions-final">
+/* Общий баланс — отдельный чистый блок без цветной карточки */
+html body .dashboard .dashboard-balance{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;border-radius:0!important;
+  color:var(--ink,#26372f)!important;padding:13px 12px 16px!important;
+  overflow:visible!important;
+}
+html body .dashboard .dashboard-balance:before,
+html body .dashboard .dashboard-balance:after{display:none!important;content:none!important}
+html body .dashboard .dashboard-balance .balance-label{color:#78877e!important}
+html body .dashboard .dashboard-balance .balance-main strong{color:var(--ink,#26372f)!important}
+html body .dashboard .dashboard-balance .balance-main p,
+html body .dashboard .dashboard-balance .balance-details span{color:#87938b!important}
+html body .dashboard .dashboard-balance .balance-details{border-color:#87958a35!important}
+html body .dashboard .dashboard-balance .balance-details b{color:var(--ink,#34443a)!important}
+html body .dashboard .accounts-dashboard-card .dashboard-actions{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;margin:12px auto 0!important;padding:12px 0 0!important;
+  border-top:1px solid var(--line,#e3e9e4)!important;position:static!important;
+}
+html body .dashboard .accounts-dashboard-card .dashboard-actions .action-tile{
+  min-width:0;min-height:39px;padding:7px 5px;gap:6px;
+  border:1px solid var(--line,#e3e9e4)!important;border-radius:10px;
+  background:var(--surface,#fff)!important;color:var(--ink,#34443a)!important;
+  font-size:11px;font-weight:650;
+}
+html body .dashboard .accounts-dashboard-card .dashboard-actions .action-symbol{
+  width:20px;height:20px;background:#e9efea!important;color:#526e5d!important;
+  border-radius:7px;font-size:15px;
+}
+@media(max-width:520px){
+ html body .dashboard .dashboard-balance{padding:10px 8px 13px!important}
+ html body .dashboard .accounts-dashboard-card .dashboard-actions{gap:5px}
+ html body .dashboard .accounts-dashboard-card .dashboard-actions .action-tile{font-size:10px}
+}
+html[data-theme="dark"] body .dashboard .dashboard-balance .balance-main strong,
+html[data-theme="dark"] body .dashboard .dashboard-balance .balance-details b{color:#d7ded9!important}
+html[data-theme="dark"] body .dashboard .accounts-dashboard-card .dashboard-actions .action-tile{background:#222b27!important;color:#cbd7cc!important;border-color:#39463e!important}
+html[data-theme="dark"] body .dashboard .accounts-dashboard-card .dashboard-actions .action-symbol{background:#303e36!important;color:#c3d0c7!important}
+</style>
 </head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
@@ -1366,10 +1407,9 @@ html[data-theme=dark] .accounts-card{background:var(--surface)}
 <div class="balance-main"><div class="balance-label">ОБЩИЙ БАЛАНС <span class="balance-dot"></span></div><strong id="totalBalance">0 ₽</strong><p>Сумма средств на всех счетах</p></div>
 <div class="balance-details"><div><span>Доступно сейчас</span><b id="available">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
 </div>
-<div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div>
 </div>
 <div class="dashboard-feature-grid">
-<div class="card dashboard-card accounts-dashboard-card"><div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div></div></div>
+<div class="card dashboard-card accounts-dashboard-card"><div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div><div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div></div></div>
 <div class="card dashboard-card transactions-card"><div class="cardhead"><div><h3>Недавние операции</h3><p>Последние движения по счетам</p></div><button class="btn soft" onclick="go('operations')">Все операции <span>→</span></button></div><div id="recentTx"></div></div>
 </div>
 <div class="dashboard-month">
