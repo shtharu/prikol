@@ -1329,9 +1329,12 @@ html[data-theme=dark] .accounts-card{background:var(--surface)}
 <div class="balance-main"><div class="balance-label">ОБЩИЙ БАЛАНС <span class="balance-dot"></span></div><strong id="totalBalance">0 ₽</strong><p>Сумма средств на всех счетах</p></div>
 <div class="balance-details"><div><span>Доступно сейчас</span><b id="available">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
 </div>
-<div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div></div>
 <div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div>
-</div><div class="dashboard-month">
+</div>
+<div class="dashboard-feature-grid">
+<div class="card dashboard-card accounts-dashboard-card"><div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div></div></div>
+</div>
+<div class="dashboard-month">
 <div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
 <div class="month-metrics"><div class="month-metric income-metric"><span>Получено</span><b id="homeIncome">0 ₽</b></div><div class="month-divider"></div><div class="month-metric expense-metric"><span>Потрачено</span><b id="homeExpense">0 ₽</b></div></div>
 </div>
@@ -1956,5 +1959,27 @@ render();applySettings();startEntryFlow();
 .dashboard-balance .account-add-slide small{font-size:10px;color:#b5c8bb}
 @media(max-width:850px){.dashboard-balance .account-add-slide{height:146px}}
 @media(max-width:520px){.dashboard-balance .account-add-slide{height:140px}}
+</style>
+<style id="pulse-dashboard-side-by-side">
+.dashboard-feature-grid{display:grid;grid-template-columns:minmax(280px,.88fr) minmax(0,1.35fr);gap:12px;align-items:stretch;margin:0 0 15px}
+.dashboard-feature-grid>.dashboard-card{min-width:0}
+.accounts-dashboard-card{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.accounts-dashboard-card .accounts-inline{width:100%;margin:0;padding:0}
+.accounts-dashboard-card .accounts-inline-head{max-width:350px;margin:0 auto 10px;justify-content:flex-start}
+.accounts-dashboard-card .accounts-inline-head h3{margin:0}
+.accounts-dashboard-card .account-carousel{width:100%;max-width:350px;margin:0 auto;gap:0;padding:2px 0 7px;scroll-padding-inline:0;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x mandatory}
+.accounts-dashboard-card .account-carousel .account-slide,.accounts-dashboard-card .account-carousel .account-add-slide{box-sizing:border-box;flex:0 0 calc(100% - 24px);width:calc(100% - 24px);min-width:0;max-width:none;margin-inline:12px;scroll-snap-align:center}
+.accounts-dashboard-card .account-carousel .account-slide{height:150px;padding:15px 17px;border-radius:17px;box-shadow:0 8px 22px #10271d30}
+.accounts-dashboard-card .account-slide-balance{font-size:25px;font-variant-numeric:tabular-nums}
+.accounts-dashboard-card .account-slide-name{font-size:12px}
+.accounts-dashboard-card .account-add-slide{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border:1px dashed #b6cbbd66;border-radius:17px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);color:#e1ebe4;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.accounts-dashboard-card .account-add-slide:hover{background:#ffffff12;border-color:#c5d8ca99}
+.accounts-dashboard-card .account-add-slide:active{transform:scale(.985)}
+.accounts-dashboard-card .account-add-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d6e5d833;border-radius:50%;background:#ffffff0d;color:#dce9df;font-size:23px;font-weight:300;line-height:1}
+.accounts-dashboard-card .account-add-slide strong{font-size:13px;font-weight:650;letter-spacing:-.02em}
+.accounts-dashboard-card .account-add-slide small{font-size:10px;color:#b5c8bb}
+@media(max-width:850px){.dashboard-feature-grid{grid-template-columns:minmax(245px,.9fr) minmax(0,1.1fr);gap:9px}.accounts-dashboard-card .account-carousel .account-slide,.accounts-dashboard-card .account-add-slide{height:146px}}
+@media(max-width:520px){.dashboard-feature-grid{grid-template-columns:1fr;gap:9px}.accounts-dashboard-card .account-carousel .account-slide,.accounts-dashboard-card .account-add-slide{height:140px;padding:13px 14px}.accounts-dashboard-card .account-slide-balance{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.accounts-dashboard-card .account-carousel{scroll-behavior:auto}}
 </style>
 </body></html>
