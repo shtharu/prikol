@@ -1394,6 +1394,14 @@ html[data-theme="dark"] body .dashboard .dashboard-balance .balance-details b{co
 html[data-theme="dark"] body .dashboard .accounts-dashboard-card .dashboard-actions .action-tile{background:#222b27!important;color:#cbd7cc!important;border-color:#39463e!important}
 html[data-theme="dark"] body .dashboard .accounts-dashboard-card .dashboard-actions .action-symbol{background:#303e36!important;color:#c3d0c7!important}
 </style>
+
+<style id="pulse-compact-month-balance">
+.dashboard .dashboard-balance .balance-details{gap:9px!important}
+.dashboard .dashboard-balance .balance-details div{min-width:0}
+.dashboard .dashboard-balance .balance-details span{font-size:9px!important;line-height:1.2;white-space:nowrap}
+.dashboard .dashboard-balance .balance-details b{font-size:12px!important;line-height:1.25}
+@media(max-width:520px){.dashboard .dashboard-balance .balance-details{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px!important}.dashboard .dashboard-balance .balance-details div{display:grid;gap:3px}}
+</style>
 </head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button><button data-page="analytics"><span>◷</span>Аналитика</button></nav></div>
@@ -1405,12 +1413,8 @@ html[data-theme="dark"] body .dashboard .accounts-dashboard-card .dashboard-acti
 <div class="dashboard-balance">
 <div class="balance-topline">
 <div class="balance-main"><div class="balance-label">ОБЩИЙ БАЛАНС <span class="balance-dot"></span></div><strong id="totalBalance">0 ₽</strong><p>Сумма средств на всех счетах</p></div>
-<div class="balance-details"><div><span>Доступно сейчас</span><b id="available">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div></div>
+<div class="balance-details"><div><span>Доступно сейчас</span><b id="available">0 ₽</b></div><div><span>В резерве</span><b id="reserved">0 ₽</b></div><div><span>Получено за месяц</span><b id="homeIncomeDashboard">0 ₽</b></div><div><span>Потрачено за месяц</span><b id="homeExpenseDashboard">0 ₽</b></div></div>
 </div>
-</div>
-<div class="dashboard-month">
-<div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
-<div class="month-metrics"><div class="month-metric income-metric"><span>Получено</span><b id="homeIncomeDashboard">0 ₽</b></div><div class="month-divider"></div><div class="month-metric expense-metric"><span>Потрачено</span><b id="homeExpenseDashboard">0 ₽</b></div></div>
 </div>
 <div class="dashboard-feature-grid">
 <div class="card dashboard-card accounts-dashboard-card"><div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div><div class="dashboard-actions"><button class="action-tile" onclick="openTx('expense')"><span class="action-symbol">−</span><span>Расход</span></button><button class="action-tile" onclick="openTx('income')"><span class="action-symbol">＋</span><span>Доход</span></button><button class="action-tile" onclick="openTx('transfer')"><span class="action-symbol">↔</span><span>Перевод</span></button></div></div></div>
