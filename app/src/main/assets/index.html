@@ -1947,7 +1947,7 @@ render();applySettings();startEntryFlow();
 .dashboard-balance .accounts-inline-head h3{margin:0}
 .dashboard-balance .account-carousel{gap:0;scroll-snap-type:x mandatory}
 .dashboard-balance .account-carousel .account-slide,
-.dashboard-balance .account-carousel .account-add-slide{flex:0 0 100%;width:100%;min-width:0;max-width:none;scroll-snap-align:center}
+.dashboard-balance .account-carousel .account-add-slide{box-sizing:border-box;flex:0 0 calc(100% - 24px);width:calc(100% - 24px);min-width:0;max-width:none;margin-inline:12px;scroll-snap-align:center}
 .dashboard-balance .account-add-slide{box-sizing:border-box;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border:1px dashed #b6cbbd66;border-radius:17px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);color:#e1ebe4;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .dashboard-balance .account-add-slide:hover{background:#ffffff12;border-color:#c5d8ca99}
 .dashboard-balance .account-add-slide:active{transform:scale(.985)}
