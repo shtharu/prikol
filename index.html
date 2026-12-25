@@ -1722,7 +1722,8 @@ function renderAnalytics(){
  const amountMode=currencies.length<=1;
  const measure=r=>amountMode?r.amount:r.txs.length;
  const ranked=allRows.sort((a,b)=>measure(b)-measure(a));
- const chartRows=ranked.length>4?[...ranked.slice(0,3),{name:'Другие',txs:ranked.slice(3).flatMap(r=>r.txs),formatted:txCurrencyTotals(ranked.slice(3).flatMap(r=>r.txs))}]:ranked;
+ const otherRows=ranked.slice(3),otherTxs=otherRows.flatMap(r=>r.txs);
+ const chartRows=ranked.length>4?[...ranked.slice(0,3),{name:'Другие',txs:otherTxs,formatted:txCurrencyTotals(otherTxs),amount:otherRows.reduce((n,r)=>n+r.amount,0)}]:ranked;
  const chartTotal=chartRows.reduce((n,r)=>n+measure(r),0);
  const colors=['#668b72','#d19a68','#7398a0','#a18baf'];
  const circumference=2*Math.PI*43;
