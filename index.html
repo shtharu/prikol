@@ -1719,7 +1719,7 @@ function renderAnalytics(){
  const grouped={};expense.forEach(x=>{const key=x.category||'Другое';if(!grouped[key])grouped[key]=[];grouped[key].push(x)});
  const rows=Object.entries(grouped).map(([name,txs])=>{const byCurrency={};txs.forEach(x=>{const cur=currencyCode(x.currency||account(x.account)?.currency);byCurrency[cur]=(byCurrency[cur]||0)+num(x.amount)});return {name,txs,formatted:txCurrencyTotals(txs),score:Math.max(0,...Object.values(byCurrency))}}).sort((a,b)=>b.score-a.score).slice(0,3);
  const total=sum(expense);
- $('opsCategorySummary').innerHTML=rows.length?rows.map(r=>'<div class="ops-category-row"><div class="ops-category-copy"><span>'+esc(r.name)+'</span><b>'+esc(r.formatted)+'</b></div><div class="ops-category-track"><i style="width:'+Math.max(3,total?Math.min(100,sum(r.txs)/total*100):0)+'%"></i></div></div>').join(''):'<div class="empty">Пока нет расходов за этот период</div>';
+ $('opsCategorySummary').innerHTML=rows.length?rows.map(r=>'<div class="ops-category-row"><div class="ops-category-copy"><span>'+esc(r.name)+'</span><b>'+esc(r.formatted)+'</b></div><div class="ops-category-track"><i style="width:'+Math.max(3,expense.length?Math.min(100,r.txs.length/expense.length*100):0)+'%"></i></div></div>').join(''):'<div class="empty">Пока нет расходов за этот период</div>';
  updateOpsFilterButtons();
 }
 
@@ -2262,7 +2262,7 @@ render();applySettings();startEntryFlow();
 .ops-period-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 11px}.ops-period-label{font-size:10px;color:var(--muted);font-weight:650}
 .ops-period-row select{min-height:36px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--ink);font:inherit;font-size:11px}
 .ops-filter-btn{min-height:36px;padding:7px 11px;font-size:10px}.ops-filter-btn.active-filter{background:var(--mint);border-color:#9aafa0;color:var(--green)}
-.ops-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.ops-analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:10px;margin:0 0 12px}
 .ops-analytics-card{min-width:0;min-height:154px;padding:13px 14px;border-radius:13px;display:flex;flex-direction:column;justify-content:space-between}
 .ops-analytics-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.ops-analytics-head h2{margin:0;font-size:12px;font-weight:680;letter-spacing:-.02em}
 .ops-card-mark{width:25px;height:25px;border-radius:8px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:13px}
@@ -2281,6 +2281,7 @@ render();applySettings();startEntryFlow();
 .ops-filter-options{overflow:auto;min-height:60px;padding:5px 0;display:grid;gap:2px}.ops-filter-option{min-height:44px;display:flex;align-items:center;gap:10px;padding:7px 5px;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer}
 .ops-filter-option input{width:17px;height:17px;accent-color:#66836f;flex:0 0 auto}.ops-filter-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--line)}.ops-filter-actions .btn{min-height:40px}
 html[data-theme="dark"] .ops-cashflow-values>div:first-child b{color:#9bbba2}html[data-theme="dark"] .ops-cashflow-values>div:last-child b{color:#c99a82}html[data-theme="dark"] .ops-category-track{background:#344238}
+@media(max-width:850px){.ops-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.ops-period-row{gap:6px}.ops-period-label{width:100%}.ops-period-row select{flex:1;min-width:130px}.ops-analytics-grid{gap:8px}.ops-analytics-card{min-height:148px;padding:11px 10px;border-radius:12px}.ops-analytics-head h2{font-size:11px}.ops-cashflow-values{gap:5px}.ops-cashflow-values b{font-size:11px}.ops-category-copy{gap:4px}.ops-category-copy span,.ops-category-copy b{font-size:9px}.ops-history-toolbar input{flex:1 1 100%}.ops-history-toolbar select{flex:1}}
 @media(prefers-reduced-motion:reduce){.ops-category-track i{transition:none}}
 </style></body></html>
