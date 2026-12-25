@@ -1370,13 +1370,14 @@ html[data-theme=dark] .accounts-card{background:var(--surface)}
 </div>
 <div class="dashboard-feature-grid">
 <div class="card dashboard-card accounts-dashboard-card"><div class="accounts-inline"><div class="accounts-inline-head"><h3>Счета и кошельки</h3></div><div class="account-carousel" id="homeAccounts"></div></div></div>
+<div class="card dashboard-card transactions-card"><div class="cardhead"><div><h3>Недавние операции</h3><p>Последние движения по счетам</p></div><button class="btn soft" onclick="go('operations')">Все операции <span>→</span></button></div><div id="recentTx"></div></div>
 </div>
 <div class="dashboard-month">
 <div class="dashboard-section-head"><div><h3>За месяц</h3><p>Движение денег</p></div></div>
 <div class="month-metrics"><div class="month-metric income-metric"><span>Получено</span><b id="homeIncome">0 ₽</b></div><div class="month-divider"></div><div class="month-metric expense-metric"><span>Потрачено</span><b id="homeExpense">0 ₽</b></div></div>
 </div>
 <div class="dashboard-grid">
-<div class="card dashboard-card transactions-card"><div class="cardhead"><div><h3>Недавние операции</h3><p>Последние движения по счетам</p></div><button class="btn soft" onclick="go('operations')">Все операции <span>→</span></button></div><div id="recentTx"></div></div>
+
 <div class="card dashboard-card overview-card"><div class="cardhead"><div><h3>Что важно</h3><p>Обязательства и цели</p></div></div>
 <div class="overview-row"><span class="overview-icon debt-icon">↗</span><div class="overview-copy"><span>Остаток долгов</span><b id="totalDebt">0 ₽</b></div><button onclick="go('debts')" aria-label="Открыть долги">→</button></div>
 <div class="overview-row"><span class="overview-icon goal-icon">◎</span><div class="overview-copy"><span>До целей осталось</span><b id="goalTotal">0 ₽</b></div><button onclick="go('goals')" aria-label="Открыть цели">→</button></div>
