@@ -1633,7 +1633,7 @@ function pulseIsTelegramContext(){
  catch(e){return !!(window.Telegram?.WebApp||new URLSearchParams(location.search).has('tgWebAppData')||new URLSearchParams(location.search).has('tgWebAppVersion'))}
 }
 const pulseTelegramContext=pulseIsTelegramContext();
-const pulseAuthNamespace=pulseTelegramContext?(pulseTelegramIdentity?'telegram-'+pulseTelegramIdentity:'telegram-temporary-'+(crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2))):'web';
+const pulseAuthNamespace=pulseTelegramContext?(pulseTelegramIdentity?'telegram-'+pulseTelegramIdentity:'telegram-device'):'web';
 const pulseAuthStorage={
  getItem(key){
   const scopedKey='pulse-auth:'+pulseAuthNamespace+':'+key;
