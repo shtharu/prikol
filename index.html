@@ -3179,4 +3179,18 @@ html body .wallet-card-list {
 .wallet-detail-art .wallet-barcode--on-card{display:flex!important;width:100%!important;height:100%!important;min-height:42px!important;margin:0!important;padding:4px 7px!important;box-sizing:border-box!important;background:#f7f8f4!important;border-radius:5px!important;overflow:hidden!important}
 .wallet-barcode-fallback{display:block;max-width:100%;overflow-wrap:anywhere;font:600 12px Arial,sans-serif;color:#17231b}
 </style>
+<style id="pulse-phone-bottom-nav-restore">
+/* На телефонах используем привычную нижнюю навигацию; боковая панель
+   остаётся только на планшетах и больших экранах. */
+@media screen and (max-width:650px){
+  .app{display:block!important}
+  .app>.side{display:none!important}
+  .app>.main{width:100%!important;max-width:none!important}
+  .mobilebar{display:flex!important;position:fixed!important;right:0!important;bottom:0!important;left:0!important;z-index:100!important}
+}
+@media screen and (min-width:651px) and (max-width:850px){
+  .app>.side{display:flex!important}
+  .mobilebar{display:none!important}
+}
+</style>
 </body></html>
