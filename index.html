@@ -3057,6 +3057,13 @@ html body .wallet-card-list {
 }
 .wallet-detail-art .wallet-barcode--on-card svg rect{fill:#17231b!important}
 .wallet-detail-art .wallet-barcode--on-card svg text{fill:#17231b!important}
+/* Селекторы с приоритетом выше старых правил SVG */
+.wallet-detail-art .wallet-barcode--on-card svg .barcode-bg{fill:#f7f8f4!important}
+.wallet-detail-art .wallet-barcode--on-card svg .barcode-bar{fill:#17231b!important}
+.wallet-detail-art .wallet-barcode--on-card svg .barcode-number{fill:#17231b!important}
+.wallet-card-list .wallet-card .wallet-barcode--on-card svg .barcode-bg{fill:#f7f8f4!important}
+.wallet-card-list .wallet-card .wallet-barcode--on-card svg .barcode-bar{fill:#17231b!important}
+.wallet-card-list .wallet-card .wallet-barcode--on-card svg .barcode-number{fill:#17231b!important}
 /* Автоматическое масштабирование штрихкода под доступную область карты */
 .wallet-card-list .wallet-card{aspect-ratio:85.6 / 53.98!important;height:auto!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important}
 .wallet-card-list .wallet-card .wallet-barcode--on-card{display:flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:100%!important;height:clamp(42px,30%,58px)!important;min-height:42px!important;max-height:58px!important;margin:2px 0!important;padding:3px 6px!important;box-sizing:border-box!important;background:#f7f8f4!important;border-radius:5px!important;overflow:hidden!important}
