@@ -2790,6 +2790,30 @@ html body .wallet-card-list {
 }
 </style>
 
+<style id="pulse-barcode-dashboard-sizing">
+/* Увеличенный штрихкод и приоритет счетов на главном экране */
+.wallet-card .wallet-barcode--on-card{min-height:64px!important;margin-top:8px!important;padding:0!important}
+.wallet-card .wallet-barcode--on-card svg{height:62px!important;width:100%!important;max-width:none!important}
+.wallet-detail-art .wallet-barcode--on-card{min-height:76px!important;margin-top:8px!important;padding:0!important}
+.wallet-detail-art .wallet-barcode--on-card svg{height:74px!important;width:100%!important;max-width:none!important}
+.wallet-barcode--on-card svg rect{shape-rendering:crispEdges}
+.wallet-barcode--on-card svg text{font-size:7px}
+.dashboard-feature-grid{grid-template-columns:minmax(0,1.45fr) minmax(230px,.75fr)!important;gap:12px!important}
+.dashboard-feature-grid>.accounts-dashboard-card{min-width:0}
+.dashboard-feature-grid>.transactions-card{min-width:0}
+.dashboard-feature-grid .transactions-card .item{padding:7px 0!important;gap:7px}
+.dashboard-feature-grid .transactions-card .itemmain b{font-size:10px}
+.dashboard-feature-grid .transactions-card .itemmain small{font-size:9px}
+.dashboard-feature-grid .transactions-card .value{font-size:10px}
+@media(max-width:850px){
+ .dashboard-feature-grid{grid-template-columns:minmax(0,1.3fr) minmax(190px,.8fr)!important}
+}
+@media(max-width:520px){
+ .dashboard-feature-grid{grid-template-columns:minmax(0,1fr)!important}
+ .dashboard-feature-grid>.accounts-dashboard-card{order:0}
+ .dashboard-feature-grid>.transactions-card{order:1}
+}
+</style>
 </body></html>
 
 /* "Ещё": все разделы располагаются единым вертикальным списком на любых экранах */
