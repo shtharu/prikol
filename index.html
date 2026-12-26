@@ -1471,6 +1471,74 @@ html[data-theme="dark"] .mobilebar button[data-page="assistant"] .assistant-nav-
 html[data-theme="dark"] .mobilebar button[data-page="assistant"].active .assistant-nav-icon{background:#405b47;border-color:#607b65}
 }
 </style>
+
+<style id="pulse-mobile-viewport-fix">
+/* Mobile viewport: reserve exactly the bottom navigation height and keep the
+   active page as the only independently scrolling region. */
+@media (max-width:850px){
+  html,body{
+    width:100%;
+    height:100%;
+    min-height:0;
+    overflow:hidden;
+  }
+  .app{
+    display:block;
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    overflow:hidden;
+  }
+  .main{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    overflow:hidden;
+    padding:10px 10px calc(64px + env(safe-area-inset-bottom));
+  }
+  .top{
+    flex:0 0 auto;
+    min-height:30px;
+  }
+  .page{
+    display:none;
+    flex:1 1 0;
+    min-height:0;
+    height:auto;
+    overflow-x:hidden;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-y:contain;
+    touch-action:pan-y;
+    padding-bottom:18px;
+  }
+  .page.active{
+    display:block;
+  }
+  .mobilebar{
+    display:flex;
+    position:fixed;
+    z-index:40;
+    right:0;
+    bottom:0;
+    left:0;
+    height:calc(64px + env(safe-area-inset-bottom));
+    min-height:calc(64px + env(safe-area-inset-bottom));
+    box-sizing:border-box;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    align-items:center;
+  }
+}
+@media (max-width:520px){
+  .main{
+    padding:8px 10px calc(64px + env(safe-area-inset-bottom));
+  }
+}
+</style>
 </head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button></nav></div>
