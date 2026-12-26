@@ -1618,6 +1618,112 @@ html[data-theme="dark"] .wallet-empty-mark{background:#2b3b30;color:#b9cbbb}
 </style>
 
 
+
+<style id="pulse-final-layout-quality-pass">
+/* Единая финальная настройка сетки, ритма и читаемости */
+:root{--content-gap:14px}
+body{font-size:14px;line-height:1.5;text-rendering:optimizeLegibility}
+.main{min-width:0}
+.page{min-width:0}
+.page>*{min-width:0}
+h1,h2,h3,p{overflow-wrap:break-word}
+button,.btn,[role="button"]{touch-action:manipulation}
+button:disabled,.btn:disabled{cursor:not-allowed;opacity:.55}
+input,select,textarea{max-width:100%;font-size:14px}
+.itemmain b{font-size:13px;line-height:1.35}
+.itemmain small,.hint,.settings-note,.field-hint{font-size:11px;line-height:1.5}
+.value{font-size:13px;font-variant-numeric:tabular-nums}
+.field label{font-size:12px}
+.cardhead h2,.cardhead h3{font-size:15px;line-height:1.35}
+.cardhead{min-width:0;flex-wrap:wrap}
+.dashboard-feature-grid{grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr)!important;gap:14px!important;align-items:stretch}
+.dashboard-feature-grid>.dashboard-card{min-width:0}
+.accounts-dashboard-card{padding:18px!important}
+.transactions-card{padding:16px!important}
+.dashboard-card .item{gap:9px}
+.dashboard-card .itemmain{min-width:0}
+.dashboard-card .itemmain b{font-size:12px}
+.dashboard-card .itemmain small{font-size:10px}
+.dashboard-card .value{font-size:12px;white-space:nowrap}
+.accounts-inline-head h3{font-size:14px}
+.account-carousel{min-width:0;max-width:100%}
+.account-slide,.account-add-slide{flex-shrink:0}
+.wallet-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.wallet-intro h2{font-size:21px;line-height:1.25;letter-spacing:-.03em}
+.wallet-intro p{font-size:12px;line-height:1.5;color:var(--muted)}
+.wallet-card-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;align-items:start}
+.wallet-card-list .wallet-card{aspect-ratio:85.6/53.98!important;height:auto!important;min-height:0!important}
+.wallet-dialog{width:min(520px,100%);max-height:min(88dvh,760px);overflow-y:auto;overscroll-behavior:contain}
+.modalbg .modal{max-height:min(88dvh,760px);overscroll-behavior:contain}
+.ops-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ops-analytics-card{min-width:0}
+.ops-history-toolbar,.toolbar{align-items:center}
+.tablewrap{max-width:100%;overscroll-behavior-x:contain}
+.table{font-variant-numeric:tabular-nums}
+.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.more-links{min-width:0}
+.more-link{min-width:0;text-align:left}
+:focus-visible{outline:2px solid #78917e!important;outline-offset:3px!important}
+@media(min-width:651px) and (max-width:850px){
+ .app{display:grid!important;grid-template-columns:196px minmax(0,1fr)!important}
+ .side{display:flex!important;min-width:0;overflow-y:auto}
+ .main{height:100%!important;min-width:0;padding:16px 14px 18px!important}
+ .mobilebar{display:none!important}
+ .dashboard-feature-grid{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr)!important;gap:10px!important}
+ .accounts-dashboard-card{padding:13px!important}
+ .transactions-card{padding:13px!important}
+ .dashboard-card .item{gap:7px}
+ .dashboard-card .itemmain b{font-size:11px}
+ .dashboard-card .itemmain small{font-size:9px}
+ .dashboard-card .value{font-size:10px}
+}
+@media(max-width:650px){
+ .app{display:block!important;height:100dvh;overflow:hidden}
+ .side{display:none!important}
+ .main{width:100%;height:calc(100dvh - 64px - env(safe-area-inset-bottom))!important;min-height:0;padding:12px 12px 14px!important;overflow:hidden}
+ .top{margin-bottom:12px;padding-bottom:9px;gap:8px}
+ .top h1{font-size:20px;line-height:1.25}
+ .page{padding:0 1px 14px 0}
+ .mobilebar{display:flex!important;height:calc(64px + env(safe-area-inset-bottom));padding:5px 3px calc(5px + env(safe-area-inset-bottom));}
+ .mobilebar button{min-height:48px;flex:1;justify-content:center;font-size:10px;line-height:1.2}
+ .mobilebar button span{font-size:18px}
+ .dashboard-feature-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .dashboard-feature-grid>.accounts-dashboard-card{order:0}
+ .dashboard-feature-grid>.transactions-card{order:1}
+ .dashboard-card{padding:14px!important}
+ .wallet-intro{align-items:flex-start}
+ .wallet-intro h2{font-size:19px}
+ .wallet-card-list{grid-template-columns:minmax(0,1fr)}
+ .wallet-dialog{max-height:calc(100dvh - 28px);padding:16px}
+ .modalbg{padding:12px}
+ .modalbg .modal{max-height:calc(100dvh - 24px);padding:17px}
+ .settings-grid{grid-template-columns:minmax(0,1fr)}
+ .ops-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .assistant-fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+ .main{padding-inline:10px!important}
+ .dashboard-greeting h2{font-size:17px}
+ .dashboard-period{font-size:10px}
+ .dashboard-balance .balance-details{gap:14px}
+ .dashboard-balance .balance-details span{font-size:10px}
+ .dashboard-balance .balance-details b{font-size:11px}
+ .dashboard-card .itemmain b{font-size:12px}
+ .dashboard-card .itemmain small{font-size:10px}
+ .dashboard-card .value{font-size:11px}
+ .ops-analytics-grid{grid-template-columns:minmax(0,1fr)}
+ .ops-analytics-card{min-height:136px}
+ .planning-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .more-links{grid-template-columns:minmax(0,1fr)!important}
+ .mobilebar button{font-size:9px}
+}
+@media(max-width:650px) and (min-width:421px){
+ input,select,textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button></nav></div>
