@@ -1588,27 +1588,11 @@ html[data-theme="dark"] .mobilebar button[data-page="assistant"].active .assista
 </style>
 
 <style id="pulse-mobile-bottom-fade">
-/* Softly fade the content into the bottom edge instead of ending at a hard line. */
+/* Fade the last visible content pixels; no solid overlay or pseudo-element. */
 @media (max-width:850px){
-  .page{
-    position:relative;
-    isolation:isolate;
-  }
-  .page::before{
-    content:"";
-    display:block;
-    position:sticky;
-    top:calc(100% - 34px);
-    height:34px;
-    margin-bottom:-34px;
-    z-index:6;
-    pointer-events:none;
-    background:linear-gradient(
-      to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--bg) 42%, transparent) 48%,
-      var(--bg) 100%
-    );
+  .page:not(.page-chat){
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 48px),transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 48px),transparent 100%);
   }
 }
 </style>
