@@ -1538,6 +1538,54 @@ html[data-theme="dark"] .mobilebar button[data-page="assistant"].active .assista
   }
 }
 </style>
+
+<style id="pulse-mobile-bottom-safe-fix">
+/* Keep the lower controls and the last part of each screen above Android's
+   system navigation area. This block intentionally comes after older layout rules. */
+@media (max-width:850px){
+  html,body,.app{
+    height:100%;
+    min-height:0;
+    overflow:hidden;
+  }
+  .app{
+    height:100dvh;
+    max-height:100dvh;
+  }
+  .main{
+    box-sizing:border-box;
+    height:100dvh;
+    max-height:100dvh;
+    min-height:0;
+    padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .page{
+    box-sizing:border-box;
+    min-height:0;
+    padding-bottom:calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom:calc(108px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior-y:contain;
+  }
+  .mobilebar{
+    box-sizing:border-box;
+    height:calc(68px + env(safe-area-inset-bottom, 0px));
+    min-height:calc(68px + env(safe-area-inset-bottom, 0px));
+    padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+    bottom:0;
+  }
+  .mobilebar button[data-page="assistant"]{
+    transform:translateY(-3px);
+    padding-bottom:8px;
+  }
+  .assistant-fab{
+    bottom:calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .assistant-panel{
+    bottom:calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+    max-height:calc(65dvh - env(safe-area-inset-bottom, 0px));
+  }
+}
+</style>
 </head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button></nav></div>
