@@ -2969,6 +2969,30 @@ html body .wallet-card,
 html body .wallet-detail-art {
   width: 100% !important;
   min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  overflow: hidden !important;
+}
+html body .wallet-detail-art {
+  display: grid !important;
+  grid-template-rows: auto auto minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  gap: 5px !important;
+  margin-bottom: 15px !important;
+}
+html body .wallet-detail-art .wallet-detail-code {
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+html body .wallet-detail-art .wallet-barcode {
+  min-height: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  align-self: end !important;
+}
+html body .wallet-detail-art .wallet-barcode svg {
+  max-height: 100% !important;
 }
 html body .wallet-card-list {
   align-items: start !important;
