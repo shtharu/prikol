@@ -2373,15 +2373,17 @@ async function loyaltyReadBarcode(file){
  let bitmap;try{bitmap=await createImageBitmap(file);const found=await detector.detect(bitmap);return found.find(x=>x.rawValue)||null}finally{if(bitmap)bitmap.close?.()}
 }
 function loyaltyBarcodeSvg(value,format,onCard=false){
- const v=String(value||'').trim(),d=v.replace(/\D/g,'');
+ const v=String(value||'').trim(),d=v.replace(/\\D/g,'');
  const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'],R=['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'],P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
  let bits='';
- if((format==='ean_13'||(!format&&d.length===13))&&/^\d{13}$/.test(d)){bits='101';for(let i=1;i<=6;i++)bits+=(P[+d[0]][i-1]==='L'?L:G)[+d[i]];bits+='01010';for(let i=7;i<13;i++)bits+=R[+d[i]];bits+='101'}
- else if((format==='ean_8'||(!format&&d.length===8))&&/^\d{8}$/.test(d)){bits='101';for(let i=0;i<4;i++)bits+=L[+d[i]];bits+='01010';for(let i=4;i<8;i++)bits+=R[+d[i]];bits+='101'}
- else if((format==='upc_a'||(!format&&d.length===12))&&/^\d{12}$/.test(d)){bits='101';for(let i=0;i<6;i++)bits+=L[+d[i]];bits+='01010';for(let i=6;i<12;i++)bits+=R[+d[i]];bits+='101'}
- else return '<div class="wallet-barcode'+(onCard?' wallet-barcode--on-card':'')+'"><span style="font:600 12px Arial;letter-spacing:.08em">'+esc(v)+'</span></div>';
- let bars='';for(let i=0;i<bits.length;i++)if(bits[i]==='1')bars+='<rect x="'+(9+i)+'" y="2" width="1" height="31" fill="'+(onCard?'#f0f5ef':'#17231b')+'"/>';
- return '<div class="wallet-barcode'+(onCard?' wallet-barcode--on-card':'')+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(bits.length+18)+' 50" preserveAspectRatio="none" role="img" aria-label="Штрихкод '+esc(v)+'"><rect x="0" y="0" width="'+(bits.length+18)+'" height="50" rx="1" fill="#f7f8f4"/>'+bars.replace(/fill="[^"]+"/g,'fill="#17231b"')+'<text x="'+(bits.length+18)/2+'" y="45" text-anchor="middle" font-size="7" fill="#17231b">'+esc(v)+'</text></svg></div>';
+ if(/^\\d{13}$/.test(d)){bits='101';for(let i=1;i<=6;i++)bits+=(P[+d[0]][i-1]==='L'?L:G)[+d[i]];bits+='01010';for(let i=7;i<13;i++)bits+=R[+d[i]];bits+='101'}
+ else if(/^\\d{8}$/.test(d)){bits='101';for(let i=0;i<4;i++)bits+=L[+d[i]];bits+='01010';for(let i=4;i<8;i++)bits+=R[+d[i]];bits+='101'}
+ else if(/^\\d{12}$/.test(d)){bits='101';for(let i=0;i<6;i++)bits+=L[+d[i]];bits+='01010';for(let i=6;i<12;i++)bits+=R[+d[i]];bits+='101'}
+ else return '<div class="wallet-barcode'+(onCard?' wallet-barcode--on-card':'')+'"><span class="wallet-barcode-fallback">'+esc(v)+'</span></div>';
+ const quiet=10,viewWidth=bits.length+quiet*2,barHeight=40,viewHeight=54;
+ let bars='';
+ for(let i=0;i<bits.length;i++)if(bits[i]==='1')bars+='<rect class="barcode-bar" x="'+(quiet+i)+'" y="2" width="1" height="'+barHeight+'"/>';
+ return '<div class="wallet-barcode'+(onCard?' wallet-barcode--on-card':'')+'"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+viewWidth+' '+viewHeight+'" preserveAspectRatio="none" role="img" aria-label="Штрихкод '+esc(v)+'"><rect class="barcode-bg" x="0" y="0" width="'+viewWidth+'" height="'+viewHeight+'"/>'+bars+'<text class="barcode-number" x="'+(viewWidth/2)+'" y="51" text-anchor="middle" font-size="7">'+esc(v)+'</text></svg></div>';
 }
 
 function saveLoyaltyCard(e,id){
@@ -2398,7 +2400,7 @@ function saveLoyaltyCard(e,id){
 function openLoyaltyDetail(id){
  const c=loyaltyCards().find(x=>Number(x.id)===Number(id));if(!c)return;
  closeLoyaltyDialog();const layer=document.createElement('div');layer.id='loyaltyOverlay';layer.className='wallet-overlay';
- layer.innerHTML='<div class="wallet-dialog" role="dialog" aria-modal="true" aria-label="Скидочная карта"><div class="wallet-dialog-head"><h3>Твоя карта</h3><button type="button" class="wallet-close" onclick="closeLoyaltyDialog()" aria-label="Закрыть">×</button></div><div class="wallet-detail-art"><div class="wallet-detail-name">'+esc(c.name)+'</div><div class="wallet-detail-code">'+(c.kind==='dynamic'?'Открывается в приложении магазина':esc(c.code||'Номер карты'))+'</div>'+(c.kind==='dynamic'?'':loyaltyBarcodeSvg(c.code,c.barcodeFormat))+'</div>'+(c.note?'<p class="wallet-detail-note">'+esc(c.note)+'</p>':'')+(c.kind==='dynamic'?'<p class="wallet-detail-note">Этот код обновляется. Открой официальный источник, чтобы показать актуальный код на кассе.</p>':'<p class="wallet-detail-note">Покажи штрихкод на экране кассиру. Если сканер не считывает его, можно назвать номер карты.</p>')+'<div class="wallet-detail-actions">'+(c.kind==='dynamic'?'<button class="btn primary" onclick="openLoyaltyUrl('+Number(c.id)+')">Открыть магазин ↗</button>':'<button class="btn soft" onclick="copyLoyaltyCode('+Number(c.id)+')">Копировать номер</button>')+'<button class="btn outline" onclick="openLoyaltyForm('+Number(c.id)+')">Изменить</button><button class="btn danger" onclick="deleteLoyaltyCard('+Number(c.id)+')">Удалить карту</button></div></div>';
+ layer.innerHTML='<div class="wallet-dialog" role="dialog" aria-modal="true" aria-label="Скидочная карта"><div class="wallet-dialog-head"><h3>Твоя карта</h3><button type="button" class="wallet-close" onclick="closeLoyaltyDialog()" aria-label="Закрыть">×</button></div><div class="wallet-detail-art"><div class="wallet-detail-name">'+esc(c.name)+'</div><div class="wallet-detail-code">'+(c.kind==='dynamic'?'Открывается в приложении магазина':esc(c.code||'Номер карты'))+'</div>'+(c.kind==='dynamic'?'':loyaltyBarcodeSvg(c.code,c.barcodeFormat,true))+'</div>'+(c.note?'<p class="wallet-detail-note">'+esc(c.note)+'</p>':'')+(c.kind==='dynamic'?'<p class="wallet-detail-note">Этот код обновляется. Открой официальный источник, чтобы показать актуальный код на кассе.</p>':'<p class="wallet-detail-note">Покажи штрихкод на экране кассиру. Если сканер не считывает его, можно назвать номер карты.</p>')+'<div class="wallet-detail-actions">'+(c.kind==='dynamic'?'<button class="btn primary" onclick="openLoyaltyUrl('+Number(c.id)+')">Открыть магазин ↗</button>':'<button class="btn soft" onclick="copyLoyaltyCode('+Number(c.id)+')">Копировать номер</button>')+'<button class="btn outline" onclick="openLoyaltyForm('+Number(c.id)+')">Изменить</button><button class="btn danger" onclick="deleteLoyaltyCard('+Number(c.id)+')">Удалить карту</button></div></div>';
  layer.addEventListener('click',e=>{if(e.target===layer)closeLoyaltyDialog()});document.body.appendChild(layer);
 }
 function openLoyaltyUrl(id){const c=loyaltyCards().find(x=>Number(x.id)===Number(id));if(!c?.url)return;const url=String(c.url);if(!/^https?:\/\//i.test(url)){toast('Некорректная ссылка','error');return}window.open(url,'_blank','noopener,noreferrer')}
@@ -2846,6 +2848,16 @@ html body .wallet-card-list {
 }
 .wallet-detail-art .wallet-barcode--on-card svg rect{fill:#17231b!important}
 .wallet-detail-art .wallet-barcode--on-card svg text{fill:#17231b!important}
+/* Автоматическое масштабирование штрихкода под доступную область карты */
+.wallet-card-list .wallet-card{aspect-ratio:85.6 / 53.98!important;height:auto!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important}
+.wallet-card-list .wallet-card .wallet-barcode--on-card{display:flex!important;flex:0 1 auto!important;align-items:center!important;justify-content:center!important;width:100%!important;height:clamp(42px,30%,58px)!important;min-height:42px!important;max-height:58px!important;margin:2px 0!important;padding:3px 6px!important;box-sizing:border-box!important;background:#f7f8f4!important;border-radius:5px!important;overflow:hidden!important}
+.wallet-card-list .wallet-card .wallet-barcode--on-card svg,.wallet-detail-art .wallet-barcode--on-card svg{display:block!important;width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;max-height:none!important}
+.wallet-barcode svg .barcode-bg{fill:#f7f8f4!important}
+.wallet-barcode svg .barcode-bar{fill:#17231b!important}
+.wallet-barcode svg .barcode-number{fill:#17231b!important;font-family:Arial,sans-serif!important}
+.wallet-detail-art{aspect-ratio:85.6 / 53.98!important;height:auto!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;grid-template-rows:auto auto minmax(42px,1fr)!important;gap:5px!important}
+.wallet-detail-art .wallet-barcode--on-card{display:flex!important;width:100%!important;height:100%!important;min-height:42px!important;margin:0!important;padding:4px 7px!important;box-sizing:border-box!important;background:#f7f8f4!important;border-radius:5px!important;overflow:hidden!important}
+.wallet-barcode-fallback{display:block;max-width:100%;overflow-wrap:anywhere;font:600 12px Arial,sans-serif;color:#17231b}
 </style>
 </body></html>
 
