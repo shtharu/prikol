@@ -1586,6 +1586,32 @@ html[data-theme="dark"] .mobilebar button[data-page="assistant"].active .assista
   }
 }
 </style>
+
+<style id="pulse-mobile-bottom-fade">
+/* Softly fade the content into the bottom edge instead of ending at a hard line. */
+@media (max-width:850px){
+  .page{
+    position:relative;
+    isolation:isolate;
+  }
+  .page::before{
+    content:"";
+    display:block;
+    position:sticky;
+    top:calc(100% - 34px);
+    height:34px;
+    margin-bottom:-34px;
+    z-index:6;
+    pointer-events:none;
+    background:linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--bg) 42%, transparent) 48%,
+      var(--bg) 100%
+    );
+  }
+}
+</style>
 </head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button></nav></div>
