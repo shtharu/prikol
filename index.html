@@ -2935,7 +2935,10 @@ html[data-theme="light"] .btn.danger,
 html[data-theme="light"] .danger{color:#9c5e56!important}
 </style>
 <style id="pulse-card-proportions-strict">
-/* Единственная геометрия всех физических карт: ISO ID-1, 85.6 × 53.98 */
+/* Геометрия физической карты: одинаковая форма независимо от высоты контента и экрана */
+html body .account-carousel {
+  align-items: flex-start !important;
+}
 html body .account-carousel .account-slide,
 html body .accounts-dashboard-card .account-carousel .account-slide,
 html body .account-carousel .account-add-slide,
@@ -2946,9 +2949,12 @@ html body .wallet-detail-art {
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
   box-sizing: border-box !important;
+  align-self: flex-start !important;
+  flex-grow: 0 !important;
 }
-/* Карусель: ширина меняется, высота всегда вычисляется только из пропорции */
 html body .account-carousel .account-slide,
 html body .accounts-dashboard-card .account-carousel .account-slide,
 html body .account-carousel .account-add-slide,
@@ -2959,13 +2965,14 @@ html body .accounts-dashboard-card .account-carousel .account-add-slide {
   max-width: 350px !important;
   margin-inline: 12px !important;
 }
-/* Сетка скидочных карт и карточка в окне просмотра */
 html body .wallet-card,
 html body .wallet-detail-art {
   width: 100% !important;
   min-width: 0 !important;
 }
-html body .wallet-card-list { align-items: start; }
+html body .wallet-card-list {
+  align-items: start !important;
+}
 </style>
 
 </body></html>
