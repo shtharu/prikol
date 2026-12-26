@@ -1616,6 +1616,23 @@ html[data-theme="dark"] .wallet-empty-mark{background:#2b3b30;color:#b9cbbb}
 @media(max-width:520px){#deleteConfirm{padding:16px}#deleteConfirm .delete-confirm-card{padding:21px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){#deleteConfirm,#deleteConfirm .delete-confirm-card{transition:none}}
 </style>
+
+<style id="pulse-card-proportions">
+/* Физический формат банковских и скидочных карт: ISO/IEC 7810 ID-1 */
+body .account-slide,
+body .account-add-slide,
+body .wallet-card,
+body .wallet-detail-art {
+  aspect-ratio: 85.6 / 53.98;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+}
+body .account-slide,
+body .account-add-slide { align-self: flex-start; }
+body .wallet-card { width: 100%; }
+body .wallet-detail-art { width: 100%; }
+</style>
 </head><body>
 <div class="app"><aside class="side"><div class="brand"><div class="logo" aria-label="Знак Пульса"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21h7l4-10 7 19 5-13 3 4h4" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-copy"><b>Пульс</b><small>небанк</small></div></div>
 <div><div class="navlabel">РАБОЧИЙ СТОЛ</div><nav class="nav"><button class="active" data-page="home"><span>⌂</span>Обзор</button><button data-page="operations"><span>↕</span>Операции</button></nav></div>
